@@ -11,6 +11,7 @@ Nazwa usługi i marki: (do uzupełnienia, w pliku stoi zastępcze „NazwaTMS”
 - Ustawienia są w obiekcie `CONFIG` na końcu pliku: `BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`. Teraz wszystkie mają wartości zastępcze albo są puste.
 - Formularz: gdy `FORM_ENDPOINT` jest pusty, otwiera program pocztowy z gotową wiadomością. Gdy jest ustawiony, wysyła JSON metodą POST.
 - Docelowy adres formularza (Formspree/Make/n8n?): (do uzupełnienia).
+- Repozytorium: prywatne na GitHubie, `https://github.com/PROOUT/PRO-OUT-TMS-AI-Strona`, gałąź `main`. Na komputerze nie ma `gh`, logowanie robi Git Credential Manager.
 - Hosting i domena: (do uzupełnienia).
 
 ## Kolory i styl
