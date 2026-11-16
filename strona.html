@@ -47,7 +47,12 @@
 
   /* NAV */
   .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
-  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px;flex-wrap:wrap}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:600}
+  .nav-links a{color:#c9d3e2;text-decoration:none}
+  .nav-links a:hover{color:#fff}
+  .more-link{text-align:center;margin:32px 0 0;font-weight:700}
+  .more-link a{color:var(--ink);text-decoration-color:var(--amber);text-decoration-thickness:2px;text-underline-offset:4px}
   .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
   .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--amber);display:grid;place-items:center}
   .logo-mark svg{width:20px;height:20px}
@@ -194,6 +199,9 @@
   footer{background:#0a1320;color:#7f8ba0;font-size:14px;padding:28px 0}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   footer a{color:#b9c4d6;text-decoration:none}
+  footer a:hover{color:#fff}
+  .foot-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+  .consent a{color:inherit}
 
   /* mobile sticky CTA */
   .mcta{display:none}
@@ -204,6 +212,10 @@
     .features{grid-template-columns:1fr 1fr}
     .compare{grid-template-columns:1fr}
     .col.us{order:-1}
+  }
+  @media (max-width:760px){
+    .nav .wrap{padding-top:10px;padding-bottom:10px}
+    .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
   }
   @media (max-width:600px){
     body{font-size:16px}
@@ -235,6 +247,11 @@
       </span>
       <span data-brand>NazwaTMS</span>
     </a>
+    <nav class="nav-links" aria-label="Podstrony">
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
     <a href="#kontakt" class="btn btn-sm">Umów prezentację</a>
   </div>
 </header>
@@ -301,7 +318,7 @@
 
         <label class="consent" id="consentWrap">
           <input type="checkbox" id="f-consent" name="zgoda">
-          <span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie prezentacji systemu. Dane przetwarzamy tylko w tym celu. Możesz wycofać zgodę w każdej chwili.</span>
+          <span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie prezentacji systemu. Dane przetwarzamy tylko w tym celu. Możesz wycofać zgodę w każdej chwili. <a href="polityka-prywatnosci.html" target="_blank">Polityka prywatności</a>.</span>
         </label>
 
         <button class="btn" type="submit" id="submitBtn">Chcę zobaczyć system</button>
@@ -310,7 +327,7 @@
 
       <div class="thanks" role="status" aria-live="polite">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-        <h3>Dzięki, mamy Twój kontakt!</h3>
+        <h3>Dzięki, mamy Twój kontakt.</h3>
         <p class="sub" id="thanksText">Odezwiemy się najszybciej, jak to możliwe. Przygotuj pytania, na które Excel nie daje Ci odpowiedzi.</p>
       </div>
     </div>
@@ -442,6 +459,7 @@
       </div>
     </div>
     <p class="ai-note">Zaczynamy od jednej automatyzacji, która da Ci najwięcej czasu. Kolejne dokładamy, gdy pierwsza działa.</p>
+    <p class="more-link"><a href="jak-to-dziala.html">Zobacz, jak to działa w naszej firmie i ile czasu oszczędza</a></p>
   </div>
 </section>
 
@@ -459,6 +477,7 @@
       <div class="step"><h3>Pokaz na Twoich przykładach</h3><p>Pokazujemy system na kursach podobnych do Twoich, a nie na wymyślonym demo.</p></div>
       <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, pomagamy przenieść dane i wdrożyć zespół. Jeśli nie, rozstajemy się w zgodzie.</p></div>
     </div>
+    <p class="more-link"><a href="wdrozenie.html">Zobacz, jak wygląda wdrożenie krok po kroku</a></p>
   </div>
 </section>
 
@@ -492,11 +511,11 @@
       </details>
       <details>
         <summary>Ile to kosztuje?</summary>
-        <p>Cena zależy od liczby aut i użytkowników. Konkretną kwotę podamy po krótkiej rozmowie, bez ukrytych opłat i bez wciskania modułów, których nie potrzebujesz.</p>
+        <p>Nie mamy cennika z pakietami. Najpierw liczymy, ile oszczędzisz, i pracujemy razem tylko wtedy, gdy to się opłaca Tobie.</p>
       </details>
       <details>
         <summary>Dlaczego mam Wam zaufać?</summary>
-        <p>Bo gramy w tej samej lidze. Jeśli system nie działa, odczuwamy to najpierw we własnej firmie. Nie mamy interesu, żeby sprzedać Ci coś, czego sami byśmy nie używali.</p>
+        <p>Bo gramy w tej samej lidze. Jeśli system nie działa, odczuwamy to najpierw we własnej firmie. Nie mamy interesu, żeby sprzedać Ci coś, czego sami byśmy nie używali. Zobacz, <a href="jak-to-dziala.html">jak to działa u nas</a> i <a href="o-nas.html">kim jesteśmy</a>.</p>
       </details>
     </div>
   </div>
@@ -516,8 +535,14 @@
 
 <footer>
   <div class="wrap">
-    <div>© <span id="year"></span> <span data-brand>NazwaTMS</span>. TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
-    <div><a href="#" id="mailLink">kontakt</a></div>
+    <div>© <span id="year"></span> PRO-OUT sp. z o.o. · <span data-brand>NazwaTMS</span>: TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
+    <nav class="foot-links" aria-label="Stopka">
+      <a href="o-nas.html">O nas</a>
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="#" id="mailLink">kontakt</a>
+    </nav>
   </div>
 </footer>
 
@@ -536,7 +561,7 @@
    ===================================================================== */
 const CONFIG = {
   BRAND: "NazwaTMS",
-  EMAIL: "kontakt@twojafirma.pl",
+  EMAIL: "kontakt@pro-out.pl",
   PHONE: "",              // np. "+48 600 100 200"
   FORM_ENDPOINT: ""       // np. "https://formspree.io/f/xxxxxxx"
 };

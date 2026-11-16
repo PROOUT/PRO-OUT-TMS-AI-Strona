@@ -3,14 +3,22 @@
 ## Czym jest projekt
 Strona sprzedażowa jednej usługi: system TMS i automatyzacja AI dla właścicieli firm transportowych. Cel strony to zebranie kontaktu od odwiedzającego.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
-Nazwa usługi i marki: (do uzupełnienia, w pliku stoi zastępcze „NazwaTMS”).
+Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, adres: do uzupełnienia). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
+Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS”).
 
 ## Z czego się składa / co gdzie leży
-- `strona.html` to cała strona w jednym pliku: HTML, CSS w `<style>` i JS w `<script>`. Otwiera się dwuklikiem, bez serwera i bez instalacji. Tak ma zostać.
-- Kolejność sekcji: nawigacja → hero z formularzem (`#kontakt`) → „Brzmi znajomo?” → wyróżnik (porównanie z typowym dostawcą) → funkcje → automatyzacja AI → 4 kroki → FAQ → końcowe CTA → stopka.
-- Ustawienia są w obiekcie `CONFIG` na końcu pliku: `BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`. Teraz wszystkie mają wartości zastępcze albo są puste.
-- Formularz: gdy `FORM_ENDPOINT` jest pusty, otwiera program pocztowy z gotową wiadomością. Gdy jest ustawiony, wysyła JSON metodą POST.
-- Docelowy adres formularza (Formspree/Make/n8n?): (do uzupełnienia).
+- Każdy plik `.html` jest samodzielny: HTML, CSS w `<style>`, JS w `<script>`. Otwiera się dwuklikiem, bez serwera i bez instalacji. Tak ma zostać.
+  - `strona.html`: strona główna z formularzem (`#kontakt`). Kolejność sekcji: nawigacja → hero z formularzem → „Brzmi znajomo?” → wyróżnik → funkcje → automatyzacja AI → 4 kroki → FAQ → końcowe CTA → stopka.
+  - `jak-to-dziala.html`: case study z PRO-OUT Transport (przed i po, przebieg, liczby oszczędności, narzędzia).
+  - `wdrozenie.html`: 5 kroków wdrożenia, czego potrzebujemy, 5S/kaizen, zdanie o cenie.
+  - `o-nas.html`: Adrian, dwie firmy, cztery zasady.
+  - `polityka-prywatnosci.html`: RODO dla formularza.
+- Podstrony mają wspólny blok CSS oznaczony `WSPÓLNE`. Zmiana w nim to zmiana we wszystkich podstronach. Każda podstrona kończy się przyciskiem do `strona.html#kontakt`.
+- Ustawienia: obiekt `CONFIG` na końcu `strona.html` (`BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`) oraz krótszy `CONFIG` (`BRAND`, `EMAIL`) na końcu każdej podstrony. Zmieniasz nazwę marki, zmieniasz ją we wszystkich plikach. `EMAIL` to `kontakt@pro-out.pl`.
+- Formularz: gdy `FORM_ENDPOINT` jest pusty, otwiera program pocztowy z gotową wiadomością na `EMAIL`. Gdy jest ustawiony, wysyła JSON metodą POST.
+- Docelowy adres formularza: na razie e-mail kontakt@pro-out.pl. Formspree/Make/n8n: (do uzupełnienia).
+- Do uzupełnienia na stronie: zdjęcie Adriana (`o-nas.html`), zrzuty ekranu bez danych kontrahentów (`jak-to-dziala.html`), adres spółki (`polityka-prywatnosci.html`).
+- Rekomendacje innych firm: sekcja powstanie dopiero przy pierwszej prawdziwej opinii. Nigdy nie wymyślaj opinii.
 - Repozytorium: prywatne na GitHubie, `https://github.com/PROOUT/PRO-OUT-TMS-AI-Strona`, gałąź `main`. Na komputerze nie ma `gh`, logowanie robi Git Credential Manager.
 - Hosting i domena: (do uzupełnienia).
 
@@ -25,8 +33,10 @@ Czcionka: Manrope z Google Fonts, a gdy jej brak, Segoe UI lub systemowa. Kolory
 
 ## Język i ton tekstów
 Tylko po polsku. Zwracamy się do czytelnika na „Ty”, prosto i po przewoźnicku („CMR-ki”, „fracht”, „puste kilometry”), bez korpomowy.
-Nie wymyślaj opinii klientów, liczb ani statystyk. Prawdziwe dane: (do uzupełnienia: lata działalności, wielkość floty, kraje).
-Lista funkcji systemu i przykłady automatyzacji AI na stronie są ogólne. Właściciel ma je jeszcze sprawdzić: (do uzupełnienia, co faktycznie działa).
+Nie wymyślaj opinii klientów, liczb ani statystyk. Liczby na `jak-to-dziala.html` pochodzą z bazy Transport-TMS: około 50 frachtów miesięcznie, średnia z trzech miesięcy. Czas na fracht podał Adrian: około 5 minut na CMR i 3–5 minut na fakturę.
+Nie publikujemy: liczby aut, listy krajów (piszemy tylko „UE i Wielka Brytania”), lat działalności, dat uruchomienia automatów, nazwy korporacji Adriana (piszemy „międzynarodowa korporacja z branży automotive”), imion kierowców i wspólnika, nazw kontrahentów, kwot, godzin wsparcia, linku do LinkedIna.
+Cena: na stronie bez kwot („najpierw liczymy, ile oszczędzisz”). Model rozliczenia omawiamy tylko w rozmowie.
+Lista funkcji na `strona.html` jest ogólna. Właściciel ma ją jeszcze sprawdzić: (do uzupełnienia, co faktycznie działa).
 
 ### 1 · Dla kogo to jest
 > Firmy transportowe, które przytłacza papierkowa i schmetayczna robota

@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jak to działa u nas</title>
+<meta name="description" content="Jak automatyzacja CMR, faktur i maili do spedycji działa na co dzień we własnej firmie transportowej.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== WSPÓLNE (takie samo we wszystkich podstronach) ===== */
+  :root{
+    --ink:#0f1b2d;--ink-2:#1a2a42;--ink-3:#2a3d5a;
+    --paper:#f5f3ee;--card:#ffffff;--text:#1b2433;--muted:#5b6678;--line:#e2ded4;
+    --amber:#f5b301;--amber-d:#d99a00;--ok:#1f8a4c;--err:#c0392b;
+    --radius:14px;--shadow:0 20px 50px -20px rgba(15,27,45,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0 0 1em}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+  .eyebrow::before{content:"";width:22px;height:3px;background:var(--amber);border-radius:2px}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--amber);display:grid;place-items:center}
+  .logo-mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:600}
+  .nav-links a{color:#c9d3e2;text-decoration:none}
+  .nav-links a:hover{color:#fff}
+  .nav-links a[aria-current]{color:var(--amber)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);font-weight:800;font-size:16px;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;font-family:inherit}
+  .btn:hover{background:#ffc21a;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(245,179,1,.7)}
+  .btn-sm{padding:10px 16px;font-size:15px}
+  .phero{background:var(--ink);color:#e8edf5;position:relative;overflow:hidden;padding:64px 0 76px}
+  .phero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px);opacity:.9}
+  .phero h1{color:#fff;font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:880px}
+  .phero h1 em{font-style:normal;color:var(--amber)}
+  .phero .lead{font-size:19px;color:#b9c4d6;max-width:700px;margin:0}
+  .phero .eyebrow{color:var(--amber)}
+  section{padding:80px 0}
+  section.alt{background:#ece8df}
+  .center{text-align:center;max-width:720px;margin:0 auto 44px}
+  .center p{color:var(--muted);font-size:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card p{color:var(--muted);margin:0;font-size:16px}
+  .final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px)}
+  .final h2{color:#fff;max-width:760px;margin:0 auto 14px}
+  .final p{color:#b9c4d6;font-size:18px;max-width:620px;margin:0 auto 30px}
+  footer{background:#0a1320;color:#7f8ba0;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+  footer a{color:#b9c4d6;text-decoration:none}
+  footer a:hover{color:#fff}
+  @media (max-width:760px){
+    .nav .wrap{padding-top:10px;padding-bottom:10px}
+    .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:60px 0}
+    .phero{padding:44px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ===== TA PODSTRONA ===== */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .was{background:rgba(15,27,45,.04);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .was h3,.now h3{margin-bottom:16px}
+  .was ul,.now ul{list-style:none;margin:0;padding:0}
+  .was li,.now li{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .was li:first-child,.now li:first-child{border-top:0}
+  .was li{color:var(--muted)}
+  .was svg,.now svg{flex:none;width:20px;height:20px;margin-top:3px}
+  .was svg{color:#9aa4b3}
+  .now{background:#fff;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .now svg{color:var(--ok)}
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:f}
+  .flow .card{position:relative}
+  .flow .card::before{counter-increment:f;content:counter(f);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--amber);font-weight:800;margin-bottom:14px}
+  .extra{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .extra .card{border-left:5px solid var(--amber)}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .stat{background:var(--ink);color:#e8edf5;border-radius:var(--radius);padding:26px}
+  .stat b{display:block;font-size:clamp(30px,3.6vw,40px);line-height:1.1;color:var(--amber);font-weight:800;margin-bottom:8px}
+  .stat span{font-size:15px;color:#b9c4d6}
+  .calc{max-width:820px;margin:28px auto 0;color:var(--muted);font-size:15px;text-align:center}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 22px;padding:0;list-style:none}
+  .tools li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:15px}
+  .tools-note{text-align:center;color:var(--muted);max-width:680px;margin:0 auto}
+  .shot{margin:40px auto 0;max-width:820px;border:2px dashed #c9c2b2;border-radius:var(--radius);padding:40px 24px;text-align:center;color:var(--muted);font-size:15px;background:#faf8f3}
+  @media (max-width:960px){
+    .flow{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .split{grid-template-columns:1fr}
+  }
+  @media (max-width:600px){
+    .flow,.extra,.stats{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="strona.html" class="logo" aria-label="Strona główna">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+      <span data-brand>NazwaTMS</span>
+    </a>
+    <nav class="nav-links" aria-label="Podstrony">
+      <a href="jak-to-dziala.html" aria-current="page">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
+    <a href="strona.html#kontakt" class="btn btn-sm">Zostaw kontakt</a>
+  </div>
+</header>
+
+<div class="phero">
+  <div class="wrap">
+    <div class="eyebrow">Jak to działa u nas</div>
+    <h1>Zanim pokażemy to Tobie, <em>działa u nas na co dzień</em></h1>
+    <p class="lead">Nasza firma przewozowa, PRO-OUT Transport z Krakowa, jeździ busami do 3,5 t po całej Unii i do Wielkiej Brytanii. Tam powstała i tam pracuje każda automatyzacja, którą proponujemy innym przewoźnikom.</p>
+  </div>
+</div>
+
+<!-- ============ PRZED I PO ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Przed i po</div>
+      <h2>Papierologia jednego frachtu</h2>
+      <p>Każdy kurs kończy się tak samo: CMR-ka, faktura i mail do spedycji. Tak to wyglądało u nas, zanim zbudowaliśmy system, i tak wygląda teraz.</p>
+    </div>
+    <div class="split">
+      <div class="was">
+        <h3>Wcześniej, ręcznie</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Zeskanować każdą CMR-kę</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Nadać plikowi nazwę z numerem frachtu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Posegregować dokumenty i dopasować je do faktury</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Wystawić fakturę: 3 do 5 minut na każdą</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Wysłać całość mailem do spedycji</li>
+        </ul>
+      </div>
+      <div class="now">
+        <h3>Teraz, automatycznie</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Kierowca robi zdjęcie CMR-ki w kabinie i odsyła je mailem</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>System kadruje zdjęcie i zamienia je na skan PDF</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Automat czyta CMR-kę i przypina ją do właściwego frachtu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Faktura wystawia się sama w programie do faktur</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Faktura z CMR-ką wychodzi mailem do spedycji</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAŁY PRZEBIEG ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Cały przebieg</div>
+      <h2>Od zlecenia do pieniędzy</h2>
+      <p>Tak przechodzi przez system każdy nasz kurs.</p>
+    </div>
+    <div class="flow">
+      <div class="card"><h3>Zlecenie z maila</h3><p>Zlecenie od spedycji przychodzi mailem. System sam czyta trasę, terminy i fracht.</p></div>
+      <div class="card"><h3>Zlecenie do kierowcy</h3><p>Kierowca dostaje zlecenie mailem. Jeden kurs to jeden wątek, więc cała historia jest w jednym miejscu.</p></div>
+      <div class="card"><h3>Zdjęcie CMR-ki</h3><p>Po rozładunku kierowca robi zdjęcie w kabinie. System kadruje je i robi z niego czytelny skan PDF.</p></div>
+      <div class="card"><h3>Odczyt prawie bez błędów</h3><p>Automat czytający CMR-ki ma prawie 100% skuteczności. Gdy ma wątpliwość, pyta człowieka. Odpowiedź to jedno kliknięcie w telefonie.</p></div>
+      <div class="card"><h3>Faktura sama</h3><p>Faktura wystawia się w programie do faktur, bez przepisywania danych ze zlecenia.</p></div>
+      <div class="card"><h3>Dokumenty do spedycji</h3><p>Komplet, czyli faktura i CMR-ka, wychodzi mailem do spedycji. Bez skanowania, nazywania plików i szukania załączników.</p></div>
+    </div>
+    <div class="extra">
+      <div class="card"><h3>GPS: kilometry i paliwo</h3><p>System pobiera z GPS przejechane kilometry i zużycie paliwa dla każdego auta.</p></div>
+      <div class="card"><h3>Rentowność co miesiąc</h3><p>Co miesiąc dostajemy raport rentowności każdego auta: ile przywiozło, ile kosztowało i ile zostało.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LICZBY ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Ile to oszczędza</div>
+      <h2>Policzyliśmy to na sobie</h2>
+      <p>Bez szacunków z broszury. Liczba frachtów pochodzi z naszego systemu, a czas na dokumenty zmierzyliśmy, gdy robiliśmy je jeszcze ręcznie.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>~50</b><span>frachtów miesięcznie przechodzi u nas przez automat</span></div>
+      <div class="stat"><b>~9 min</b><span>ręcznej pracy na każdy fracht: około 5 minut na CMR-kę i 3 do 5 minut na fakturę</span></div>
+      <div class="stat"><b>~7,5 h</b><span>pracy biura oszczędzone co miesiąc</span></div>
+      <div class="stat"><b>~90 h</b><span>rocznie, czyli ponad dwa tygodnie pracy na pełny etat</span></div>
+    </div>
+    <p class="calc">Wyliczenie: około 50 frachtów miesięcznie (średnia z ostatnich trzech miesięcy) razy około 9 minut to około 7,5 godziny miesięcznie. W wyliczeniu nie ma czasu na szukanie brakujących CMR-ek ani poprawianie faktur. U Ciebie policzymy to na Twoich liczbach.</p>
+  </div>
+</section>
+
+<!-- ============ NARZĘDZIA ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Na czym to działa</div>
+      <h2>Na narzędziach, które już znasz</h2>
+      <p>Nie musisz zmieniać poczty ani programu do faktur.</p>
+    </div>
+    <ul class="tools">
+      <li>Gmail</li>
+      <li>inFakt</li>
+      <li>Telegram</li>
+      <li>GPS w autach</li>
+    </ul>
+    <p class="tools-note">U nas działa na Gmailu i inFakcie, a powiadomienia i decyzje jednym kliknięciem przychodzą na Telegram. System współpracuje też z innymi programami do fakturowania, które mają API, i z innymi programami pocztowymi.</p>
+    <div class="shot">(do uzupełnienia: zrzuty ekranu z naszego systemu, bez danych kontrahentów)</div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Policzymy, ile godzin odda Ci automat</h2>
+    <p>Najpierw liczymy, ile oszczędzisz. Pracujemy razem tylko wtedy, gdy to się opłaca Tobie.</p>
+    <a href="strona.html#kontakt" class="btn">Zostaw kontakt</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> PRO-OUT sp. z o.o. · <span data-brand>NazwaTMS</span>: TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
+    <nav class="foot-links" aria-label="Stopka">
+      <a href="o-nas.html">O nas</a>
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="#" data-mail>kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* USTAWIENIA: zmień tak samo jak w strona.html */
+const CONFIG = { BRAND: "NazwaTMS", EMAIL: "kontakt@pro-out.pl" };
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = CONFIG.BRAND);
+document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; });
+document.getElementById("year").textContent = new Date().getFullYear();
+document.title = "Jak to działa u nas · " + CONFIG.BRAND;
+</script>
+</body>
+</html>

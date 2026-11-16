@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wdrożenie krok po kroku</title>
+<meta name="description" content="Jak wygląda wdrożenie TMS i automatyzacji AI w firmie transportowej: od rozmowy i wyliczenia oszczędności do pierwszej działającej automatyzacji.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== WSPÓLNE (takie samo we wszystkich podstronach) ===== */
+  :root{
+    --ink:#0f1b2d;--ink-2:#1a2a42;--ink-3:#2a3d5a;
+    --paper:#f5f3ee;--card:#ffffff;--text:#1b2433;--muted:#5b6678;--line:#e2ded4;
+    --amber:#f5b301;--amber-d:#d99a00;--ok:#1f8a4c;--err:#c0392b;
+    --radius:14px;--shadow:0 20px 50px -20px rgba(15,27,45,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0 0 1em}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+  .eyebrow::before{content:"";width:22px;height:3px;background:var(--amber);border-radius:2px}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--amber);display:grid;place-items:center}
+  .logo-mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:600}
+  .nav-links a{color:#c9d3e2;text-decoration:none}
+  .nav-links a:hover{color:#fff}
+  .nav-links a[aria-current]{color:var(--amber)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);font-weight:800;font-size:16px;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;font-family:inherit}
+  .btn:hover{background:#ffc21a;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(245,179,1,.7)}
+  .btn-sm{padding:10px 16px;font-size:15px}
+  .phero{background:var(--ink);color:#e8edf5;position:relative;overflow:hidden;padding:64px 0 76px}
+  .phero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px);opacity:.9}
+  .phero h1{color:#fff;font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:880px}
+  .phero h1 em{font-style:normal;color:var(--amber)}
+  .phero .lead{font-size:19px;color:#b9c4d6;max-width:700px;margin:0}
+  .phero .eyebrow{color:var(--amber)}
+  section{padding:80px 0}
+  section.alt{background:#ece8df}
+  .center{text-align:center;max-width:720px;margin:0 auto 44px}
+  .center p{color:var(--muted);font-size:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card p{color:var(--muted);margin:0;font-size:16px}
+  .final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px)}
+  .final h2{color:#fff;max-width:760px;margin:0 auto 14px}
+  .final p{color:#b9c4d6;font-size:18px;max-width:620px;margin:0 auto 30px}
+  footer{background:#0a1320;color:#7f8ba0;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+  footer a{color:#b9c4d6;text-decoration:none}
+  footer a:hover{color:#fff}
+  @media (max-width:760px){
+    .nav .wrap{padding-top:10px;padding-bottom:10px}
+    .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:60px 0}
+    .phero{padding:44px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ===== TA PODSTRONA ===== */
+  .timeline{max-width:820px;margin:0 auto;counter-reset:k;list-style:none;padding:0}
+  .timeline li{position:relative;padding:0 0 30px 70px}
+  .timeline li::before{counter-increment:k;content:counter(k);position:absolute;left:0;top:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--amber);font-weight:800;font-size:18px}
+  .timeline li::after{content:"";position:absolute;left:21px;top:50px;bottom:6px;width:2px;background:repeating-linear-gradient(180deg,var(--amber) 0 10px,transparent 10px 18px)}
+  .timeline li:last-child::after{display:none}
+  .timeline h3{font-size:21px;margin-bottom:6px;padding-top:8px}
+  .timeline p{color:var(--muted);margin:0}
+  .need{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .need .card{border-left:5px solid var(--amber)}
+  .kaizen{max-width:820px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .kaizen .card h3{display:flex;align-items:center;gap:10px}
+  .kaizen .card h3 span{font-size:13px;font-weight:800;background:var(--ink);color:var(--amber);padding:3px 9px;border-radius:6px}
+  .price{max-width:820px;margin:0 auto;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:34px;text-align:center}
+  .price p{color:var(--muted);font-size:18px;margin:0}
+  .price p + p{margin-top:12px}
+  @media (max-width:960px){.need{grid-template-columns:1fr}}
+  @media (max-width:600px){
+    .kaizen{grid-template-columns:1fr}
+    .timeline li{padding-left:60px}
+    .price{padding:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="strona.html" class="logo" aria-label="Strona główna">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+      <span data-brand>NazwaTMS</span>
+    </a>
+    <nav class="nav-links" aria-label="Podstrony">
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html" aria-current="page">Wdrożenie</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
+    <a href="strona.html#kontakt" class="btn btn-sm">Zostaw kontakt</a>
+  </div>
+</header>
+
+<div class="phero">
+  <div class="wrap">
+    <div class="eyebrow">Wdrożenie krok po kroku</div>
+    <h1>Zaczynamy od jednej rzeczy, <em>która da Ci najwięcej czasu</em></h1>
+    <p class="lead">Bez wywracania firmy do góry nogami. Najpierw liczymy, potem uruchamiamy jedną automatyzację, a kolejne dokładamy, gdy pierwsza działa.</p>
+  </div>
+</div>
+
+<!-- ============ KROKI ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Jak to przebiega</div>
+      <h2>Pięć kroków</h2>
+    </div>
+    <ol class="timeline">
+      <li><h3>Rozmowa</h3><p>Opowiadasz, jak dziś wygląda Twoja papierologia: skąd przychodzą zlecenia, jak wracają CMR-ki, w czym wystawiasz faktury.</p></li>
+      <li><h3>Wyliczenie oszczędności</h3><p>Liczymy razem: ile frachtów miesięcznie, ile minut na każdy dokument, ile godzin rocznie. Liczby dostajesz, zanim cokolwiek postanowisz.</p></li>
+      <li><h3>Pierwsza automatyzacja</h3><p>Zwykle ta, która zjada najwięcej czasu, na przykład droga od zdjęcia CMR-ki do faktury i maila do spedycji. Podpinamy ją do Twojej poczty i Twojego programu do faktur.</p></li>
+      <li><h3>Sprawdzamy na Twoich kursach</h3><p>Automat pracuje na prawdziwych frachtach. Gdy nie jest czegoś pewien, pyta człowieka, a nie zgaduje.</p></li>
+      <li><h3>Kolejne kroki</h3><p>Gdy pierwsza automatyzacja działa, dokładamy następne: zlecenia do kierowców, GPS, raporty rentowności.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ CZEGO POTRZEBUJEMY ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Na start</div>
+      <h2>Czego potrzebujemy od Ciebie</h2>
+      <p>Nie musisz niczego kupować ani zmieniać programów.</p>
+    </div>
+    <div class="need">
+      <div class="card"><h3>Poczta</h3><p>Dostęp do skrzynki, na którą przychodzą zlecenia i dokumenty. Działamy z Gmailem i z innymi programami pocztowymi.</p></div>
+      <div class="card"><h3>Program do faktur</h3><p>Każdy, który ma API, na przykład inFakt. Faktury dalej powstają tam, gdzie widzi je Twoja księgowość.</p></div>
+      <div class="card"><h3>Przykładowe dokumenty</h3><p>Kilka Twoich zleceń i CMR-ek. Na nich uczymy system i sprawdzamy, czy czyta je bez błędów.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5S / KAIZEN ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Podejście z fabryki</div>
+      <h2>Najpierw porządek, potem automat</h2>
+      <p>Metody z zakładów produkcyjnych sprawdzają się też w biurze firmy transportowej.</p>
+    </div>
+    <div class="kaizen">
+      <div class="card"><h3><span>5S</span>Porządek</h3><p>Zanim cokolwiek zautomatyzujemy, układamy proces: gdzie trafia dokument, jak się nazywa, kto go potrzebuje. Automat wtedy nie powiela bałaganu.</p></div>
+      <div class="card"><h3><span>Kaizen</span>Małe kroki</h3><p>Zamiast jednego wielkiego wdrożenia robimy małe zmiany, które od razu oddają czas. Każdą sprawdzamy, zanim dołożymy kolejną.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENA ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="price">
+      <div class="eyebrow">Ile to kosztuje</div>
+      <h2>Najpierw liczymy, ile oszczędzisz</h2>
+      <p>Nie mamy cennika z pakietami. Pracujemy razem tylko wtedy, gdy to się opłaca Tobie.</p>
+      <p>Ile potrwa wdrożenie, powiemy wprost po pierwszej rozmowie.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Zacznijmy od rozmowy</h2>
+    <p>Zostaw numer. Oddzwonimy i policzymy, ile czasu zjada dziś papierologia w Twojej firmie.</p>
+    <a href="strona.html#kontakt" class="btn">Zostaw kontakt</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> PRO-OUT sp. z o.o. · <span data-brand>NazwaTMS</span>: TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
+    <nav class="foot-links" aria-label="Stopka">
+      <a href="o-nas.html">O nas</a>
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+      <a href="#" data-mail>kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* USTAWIENIA: zmień tak samo jak w strona.html */
+const CONFIG = { BRAND: "NazwaTMS", EMAIL: "kontakt@pro-out.pl" };
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = CONFIG.BRAND);
+document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; });
+document.getElementById("year").textContent = new Date().getFullYear();
+document.title = "Wdrożenie krok po kroku · " + CONFIG.BRAND;
+</script>
+</body>
+</html>

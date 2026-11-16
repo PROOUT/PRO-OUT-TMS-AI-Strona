@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Polityka prywatności</title>
+<meta name="description" content="Jak przetwarzamy dane osobowe z formularza kontaktowego.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ===== WSPÓLNE (takie samo we wszystkich podstronach) ===== */
+  :root{
+    --ink:#0f1b2d;--ink-2:#1a2a42;--ink-3:#2a3d5a;
+    --paper:#f5f3ee;--card:#ffffff;--text:#1b2433;--muted:#5b6678;--line:#e2ded4;
+    --amber:#f5b301;--amber-d:#d99a00;--ok:#1f8a4c;--err:#c0392b;
+    --radius:14px;--shadow:0 20px 50px -20px rgba(15,27,45,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0 0 1em}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
+  .eyebrow::before{content:"";width:22px;height:3px;background:var(--amber);border-radius:2px}
+  .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;min-height:64px;flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--amber);display:grid;place-items:center}
+  .logo-mark svg{width:20px;height:20px}
+  .nav-links{display:flex;gap:24px;margin-left:auto;font-size:15px;font-weight:600}
+  .nav-links a{color:#c9d3e2;text-decoration:none}
+  .nav-links a:hover{color:#fff}
+  .nav-links a[aria-current]{color:var(--amber)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--amber);color:var(--ink);font-weight:800;font-size:16px;border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;transition:transform .15s ease,background .15s ease,box-shadow .15s ease;font-family:inherit}
+  .btn:hover{background:#ffc21a;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(245,179,1,.7)}
+  .btn-sm{padding:10px 16px;font-size:15px}
+  .phero{background:var(--ink);color:#e8edf5;position:relative;overflow:hidden;padding:64px 0 76px}
+  .phero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px);opacity:.9}
+  .phero h1{color:#fff;font-size:clamp(32px,4.6vw,50px);font-weight:800;max-width:880px}
+  .phero h1 em{font-style:normal;color:var(--amber)}
+  .phero .lead{font-size:19px;color:#b9c4d6;max-width:700px;margin:0}
+  .phero .eyebrow{color:var(--amber)}
+  section{padding:80px 0}
+  section.alt{background:#ece8df}
+  .center{text-align:center;max-width:720px;margin:0 auto 44px}
+  .center p{color:var(--muted);font-size:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .card p{color:var(--muted);margin:0;font-size:16px}
+  .final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px)}
+  .final h2{color:#fff;max-width:760px;margin:0 auto 14px}
+  .final p{color:#b9c4d6;font-size:18px;max-width:620px;margin:0 auto 30px}
+  footer{background:#0a1320;color:#7f8ba0;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap}
+  .foot-links{display:flex;gap:8px 18px;flex-wrap:wrap}
+  footer a{color:#b9c4d6;text-decoration:none}
+  footer a:hover{color:#fff}
+  @media (max-width:760px){
+    .nav .wrap{padding-top:10px;padding-bottom:10px}
+    .nav-links{order:3;width:100%;margin-left:0;gap:18px;font-size:14px;overflow-x:auto;white-space:nowrap;padding-bottom:2px}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:60px 0}
+    .phero{padding:44px 0 56px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+  /* ===== TA PODSTRONA ===== */
+  .doc{max-width:820px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:40px}
+  .doc h2{font-size:22px;margin:32px 0 10px}
+  .doc h2:first-child{margin-top:0}
+  .doc p,.doc li{color:#3a4557}
+  .doc ul{padding-left:22px;margin:0 0 1em}
+  .doc li{margin-bottom:6px}
+  .doc .upd{color:var(--muted);font-size:14px;margin-top:32px}
+  @media (max-width:600px){.doc{padding:24px}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="strona.html" class="logo" aria-label="Strona główna">
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></span>
+      <span data-brand>NazwaTMS</span>
+    </a>
+    <nav class="nav-links" aria-label="Podstrony">
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="o-nas.html">O nas</a>
+    </nav>
+    <a href="strona.html#kontakt" class="btn btn-sm">Zostaw kontakt</a>
+  </div>
+</header>
+
+<div class="phero">
+  <div class="wrap">
+    <div class="eyebrow">Dane osobowe</div>
+    <h1>Polityka prywatności</h1>
+    <p class="lead">Co dzieje się z danymi, które zostawiasz w formularzu kontaktowym.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="doc">
+      <h2>Kto jest administratorem danych</h2>
+      <p>Administratorem Twoich danych osobowych jest PRO-OUT sp. z o.o., NIP 683 21 55 012, adres: (do uzupełnienia). Kontakt w sprawie danych: <a href="#" data-mail>kontakt</a>.</p>
+
+      <h2>Jakie dane zbieramy</h2>
+      <p>Tylko te, które sam wpiszesz w formularz:</p>
+      <ul>
+        <li>imię i numer telefonu,</li>
+        <li>nazwę firmy i adres e-mail, jeśli je podasz,</li>
+        <li>przybliżoną liczbę aut w Twojej firmie.</li>
+      </ul>
+
+      <h2>Po co je zbieramy</h2>
+      <p>Wyłącznie po to, żeby skontaktować się z Tobą w sprawie prezentacji systemu, o którą prosisz. Nie wysyłamy newslettera i nie przekazujemy danych innym firmom do celów marketingowych.</p>
+
+      <h2>Na jakiej podstawie</h2>
+      <p>Na podstawie Twojej zgody, którą zaznaczasz w formularzu (art. 6 ust. 1 lit. a RODO). Zgodę możesz wycofać w każdej chwili, pisząc na <a href="#" data-mail>kontakt</a>. Wycofanie zgody nie wpływa na to, co zrobiliśmy wcześniej zgodnie z prawem.</p>
+
+      <h2>Jak długo je przechowujemy</h2>
+      <p>Do czasu wycofania zgody albo do zakończenia rozmów o współpracy. Jeśli podpiszemy umowę, dalej przetwarzamy dane już na podstawie umowy.</p>
+
+      <h2>Kto ma do nich dostęp</h2>
+      <p>Zgłoszenie z formularza trafia na naszą skrzynkę e-mail. Dostęp do danych mają nasi pracownicy i współpracownicy, którzy odpowiadają na zgłoszenia, oraz dostawca naszej poczty e-mail jako firma, która technicznie ją obsługuje.</p>
+
+      <h2>Twoje prawa</h2>
+      <p>Masz prawo:</p>
+      <ul>
+        <li>dostępu do swoich danych i otrzymania ich kopii,</li>
+        <li>poprawienia danych,</li>
+        <li>usunięcia danych,</li>
+        <li>ograniczenia przetwarzania,</li>
+        <li>przeniesienia danych,</li>
+        <li>wycofania zgody w każdej chwili,</li>
+        <li>złożenia skargi do Prezesa Urzędu Ochrony Danych Osobowych.</li>
+      </ul>
+
+      <h2>Pliki cookie i czcionki</h2>
+      <p>Strona nie używa plików cookie ani narzędzi do śledzenia odwiedzin. Czcionkę Manrope pobiera z serwerów Google Fonts, dlatego Twoja przeglądarka łączy się z serwerami Google i przekazuje im swój adres IP.</p>
+
+      <p class="upd">Ostatnia aktualizacja: listopad 2026.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Masz pytanie o swoje dane?</h2>
+    <p>Napisz do nas. Odpowiemy po ludzku, bez prawniczego żargonu.</p>
+    <a href="strona.html#kontakt" class="btn">Zostaw kontakt</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> PRO-OUT sp. z o.o. · <span data-brand>NazwaTMS</span>: TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
+    <nav class="foot-links" aria-label="Stopka">
+      <a href="o-nas.html">O nas</a>
+      <a href="jak-to-dziala.html">Jak to działa u nas</a>
+      <a href="wdrozenie.html">Wdrożenie</a>
+      <a href="polityka-prywatnosci.html" aria-current="page">Polityka prywatności</a>
+      <a href="#" data-mail>kontakt</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* USTAWIENIA: zmień tak samo jak w strona.html */
+const CONFIG = { BRAND: "NazwaTMS", EMAIL: "kontakt@pro-out.pl" };
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = CONFIG.BRAND);
+document.querySelectorAll("[data-mail]").forEach(a => { a.href = "mailto:" + CONFIG.EMAIL; a.textContent = CONFIG.EMAIL; });
+document.getElementById("year").textContent = new Date().getFullYear();
+document.title = "Polityka prywatności · " + CONFIG.BRAND;
+</script>
+</body>
+</html>
