@@ -3,7 +3,7 @@
 ## Czym jest projekt
 Strona sprzedażowa jednej usługi: system TMS i automatyzacja AI dla właścicieli firm transportowych. Cel strony to zebranie kontaktu od odwiedzającego.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
-Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, adres: do uzupełnienia). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
+Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, Śledziowice 271, 32-020 Wieliczka). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
 Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS”).
 
 ## Z czego się składa / co gdzie leży
@@ -17,7 +17,7 @@ Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS�
 - Ustawienia: obiekt `CONFIG` na końcu `strona.html` (`BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`) oraz krótszy `CONFIG` (`BRAND`, `EMAIL`) na końcu każdej podstrony. Zmieniasz nazwę marki, zmieniasz ją we wszystkich plikach. `EMAIL` to `kontakt@pro-out.pl`.
 - Formularz: gdy `FORM_ENDPOINT` jest pusty, otwiera program pocztowy z gotową wiadomością na `EMAIL`. Gdy jest ustawiony, wysyła JSON metodą POST.
 - Docelowy adres formularza: na razie e-mail kontakt@pro-out.pl. Formspree/Make/n8n: (do uzupełnienia).
-- Do uzupełnienia na stronie: zdjęcie Adriana (`o-nas.html`), zrzuty ekranu bez danych kontrahentów (`jak-to-dziala.html`), adres spółki (`polityka-prywatnosci.html`).
+- Do uzupełnienia na stronie: zdjęcie Adriana (`o-nas.html`), zrzuty ekranu bez danych kontrahentów (`jak-to-dziala.html`). Adres spółki w polityce jest już wpisany.
 - Rekomendacje innych firm: sekcja powstanie dopiero przy pierwszej prawdziwej opinii. Nigdy nie wymyślaj opinii.
 - Repozytorium: prywatne na GitHubie, `https://github.com/PROOUT/PRO-OUT-TMS-AI-Strona`, gałąź `main`. Na komputerze nie ma `gh`, logowanie robi Git Credential Manager.
 - Hosting i domena: (do uzupełnienia).
