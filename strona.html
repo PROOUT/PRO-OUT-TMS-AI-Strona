@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TMS od przewoźnika</title>
+<meta name="description" content="System TMS i automatyzacja AI dla firm transportowych, wdrażane przez ludzi, którzy sami prowadzą firmę transportową w całej UE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0f1b2d;
+    --ink-2:#1a2a42;
+    --ink-3:#2a3d5a;
+    --paper:#f5f3ee;
+    --card:#ffffff;
+    --text:#1b2433;
+    --muted:#5b6678;
+    --line:#e2ded4;
+    --amber:#f5b301;
+    --amber-d:#d99a00;
+    --ok:#1f8a4c;
+    --err:#c0392b;
+    --radius:14px;
+    --shadow:0 20px 50px -20px rgba(15,27,45,.35);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--text);
+    font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+  h3{font-size:19px;font-weight:700}
+  p{margin:0 0 1em}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--amber-d);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:22px;height:3px;background:var(--amber);border-radius:2px}
+
+  /* NAV */
+  .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px;text-decoration:none}
+  .logo-mark{width:32px;height:32px;border-radius:8px;background:var(--amber);display:grid;place-items:center}
+  .logo-mark svg{width:20px;height:20px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--amber);color:var(--ink);font-weight:800;font-size:16px;
+    border:0;border-radius:10px;padding:14px 22px;cursor:pointer;text-decoration:none;
+    transition:transform .15s ease, background .15s ease, box-shadow .15s ease;
+    font-family:inherit;
+  }
+  .btn:hover{background:#ffc21a;transform:translateY(-1px);box-shadow:0 10px 24px -10px rgba(245,179,1,.7)}
+  .btn:active{transform:translateY(0)}
+  .btn-sm{padding:10px 16px;font-size:15px}
+  .btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08);box-shadow:none}
+
+  /* HERO */
+  .hero{background:var(--ink);color:#e8edf5;position:relative;overflow:hidden;padding:72px 0 88px}
+  .hero::after{ /* road lines */
+    content:"";position:absolute;left:0;right:0;bottom:0;height:6px;
+    background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px);opacity:.9;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero h1{color:#fff;font-size:clamp(34px,5.2vw,56px);font-weight:800}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero .lead{font-size:19px;color:#b9c4d6;max-width:560px}
+  .hero .eyebrow{color:var(--amber)}
+  .proof{display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:0;list-style:none;color:#cfd8e6;font-size:15px}
+  .proof li{display:flex;align-items:center;gap:8px}
+  .proof svg{flex:none;width:18px;height:18px;color:var(--amber)}
+
+  /* FORM */
+  .form-card{background:var(--card);color:var(--text);border-radius:18px;padding:30px;box-shadow:var(--shadow);position:relative}
+  .form-card h3{font-size:22px;margin-bottom:4px}
+  .form-card .sub{color:var(--muted);font-size:15px;margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+  .field label span{font-weight:500;color:var(--muted)}
+  .field input,.field select{
+    width:100%;font:inherit;font-size:16px;color:var(--text);
+    padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fbfaf7;
+    transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--ink-3);background:#fff;box-shadow:0 0 0 4px rgba(42,61,90,.12)}
+  .field.invalid input,.field.invalid select{border-color:var(--err);background:#fff8f7}
+  .field .msg{display:none;color:var(--err);font-size:13px;margin-top:5px}
+  .field.invalid .msg{display:block}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:6px 0 18px;line-height:1.45}
+  .consent input{margin-top:3px;width:17px;height:17px;flex:none;accent-color:var(--ink)}
+  .consent.invalid{color:var(--err)}
+  .form-card .btn{width:100%;padding:16px}
+  .form-note{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .thanks{display:none;text-align:center;padding:24px 4px}
+  .thanks .ico{width:64px;height:64px;border-radius:50%;background:#e6f4ec;color:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
+  .thanks .ico svg{width:32px;height:32px}
+  .form-card.sent form{display:none}
+  .form-card.sent .thanks{display:block}
+
+  /* SECTIONS */
+  section{padding:88px 0}
+  .center{text-align:center;max-width:720px;margin:0 auto 48px}
+  .center p{color:var(--muted);font-size:18px}
+
+  .pains{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+  .pain{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .pain .q{font-size:30px;line-height:1;color:var(--amber-d);font-weight:800;margin-bottom:10px}
+  .pain p{margin:0;font-weight:600}
+  .pain small{display:block;color:var(--muted);font-weight:500;margin-top:8px;font-size:15px}
+
+  /* DIFFERENTIATOR */
+  .diff{background:var(--ink-2);color:#e8edf5}
+  .diff h2{color:#fff}
+  .diff .center p{color:#aab6c9}
+  .diff .eyebrow{color:var(--amber)}
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .col{border-radius:var(--radius);padding:30px}
+  .col.them{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+  .col.us{background:#fff;color:var(--text);box-shadow:var(--shadow);position:relative}
+  .col.us::before{content:"Tak pracujemy";position:absolute;top:-12px;left:30px;background:var(--amber);color:var(--ink);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px;border-radius:6px}
+  .col h3{margin-bottom:18px}
+  .col.them h3{color:#aab6c9}
+  .col ul{list-style:none;margin:0;padding:0}
+  .col li{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.08)}
+  .col.us li{border-top-color:var(--line)}
+  .col li:first-child{border-top:0}
+  .col li svg{flex:none;width:20px;height:20px;margin-top:3px}
+  .col.them li{color:#aab6c9}
+  .col.them li svg{color:#6b7a91}
+  .col.us li svg{color:var(--ok)}
+  .quote{
+    margin:48px auto 0;max-width:820px;text-align:center;font-size:clamp(20px,2.6vw,26px);
+    font-weight:700;color:#fff;line-height:1.4;
+  }
+  .quote span{color:var(--amber)}
+
+  /* FEATURES */
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .feat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:transform .2s, box-shadow .2s}
+  .feat:hover{transform:translateY(-3px);box-shadow:0 16px 34px -20px rgba(15,27,45,.35)}
+  .feat .ic{width:46px;height:46px;border-radius:12px;background:#fff4d1;color:var(--ink);display:grid;place-items:center;margin-bottom:16px}
+  .feat .ic svg{width:24px;height:24px}
+  .feat p{color:var(--muted);margin:0;font-size:16px}
+
+  /* AI */
+  .ai-sec{background:linear-gradient(180deg,#fff 0%,#fbf7ea 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .ai-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .ai-item{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:var(--radius);padding:26px 26px 22px}
+  .ai-item p{color:var(--muted);margin:0;font-size:16px}
+  .ai-tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--amber);padding:4px 10px;border-radius:6px;margin-bottom:12px}
+  .ai-note{text-align:center;color:var(--muted);font-weight:600;margin:32px auto 0;max-width:620px}
+
+  /* STEPS */
+  .steps-sec{background:#ece8df}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:s}
+  .step{position:relative;padding:26px;background:var(--card);border-radius:var(--radius);border:1px solid var(--line)}
+  .step::before{
+    counter-increment:s;content:counter(s);
+    display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+    background:var(--ink);color:var(--amber);font-weight:800;margin-bottom:14px;
+  }
+  .step p{color:var(--muted);margin:0;font-size:16px}
+
+  /* FAQ */
+  .faq{max-width:820px;margin:0 auto}
+  details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px;padding:0 22px}
+  summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:24px;font-weight:600;color:var(--amber-d);transition:transform .2s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{color:var(--muted);padding-bottom:18px;margin:0}
+
+  /* FINAL CTA */
+  .final{background:var(--ink);color:#fff;text-align:center;position:relative;overflow:hidden}
+  .final::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:6px;
+    background:repeating-linear-gradient(90deg,var(--amber) 0 60px,transparent 60px 110px);
+  }
+  .final h2{color:#fff;max-width:760px;margin:0 auto 14px}
+  .final p{color:#b9c4d6;font-size:18px;max-width:600px;margin:0 auto 30px}
+  .final .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+  footer{background:#0a1320;color:#7f8ba0;font-size:14px;padding:28px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#b9c4d6;text-decoration:none}
+
+  /* mobile sticky CTA */
+  .mcta{display:none}
+
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr;gap:40px}
+    .pains,.steps{grid-template-columns:1fr 1fr}
+    .features{grid-template-columns:1fr 1fr}
+    .compare{grid-template-columns:1fr}
+    .col.us{order:-1}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    .wrap{padding:0 16px}
+    section{padding:64px 0}
+    .hero{padding:48px 0 64px}
+    .pains,.steps,.features,.row2,.ai-grid{grid-template-columns:1fr}
+    .form-card{padding:22px}
+    .nav .btn-sm{display:none}
+    .mcta{
+      display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;
+      transform:translateY(140%);transition:transform .25s ease;
+    }
+    .mcta.show{transform:none}
+    .mcta .btn{width:100%;box-shadow:0 10px 30px -8px rgba(0,0,0,.45)}
+    footer{padding-bottom:90px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAWIGACJA ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a href="#" class="logo" aria-label="Strona główna">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#0f1b2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>
+      </span>
+      <span data-brand>NazwaTMS</span>
+    </a>
+    <a href="#kontakt" class="btn btn-sm">Umów prezentację</a>
+  </div>
+</header>
+
+<!-- ============ HERO + FORMULARZ ============ -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">TMS i automatyzacja AI od przewoźnika</div>
+      <h1>Sami wozimy towar po całej Unii. <em>Znamy transport od podszewki.</em></h1>
+      <p class="lead">Dlatego wdrażamy w firmach transportowych system TMS i automatyzację AI, które zdejmują z biura przepisywanie zleceń, pilnowanie CMR-ek i wystawianie faktur. Wszystko, co Ci pokażemy, najpierw działa u nas.</p>
+      <ul class="proof">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Własna firma transportowa na trasach w całej UE</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Rozmawiasz z przewoźnikiem, nie z handlowcem</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pokaz na przykładach z Twojej firmy</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bez zobowiązań</li>
+      </ul>
+    </div>
+
+    <div class="form-card" id="kontakt">
+      <form id="leadForm" novalidate>
+        <h3>Zostaw kontakt, oddzwonimy</h3>
+        <p class="sub">Krótka rozmowa o Twojej firmie. Pokażemy, co da się uprościć i zautomatyzować już od pierwszego tygodnia.</p>
+
+        <div class="field" data-f="name">
+          <label for="f-name">Imię</label>
+          <input id="f-name" name="imie" type="text" autocomplete="given-name" placeholder="np. Marek">
+          <div class="msg">Podaj imię.</div>
+        </div>
+
+        <div class="field" data-f="phone">
+          <label for="f-phone">Telefon</label>
+          <input id="f-phone" name="telefon" type="tel" autocomplete="tel" inputmode="tel" placeholder="np. 600 100 200">
+          <div class="msg">Podaj numer telefonu (min. 9 cyfr).</div>
+        </div>
+
+        <div class="row2">
+          <div class="field" data-f="company">
+            <label for="f-company">Firma <span>(opcjonalnie)</span></label>
+            <input id="f-company" name="firma" type="text" autocomplete="organization" placeholder="Nazwa firmy">
+          </div>
+          <div class="field" data-f="fleet">
+            <label for="f-fleet">Ile masz aut?</label>
+            <select id="f-fleet" name="flota">
+              <option value="">Wybierz</option>
+              <option>1–5</option>
+              <option>6–15</option>
+              <option>16–50</option>
+              <option>Powyżej 50</option>
+              <option>Jestem spedytorem / bez własnych aut</option>
+            </select>
+            <div class="msg">Wybierz wielkość floty.</div>
+          </div>
+        </div>
+
+        <div class="field" data-f="email">
+          <label for="f-email">E-mail <span>(opcjonalnie)</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" placeholder="adres@firma.pl">
+          <div class="msg">Ten adres e-mail wygląda na niepoprawny.</div>
+        </div>
+
+        <!-- pułapka na boty, niewidoczna dla ludzi -->
+        <div class="hp" aria-hidden="true"><label>Strona www<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+        <label class="consent" id="consentWrap">
+          <input type="checkbox" id="f-consent" name="zgoda">
+          <span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie prezentacji systemu. Dane przetwarzamy tylko w tym celu. Możesz wycofać zgodę w każdej chwili.</span>
+        </label>
+
+        <button class="btn" type="submit" id="submitBtn">Chcę zobaczyć system</button>
+        <p class="form-note">Nie wysyłamy spamu. Zadzwonimy raz, w dogodnej porze.</p>
+      </form>
+
+      <div class="thanks" role="status" aria-live="polite">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <h3>Dzięki, mamy Twój kontakt!</h3>
+        <p class="sub" id="thanksText">Odezwiemy się najszybciej, jak to możliwe. Przygotuj pytania, na które Excel nie daje Ci odpowiedzi.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PROBLEMY ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Znamy to z własnego biura</div>
+      <h2>Brzmi znajomo?</h2>
+      <p>To nie są przypadki z prezentacji. To nasze własne poniedziałki, zanim zbudowaliśmy ten system.</p>
+    </div>
+    <div class="pains">
+      <div class="pain"><div class="q">„</div><p>Zlecenia w Excelu, ustalenia na WhatsAppie, reszta w głowie dyspozytora.</p><small>A jak dyspozytor jest na urlopie, staje pół firmy.</small></div>
+      <div class="pain"><div class="q">„</div><p>Faktura czeka, bo ktoś nie doniósł CMR-ki.</p><small>Pieniądze za kurs wpływają tygodnie później, niż mogłyby.</small></div>
+      <div class="pain"><div class="q">„</div><p>Nie wiesz, który kurs naprawdę zarabia.</p><small>Paliwo, opłaty drogowe i puste kilometry zjadają marżę po cichu.</small></div>
+      <div class="pain"><div class="q">„</div><p>Zlecenia spływają mailem po niemiecku, francusku i włosku, a ktoś je ręcznie przepisuje.</p><small>Godziny pracy biura dziennie, a do tego literówki w adresach i datach.</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WYRÓŻNIK ============ -->
+<section class="diff">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Co nas wyróżnia</div>
+      <h2>Nie jesteśmy software house’em, który „robi też logistykę”</h2>
+      <p>Prowadzimy własną firmę transportową i jeździmy po całej Unii. Mamy auta, kierowców, klientów z różnych krajów i te same problemy co Ty. TMS i automatyzacje AI powstały, bo sami ich potrzebowaliśmy.</p>
+    </div>
+    <div class="compare">
+      <div class="col them">
+        <h3>Typowy dostawca oprogramowania</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Zna transport z ankiet i rozmów z klientami</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Wdrożenie prowadzi ktoś, kto nigdy nie planował kursu</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Funkcje „na papierze”, które w praktyce nikomu nie służą</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Trzeba tłumaczyć, czym jest CMR, fracht czy pusty przebieg</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>„AI” jako hasło w ofercie, bez pomysłu, co ma robić w spedycji</li>
+        </ul>
+      </div>
+      <div class="col us">
+        <h3>My, czyli przewoźnik</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Korzystamy z systemu codziennie we własnej firmie, na trasach w całej UE</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wdrażają Cię ludzie, którzy sami planują trasy i rozliczają kierowców</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Każda nowa funkcja najpierw przechodzi test na naszych autach</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mówimy Twoim językiem, bez tłumaczenia branży od zera</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wdrażamy AI tam, gdzie u nas samych realnie oszczędza godziny pracy biura</li>
+        </ul>
+      </div>
+    </div>
+    <p class="quote">„Jeśli coś nie działa w naszej firmie, <span>nie trafi do Twojej</span>.”</p>
+  </div>
+</section>
+
+<!-- ============ FUNKCJE ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Co dostajesz</div>
+      <h2>Cała firma transportowa w jednym miejscu</h2>
+      <p>Bez pięciu programów, segregatorów i karteczek na monitorze.</p>
+    </div>
+    <div class="features">
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+        <h3>Zlecenia i spedycja</h3>
+        <p>Od przyjęcia zlecenia do rozliczenia. Każdy w biurze widzi, co się dzieje z kursem.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+        <h3>Planowanie floty</h3>
+        <p>Kto jedzie, czym i kiedy wraca. Mniej pustych kilometrów, mniej telefonów.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></div>
+        <h3>CMR i faktury</h3>
+        <p>Dokumenty przypięte do kursu, faktura wystawiona od ręki. Szybciej dostajesz pieniądze.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
+        <h3>Rentowność kursów</h3>
+        <p>Widzisz, ile realnie zostaje z frachtu po kosztach. Na kursie, kliencie i aucie.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <h3>Kontakt z kierowcą</h3>
+        <p>Kierowca wie, gdzie jedzie dalej, a Ty wiesz, na jakim etapie jest kurs.</p>
+      </div>
+      <div class="feat">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
+        <h3>Terminy pod kontrolą</h3>
+        <p>Przeglądy, OC, badania i uprawnienia kierowców. Przypomnienie przychodzi zawczasu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AUTOMATYZACJA AI ============ -->
+<section class="ai-sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Automatyzacja AI</div>
+      <h2>AI, które robi nudną robotę za Twoje biuro</h2>
+      <p>Nie sprzedajemy „sztucznej inteligencji” jako hasła. Wdrażamy konkretne automatyzacje, które u nas samych zdjęły z biura najwięcej przepisywania.</p>
+    </div>
+    <div class="ai-grid">
+      <div class="ai-item">
+        <span class="ai-tag">Zlecenia</span>
+        <h3>Zlecenie z maila prosto do systemu</h3>
+        <p>AI czyta zlecenie z maila lub PDF-a, także po niemiecku, francusku czy włosku, i wpisuje załadunek, rozładunek, daty i fracht. Spedytor tylko zatwierdza.</p>
+      </div>
+      <div class="ai-item">
+        <span class="ai-tag">Dokumenty</span>
+        <h3>CMR-ka ze zdjęcia, faktura od ręki</h3>
+        <p>Kierowca robi zdjęcie CMR-ki, system sam ją odczytuje, przypina do kursu i przygotowuje fakturę do wysyłki.</p>
+      </div>
+      <div class="ai-item">
+        <span class="ai-tag">Klienci</span>
+        <h3>Odpowiedzi „gdzie jest mój towar?”</h3>
+        <p>Automatyczne informacje dla klienta o statusie kursu, bez dzwonienia do dyspozytora i kierowcy.</p>
+      </div>
+      <div class="ai-item">
+        <span class="ai-tag">Raporty</span>
+        <h3>Raport na poniedziałek rano</h3>
+        <p>Podsumowanie tygodnia: rentowność kursów, puste kilometry, zaległe płatności i dokumenty, na które ktoś jeszcze czeka.</p>
+      </div>
+    </div>
+    <p class="ai-note">Zaczynamy od jednej automatyzacji, która da Ci najwięcej czasu. Kolejne dokładamy, gdy pierwsza działa.</p>
+  </div>
+</section>
+
+<!-- ============ JAK TO WYGLĄDA ============ -->
+<section class="steps-sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Jak zaczynamy</div>
+      <h2>Prosto, po przewoźnicku</h2>
+      <p>Bez długich ofert i prezentacji ze slajdami.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h3>Zostawiasz kontakt</h3><p>Wystarczy imię i telefon. Zajmie Ci to 20 sekund.</p></div>
+      <div class="step"><h3>Krótka rozmowa</h3><p>Pytamy, jak dziś pracujesz, co Cię najbardziej wkurza w papierologii i co da się zautomatyzować.</p></div>
+      <div class="step"><h3>Pokaz na Twoich przykładach</h3><p>Pokazujemy system na kursach podobnych do Twoich, a nie na wymyślonym demo.</p></div>
+      <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, pomagamy przenieść dane i wdrożyć zespół. Jeśli nie, rozstajemy się w zgodzie.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Pytania</div>
+      <h2>Najczęstsze pytania przewoźników</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Mam kilka aut. Czy to nie za duży system dla mnie?</summary>
+        <p>Nie. Zaczynaliśmy jako mała firma i wiemy, że przy kilku autach właściciel często sam jest dyspozytorem i księgowym. Właśnie wtedy porządek w zleceniach i dokumentach oszczędza najwięcej czasu.</p>
+      </details>
+      <details>
+        <summary>Czy muszę od razu rzucić Excela?</summary>
+        <p>Nie musisz. Pomagamy przenieść to, co już masz, i przechodzimy krok po kroku, żeby firma nie stanęła ani na jeden dzień.</p>
+      </details>
+      <details>
+        <summary>Jeżdżę po całej Europie. Czy to ogarnie transport międzynarodowy?</summary>
+        <p>Tak, bo sami jeździmy po całej UE. Znamy z praktyki zlecenia w obcych językach, rozliczenia w euro, opłaty drogowe w różnych krajach i wymagania pakietu mobilności.</p>
+      </details>
+      <details>
+        <summary>Czy AI nie narobi błędów w zleceniach?</summary>
+        <p>AI przygotowuje dane, a ostateczną decyzję podejmuje człowiek. Spedytor widzi, co zostało odczytane, i zatwierdza jednym kliknięciem. Znika przepisywanie, a kontrola zostaje u Ciebie.</p>
+      </details>
+      <details>
+        <summary>Ile trwa wdrożenie?</summary>
+        <p>To zależy od wielkości firmy i tego, ile danych chcesz przenieść. Podczas rozmowy powiemy wprost, ile to potrwa u Ciebie.</p>
+      </details>
+      <details>
+        <summary>Ile to kosztuje?</summary>
+        <p>Cena zależy od liczby aut i użytkowników. Konkretną kwotę podamy po krótkiej rozmowie, bez ukrytych opłat i bez wciskania modułów, których nie potrzebujesz.</p>
+      </details>
+      <details>
+        <summary>Dlaczego mam Wam zaufać?</summary>
+        <p>Bo gramy w tej samej lidze. Jeśli system nie działa, odczuwamy to najpierw we własnej firmie. Nie mamy interesu, żeby sprzedać Ci coś, czego sami byśmy nie używali.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KOŃCOWE CTA ============ -->
+<section class="final">
+  <div class="wrap">
+    <h2>Porozmawiajmy jak przewoźnik z przewoźnikiem</h2>
+    <p>Zostaw numer. Oddzwonimy, posłuchamy, jak pracujesz, i pokażemy, co można uprościć i zautomatyzować z pomocą AI.</p>
+    <div class="actions">
+      <a href="#kontakt" class="btn" data-focus-form>Zostaw kontakt</a>
+      <a href="#" class="btn btn-ghost" id="phoneLink" hidden>Zadzwoń teraz</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year"></span> <span data-brand>NazwaTMS</span>. TMS i automatyzacja AI od przewoźnika dla przewoźników.</div>
+    <div><a href="#" id="mailLink">kontakt</a></div>
+  </div>
+</footer>
+
+<div class="mcta" id="mcta"><a href="#kontakt" class="btn" data-focus-form>Zostaw kontakt, oddzwonimy</a></div>
+
+<script>
+/* =====================================================================
+   USTAWIENIA. Zmień tylko te linijki.
+   ---------------------------------------------------------------------
+   BRAND        nazwa Twojej usługi (pojawi się w logo i stopce)
+   EMAIL        adres, na który mają trafiać zgłoszenia
+   PHONE        Twój numer (pusty = przycisk "Zadzwoń" się nie pokaże)
+   FORM_ENDPOINT  adres formularza z Formspree / Make / Zapier / n8n.
+                Jeśli pusty, po kliknięciu otworzy się program pocztowy
+                z gotową wiadomością do EMAIL (działa bez serwera).
+   ===================================================================== */
+const CONFIG = {
+  BRAND: "NazwaTMS",
+  EMAIL: "kontakt@twojafirma.pl",
+  PHONE: "",              // np. "+48 600 100 200"
+  FORM_ENDPOINT: ""       // np. "https://formspree.io/f/xxxxxxx"
+};
+
+/* ---------- dane z CONFIG ---------- */
+document.querySelectorAll("[data-brand]").forEach(el => el.textContent = CONFIG.BRAND);
+document.title = CONFIG.BRAND + ": TMS od przewoźnika";
+document.getElementById("year").textContent = new Date().getFullYear();
+const mailLink = document.getElementById("mailLink");
+mailLink.href = "mailto:" + CONFIG.EMAIL;
+mailLink.textContent = CONFIG.EMAIL;
+if (CONFIG.PHONE) {
+  const p = document.getElementById("phoneLink");
+  p.href = "tel:" + CONFIG.PHONE.replace(/\s/g, "");
+  p.textContent = "Zadzwoń: " + CONFIG.PHONE;
+  p.hidden = false;
+}
+
+/* ---------- formularz ---------- */
+const form = document.getElementById("leadForm");
+const card = document.getElementById("kontakt");
+const btn = document.getElementById("submitBtn");
+const $ = id => document.getElementById(id);
+
+function setInvalid(key, bad) {
+  const f = form.querySelector('[data-f="' + key + '"]');
+  if (f) f.classList.toggle("invalid", bad);
+  return bad;
+}
+
+function validate() {
+  const name = $("f-name").value.trim();
+  const phoneDigits = $("f-phone").value.replace(/\D/g, "");
+  const email = $("f-email").value.trim();
+  let bad = false;
+  bad = setInvalid("name", name.length < 2) || bad;
+  bad = setInvalid("phone", phoneDigits.length < 9) || bad;
+  bad = setInvalid("fleet", !$("f-fleet").value) || bad;
+  bad = setInvalid("email", email !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) || bad;
+  const noConsent = !$("f-consent").checked;
+  $("consentWrap").classList.toggle("invalid", noConsent);
+  bad = noConsent || bad;
+  return !bad;
+}
+
+form.addEventListener("input", e => {
+  const f = e.target.closest(".field");
+  if (f && f.classList.contains("invalid")) validate();
+  if (e.target.id === "f-consent") $("consentWrap").classList.remove("invalid");
+});
+form.addEventListener("change", e => {
+  if (e.target.id === "f-consent" || e.target.id === "f-fleet") {
+    if (form.querySelector(".invalid")) validate();
+  }
+});
+
+function payload() {
+  return {
+    imie: $("f-name").value.trim(),
+    telefon: $("f-phone").value.trim(),
+    firma: $("f-company").value.trim(),
+    flota: $("f-fleet").value,
+    email: $("f-email").value.trim(),
+    zrodlo: "Strona TMS",
+    data: new Date().toLocaleString("pl-PL")
+  };
+}
+
+form.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (form.website.value) return;            // bot
+  if (!validate()) {
+    const first = form.querySelector(".invalid input, .invalid select, #consentWrap.invalid input");
+    if (first) first.focus();
+    return;
+  }
+  const d = payload();
+
+  if (CONFIG.FORM_ENDPOINT) {
+    btn.disabled = true; btn.textContent = "Wysyłam…";
+    try {
+      const r = await fetch(CONFIG.FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(d)
+      });
+      if (!r.ok) throw new Error(r.status);
+      card.classList.add("sent");
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Chcę zobaczyć system";
+      alert("Nie udało się wysłać formularza. Spróbuj ponownie albo napisz na " + CONFIG.EMAIL);
+    }
+    return;
+  }
+
+  // Bez serwera: gotowa wiadomość w programie pocztowym
+  const body =
+    "Dzień dobry,\n\nproszę o kontakt w sprawie prezentacji systemu.\n\n" +
+    "Imię: " + d.imie + "\nTelefon: " + d.telefon +
+    "\nFirma: " + (d.firma || "-") + "\nLiczba aut: " + d.flota +
+    "\nE-mail: " + (d.email || "-") + "\n";
+  window.location.href = "mailto:" + CONFIG.EMAIL +
+    "?subject=" + encodeURIComponent("Prośba o prezentację TMS: " + d.imie) +
+    "&body=" + encodeURIComponent(body);
+  $("thanksText").textContent = "Otworzyliśmy Twój program pocztowy z gotową wiadomością. Kliknij „Wyślij”, a odezwiemy się najszybciej, jak to możliwe.";
+  card.classList.add("sent");
+});
+
+/* ---------- przyciski "Zostaw kontakt" przewijają i ustawiają kursor ---------- */
+document.querySelectorAll("[data-focus-form]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  card.scrollIntoView({ behavior: "smooth", block: "center" });
+  setTimeout(() => { if (!card.classList.contains("sent")) $("f-name").focus({ preventScroll: true }); }, 500);
+}));
+
+/* ---------- przyklejony przycisk na telefonie ---------- */
+const mcta = document.getElementById("mcta");
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(([en]) => mcta.classList.toggle("show", !en.isIntersecting && window.scrollY > 200))
+    .observe(card);
+}
+</script>
+</body>
+</html>
