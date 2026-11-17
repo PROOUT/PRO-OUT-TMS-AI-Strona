@@ -3,7 +3,7 @@
 ## Czym jest projekt
 Strona sprzedażowa jednej usługi: system TMS i automatyzacja AI dla właścicieli firm transportowych. Cel strony to zebranie kontaktu od odwiedzającego.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
-Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, Śledziowice 271, 32-020 Wieliczka). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
+Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, Śledziejowice 271, 32-020 Wieliczka). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
 Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS”).
 
 ## Z czego się składa / co gdzie leży
@@ -12,9 +12,10 @@ Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS�
   - `jak-to-dziala.html`: case study z PRO-OUT Transport (przed i po, przebieg, liczby oszczędności, narzędzia).
   - `wdrozenie.html`: 5 kroków wdrożenia, czego potrzebujemy, 5S/kaizen, zdanie o cenie.
   - `o-nas.html`: Adrian, dwie firmy, cztery zasady.
+  - `kontakt.html`: telefon 508 821 284 (link `tel:`), e-mail, adres Śledziejowice 271, 32-020 Wieliczka (link do Map Google, bez wbudowanej mapy, żeby nie zmieniać polityki prywatności), godziny otwarcia pn–pt 10:00–16:00. Telefon, adres i godziny są wpisane dwa razy: w treści strony i w danych dla Google (`application/ld+json`, schema.org `LocalBusiness`) na górze pliku. Zmieniasz jedno, zmieniasz oba.
   - `polityka-prywatnosci.html`: RODO dla formularza.
 - Podstrony mają wspólny blok CSS oznaczony `WSPÓLNE`. Zmiana w nim to zmiana we wszystkich podstronach. Każda podstrona kończy się przyciskiem do `strona.html#kontakt`.
-- Ustawienia: obiekt `CONFIG` na końcu `strona.html` (`BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`) oraz krótszy `CONFIG` (`BRAND`, `EMAIL`) na końcu każdej podstrony. Zmieniasz nazwę marki, zmieniasz ją we wszystkich plikach. `EMAIL` to `kontakt@pro-out.pl`.
+- Ustawienia: obiekt `CONFIG` na końcu `strona.html` (`BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`) oraz krótszy `CONFIG` (`BRAND`, `EMAIL`) na końcu każdej podstrony. Zmieniasz nazwę marki, zmieniasz ją we wszystkich plikach. `EMAIL` to `kontakt@pro-out.pl`, `PHONE` to `+48 508 821 284`.
 - Formularz: gdy `FORM_ENDPOINT` jest pusty, otwiera program pocztowy z gotową wiadomością na `EMAIL`. Gdy jest ustawiony, wysyła JSON metodą POST.
 - Docelowy adres formularza: na razie e-mail kontakt@pro-out.pl. Formspree/Make/n8n: (do uzupełnienia).
 - Do uzupełnienia na stronie: zdjęcie Adriana (`o-nas.html`), zrzuty ekranu bez danych kontrahentów (`jak-to-dziala.html`). Adres spółki w polityce jest już wpisany.
@@ -34,7 +35,7 @@ Czcionka: Manrope z Google Fonts, a gdy jej brak, Segoe UI lub systemowa. Kolory
 ## Język i ton tekstów
 Tylko po polsku. Zwracamy się do czytelnika na „Ty”, prosto i po przewoźnicku („CMR-ki”, „fracht”, „puste kilometry”), bez korpomowy.
 Nie wymyślaj opinii klientów, liczb ani statystyk. Liczby na `jak-to-dziala.html` pochodzą z bazy Transport-TMS: około 50 frachtów miesięcznie, średnia z trzech miesięcy. Czas na fracht podał Adrian: około 5 minut na CMR i 3–5 minut na fakturę.
-Nie publikujemy: liczby aut, listy krajów (piszemy tylko „UE i Wielka Brytania”), lat działalności, dat uruchomienia automatów, nazwy korporacji Adriana (piszemy „międzynarodowa korporacja z branży automotive”), imion kierowców i wspólnika, nazw kontrahentów, kwot, godzin wsparcia, linku do LinkedIna.
+Nie publikujemy: liczby aut, listy krajów (piszemy tylko „UE i Wielka Brytania”), lat działalności, dat uruchomienia automatów, nazwy korporacji Adriana (piszemy „międzynarodowa korporacja z branży automotive”), imion kierowców i wspólnika, nazw kontrahentów, kwot, godzin wsparcia (godziny otwarcia biura na `kontakt.html` są wyjątkiem, Adrian je zatwierdził), linku do LinkedIna.
 Cena: na stronie bez kwot („najpierw liczymy, ile oszczędzisz”). Model rozliczenia omawiamy tylko w rozmowie.
 Lista funkcji na `strona.html` jest ogólna. Właściciel ma ją jeszcze sprawdzić: (do uzupełnienia, co faktycznie działa).
 
