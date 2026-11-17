@@ -21,10 +21,10 @@
   body{margin:0;background:var(--paper);color:var(--text);font-family:Manrope,"Segoe UI",system-ui,-apple-system,Arial,sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
   a{color:inherit}
   .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h1,h2,h3{line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em;text-wrap:balance}
   h2{font-size:clamp(28px,4vw,40px);font-weight:800}
   h3{font-size:19px;font-weight:700}
-  p{margin:0 0 1em}
+  p{margin:0 0 1em;text-wrap:pretty}
   .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-d);margin-bottom:14px}
   .eyebrow::before{content:"";width:22px;height:3px;background:var(--amber);border-radius:2px}
   .nav{position:sticky;top:0;z-index:20;background:rgba(15,27,45,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.06)}
@@ -69,6 +69,8 @@
     .wrap{padding:0 16px}
     section{padding:60px 0}
     .phero{padding:44px 0 56px}
+    .foot-links{gap:0 20px}
+    .foot-links a{display:inline-block;padding:10px 0}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 
@@ -90,6 +92,8 @@
   }
   @media (max-width:600px){
     .two,.rules{grid-template-columns:1fr}
+    /* mniejsze zdjęcie, żeby tekst o Adrianie był widać od razu */
+    .photo{max-width:200px}
   }
 </style>
 </head>
