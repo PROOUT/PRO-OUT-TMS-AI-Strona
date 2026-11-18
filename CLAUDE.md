@@ -23,6 +23,19 @@ Nazwa usługi i marki: (do uzupełnienia, w plikach stoi zastępcze „NazwaTMS�
 - Repozytorium: prywatne na GitHubie, `https://github.com/PROOUT/PRO-OUT-TMS-AI-Strona`, gałąź `main`. Na komputerze nie ma `gh`, logowanie robi Git Credential Manager.
 - Hosting i domena: (do uzupełnienia).
 
+## Sprawdzanie strony
+Polecenie „sprawdź stronę” uruchamia skill `sprawdz-strone` (18 pytań TAK/NIE). Wartości do porównania:
+- Gdzie: pliki `.html` w tym folderze, otwierane z dysku. Adresu w internecie jeszcze nie ma.
+- Podstrony: `strona.html`, `jak-to-dziala.html`, `wdrozenie.html`, `o-nas.html`, `kontakt.html`, `polityka-prywatnosci.html`.
+- Główny cel: formularz `strona.html#kontakt`.
+- Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`).
+- Marka: zastępcze „NazwaTMS” (do uzupełnienia).
+- Ceny: na stronie bez kwot.
+- Zakazane: wykrzykniki, słowo „innowacyjny”, wymyślone opinie, rzeczy z listy „Nie publikujemy”.
+- Zaślepki do wyłapania: „NazwaTMS”, „do uzupełnienia”.
+- Wysyłka formularza: na razie świadomie przez program pocztowy (`mailto:`) na kontakt@pro-out.pl, docelowo `FORM_ENDPOINT` (do uzupełnienia).
+- Elementy wspólne: menu, stopka, blok CSS `WSPÓLNE` na podstronach.
+
 ## Kolory i styl
 Styl „drogowy”: ciemny granat i bursztynowy akcent, jak oznakowanie drogi. Pasy w stylu linii na jezdni oddzielają hero i końcowe CTA. Karty są zaokrąglone (14–18 px).
 - `--ink #0f1b2d`, `--ink-2 #1a2a42`, `--ink-3 #2a3d5a`: tła ciemnych sekcji
