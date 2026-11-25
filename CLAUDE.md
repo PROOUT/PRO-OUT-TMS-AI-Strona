@@ -91,11 +91,12 @@ Wygląd: kremowe tło, nocne indygo i fiolety z kwadratów logo, limonkowa „li
 - Karty nie mają cienia, tylko cienką obwódkę `inset 0 0 0 1px var(--line)`. Wyróżniona karta (np. „My, czyli przewoźnik”, „Teraz, automatycznie”, cena) ma fioletową poświatę `--glow`.
 - Wysokości: przycisk 56 px, mały przycisk w menu 36 px, pole formularza 48 px. Wszystko, w co się klika, ma co najmniej 44 px.
 - Linia jezdni: pas 6 px, kreski 60 px co 110 px. Jest na dole pierwszego ekranu, 32 px nad krawędzią, i na górze końcowego zaproszenia.
-- Punkty przełamania: 960 px (jedna kolumna w pierwszym ekranie, siatki po 2), 760 px (menu z trzema kreskami na jasnym pasku), 600 px (wszystko w jednej kolumnie, przycisk przyklejony na dole).
+- Linki w górnym menu nigdy nie łamią się na dwie linijki (`white-space:nowrap`). Gdy dochodzi nowy link albo dłuższy napis, sprawdź menu przy 761–800 px. To najciaśniejsze miejsce przed przejściem na trzy kreski.
+- Punkty przełamania: 960 px (jedna kolumna w pierwszym ekranie, siatki po 2, ciaśniejsze odstępy w menu: 18 px między linkami), 760 px (menu z trzema kreskami na jasnym pasku), 600 px (wszystko w jednej kolumnie, przycisk przyklejony na dole).
 
 **Skąd są komponenty**
 - Źródłem wyglądu są makiety na płótnie „Strona TMS — klocki (wariant C)”: https://claude.ai/artifact/UtaX4hhn7U1Xyt7c1TDoXs. Mają 7 zakładek, ponumerowanych jak w `klocki-do-iteracji.md`. Każdy klocek jest w wersji na komputer (1440 px) i na telefon (390 px). Warianty A, B i C oraz logo są na płótnie „PRO-OUT — system projektowy”: https://claude.ai/artifact/Bghja37jdVt4MXD2XcuZZ3.
-- Z makiet bierzemy tylko wygląd. Teksty w makietach są propozycjami i część różni się od strony: telefon usunięty, pole „Kiedy zadzwonić?”, nowe sekcje. Obowiązują teksty z plików `.html`. Ramki „Decyzja Adriana” i znaczniki „Działa u nas” są tylko na makietach i nie trafiają na stronę.
+- Z makiet bierzemy tylko wygląd. Teksty w makietach są propozycjami i część różni się od strony: telefon usunięty, nowe sekcje, inne nagłówki. Pole „Kiedy zadzwonić?” jest już na stronie, ale ma dwie opcje (10–13 i 13–16), bez „obojętnie” z makiety, i jest opcjonalne. Obowiązują teksty z plików `.html`. Ramki „Decyzja Adriana” i znaczniki „Działa u nas” są tylko na makietach i nie trafiają na stronę.
 - W kodzie komponenty to klasy z bloku `WSPÓLNE`:
   - `.nav` i `.mnav` (menu i menu na telefonie, zakładka 0.1);
   - `.btn`, `.btn-arrow`, `.btn-light`, `.btn-ghost`, `.btn-sm` i `.more-link` (przyciski, 0.2);
