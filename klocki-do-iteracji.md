@@ -18,10 +18,10 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
 
 - [ ] **Górny pasek z menu**: logo, Jak to działa u nas, Wdrożenie, O nas, Kontakt, przycisk „Zostaw kontakt”
   - [ ] Wpisać prawdziwą nazwę marki zamiast „NazwaTMS” (raport 1) **[decyzja Adriana]**
-  - [ ] Wariant na telefon z ikoną menu, gdyby dłuższa nazwa się nie mieściła (DS 4)
+  - [x] Wariant na telefon z ikoną menu, gdyby dłuższa nazwa się nie mieściła (DS 4)
 - [ ] **Przyciski**: główny, drugorzędny, link ze strzałką
-  - [ ] Widoczny fokus z klawiatury (DS 6)
-- [ ] **Nadtytuły nad nagłówkami**: ciemny bursztyn ma za mały kontrast, zmienić na ciemniejszy (DS 1)
+  - [x] Widoczny fokus z klawiatury (DS 6)
+- [x] **Nadtytuły nad nagłówkami**: ciemny bursztyn ma za mały kontrast, zmienić na ciemniejszy (DS 1)
 - [ ] **Zaproszenie do kontaktu na końcu strony**: granatowy pas z linią jezdni
   - [ ] Wszędzie dać drugi przycisk „Zadzwoń: 508 821 284”, bo 4 z 5 person wolą dzwonić (raport, wynik)
 - [ ] **Stopka**
@@ -37,8 +37,8 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
   - [ ] „Zdejmują z biura”: dopisać małego przewoźnika, który sam jest biurem (raport 11)
   - [ ] „Pokaz na przykładach z Twojej firmy” vs „na kursach podobnych do Twoich”: wybrać jedno (raport 13)
 - [ ] **1.2 Formularz**: Imię, Telefon, Firma, Ile masz aut?, E-mail, zgoda, „Chcę zobaczyć system”
-  - [ ] Zdanie o czasie wdrożenia „od pierwszego tygodnia” kłóci się z „powiemy po rozmowie” (raport 6, 9)
-  - [ ] Pole albo wybór „kiedy zadzwonić”, skoro obiecujemy „w dogodnej porze” (raport 6)
+  - [x] Zdanie o czasie wdrożenia „od pierwszego tygodnia” kłóci się z „powiemy po rozmowie” (raport 6, 9)
+  - [x] Pole albo wybór „kiedy zadzwonić”, skoro obiecujemy „w dogodnej porze” (raport 6)
   - [ ] Pewna wysyłka bez programu pocztowego: `FORM_ENDPOINT` (Formspree, Make, n8n) (raport 6) **[decyzja Adriana]**
   - [ ] Numer telefonu przy formularzu dla tych, którzy wolą dzwonić
 - [ ] **1.3 „Brzmi znajomo?”**: cztery karty z bólami
@@ -46,7 +46,7 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
   - [ ] „Godziny pracy biura dziennie” gryzie się z „~7,5 h miesięcznie” na case study (raport 10)
 - [ ] **1.4 Wyróżnik**: „Nie jesteśmy software house’em…”, typowy dostawca vs my
   - [ ] Nagłówek bez słowa „software house”, prostszym językiem (raport 11)
-  - [ ] Szary tekst lewej kolumny rozjaśnić, bo ma kontrast 3,3:1 (DS 11)
+  - [x] Szary tekst lewej kolumny rozjaśnić, bo ma kontrast 3,3:1 (DS 11)
 - [ ] **1.5 Funkcje**: sześć kart „Cała firma transportowa w jednym miejscu”
   - [ ] Zostawić tylko to, co naprawdę działa, a resztę oznaczyć „w przygotowaniu” albo usunąć: planowanie floty, terminy (raport 4) **[decyzja Adriana]**
 - [ ] **1.6 Automatyzacja AI**: cztery karty (zlecenia, dokumenty, klienci, raporty)
@@ -64,7 +64,7 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
   - [ ] [nowy] „U nas wszystko jest na papierze. Od czego zacząć?” (raport 15)
   - [ ] [nowy] „Mam ciężarówki, nie busy. Czy to dla mnie?” (raport 7)
   - [ ] [nowy] „Co, jeśli automat stanie w weekend?” (raport 14) **[decyzja Adriana]**
-  - [ ] Plus przy pytaniach: lepszy kontrast i widoczny fokus (DS 13)
+  - [x] Plus przy pytaniach: lepszy kontrast i widoczny fokus (DS 13)
 - [ ] **1.9 Zaproszenie**: „Porozmawiajmy jak przewoźnik z przewoźnikiem”
 
 ---
@@ -123,7 +123,7 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
 
 - [ ] **5.1 Pierwszy ekran**: „Zadzwoń, napisz albo przyjedź”
 - [ ] **5.2 Cztery karty**: telefon, e-mail, adres, godziny
-  - [ ] Napis „Zadzwoń →” w kartach: ciemniejszy kolor, bo kontrast jest za słaby (DS 1)
+  - [x] Napis „Zadzwoń →” w kartach: ciemniejszy kolor, bo kontrast jest za słaby (DS 1)
 - [ ] **5.3 Zaproszenie**: „Wolisz, żebyśmy to my zadzwonili?”
 
 ---

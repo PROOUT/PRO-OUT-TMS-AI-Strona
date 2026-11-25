@@ -61,7 +61,7 @@
   .logo-name{display:inline-flex;align-items:center;font-family:var(--f-logo);font-size:16px;letter-spacing:.02em;line-height:1;white-space:nowrap}
   .logo-dash{display:inline-block;width:.42em;height:.14em;border-radius:.07em;background:var(--indigo-2);margin:0 .12em}
   .nav-links{display:flex;gap:28px;margin-left:auto}
-  .nav-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--on-dark-3);text-decoration:none;font-size:15px;font-weight:500}
+  .nav-links a{min-height:44px;display:inline-flex;align-items:center;color:var(--on-dark-3);text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
   .nav-links a:hover{color:#fff}
   .nav-links a[aria-current]{color:#fff;box-shadow:inset 0 -2px 0 var(--lime)}
   .menu-btn{display:none;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;align-items:center;justify-content:center}
@@ -133,6 +133,8 @@
   .foot-bottom{margin-top:40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.10);font-size:13px;line-height:1.6}
 
   @media (max-width:960px){
+    .nav .wrap{gap:16px}
+    .nav-links{gap:18px}
     .foot-grid{grid-template-columns:1fr 1fr}
     .foot-brand{grid-column:1/-1}
   }
@@ -290,7 +292,7 @@
       <a href="o-nas.html">O nas</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
-    <a href="#kontakt" class="btn btn-sm">Umów prezentację</a>
+    <a href="#kontakt" class="btn btn-sm">Zostaw kontakt</a>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mnav"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   </div>
 </header>
@@ -307,7 +309,7 @@
       <a href="o-nas.html">O nas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="kontakt.html">Kontakt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
-  <a href="#kontakt" class="btn btn-light btn-arrow">Umów prezentację</a>
+  <a href="#kontakt" class="btn btn-light btn-arrow">Zostaw kontakt</a>
 </div>
 
 <!-- ============ HERO + FORMULARZ ============ -->
@@ -328,7 +330,7 @@
     <div class="form-card" id="kontakt">
       <form id="leadForm" novalidate>
         <h3>Zostaw kontakt, oddzwonimy</h3>
-        <p class="sub">Krótka rozmowa o Twojej firmie. Pokażemy, co da się uprościć i zautomatyzować już od pierwszego tygodnia.</p>
+        <p class="sub">Krótka rozmowa o Twojej firmie. Pokażemy, co da się uprościć i zautomatyzować.</p>
 
         <div class="field" data-f="name">
           <label for="f-name">Imię</label>
@@ -359,6 +361,15 @@
             </select>
             <div class="msg">Wybierz wielkość floty.</div>
           </div>
+        </div>
+
+        <div class="field" data-f="when">
+          <label for="f-when">Kiedy zadzwonić? <span>(opcjonalnie)</span></label>
+          <select id="f-when" name="pora">
+            <option value="">Wybierz porę</option>
+            <option>Przed południem, 10–13</option>
+            <option>Po południu, 13–16</option>
+          </select>
         </div>
 
         <div class="field" data-f="email">
@@ -397,10 +408,10 @@
       <p>To nie są przypadki z prezentacji. To nasze własne poniedziałki, zanim zbudowaliśmy ten system.</p>
     </div>
     <div class="pains">
-      <div class="pain"><div class="q">„</div><p>Zlecenia w Excelu, ustalenia na WhatsAppie, reszta w głowie dyspozytora.</p><small>A jak dyspozytor jest na urlopie, staje pół firmy.</small></div>
-      <div class="pain"><div class="q">„</div><p>Faktura czeka, bo ktoś nie doniósł CMR-ki.</p><small>Pieniądze za kurs wpływają tygodnie później, niż mogłyby.</small></div>
-      <div class="pain"><div class="q">„</div><p>Nie wiesz, który kurs naprawdę zarabia.</p><small>Paliwo, opłaty drogowe i puste kilometry zjadają marżę po cichu.</small></div>
-      <div class="pain"><div class="q">„</div><p>Zlecenia spływają mailem po niemiecku, francusku i włosku, a ktoś je ręcznie przepisuje.</p><small>Godziny pracy biura dziennie, a do tego literówki w adresach i datach.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Zlecenia w Excelu, ustalenia na WhatsAppie, reszta w głowie dyspozytora.</p><small>A jak dyspozytor jest na urlopie, staje pół firmy.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Faktura czeka, bo ktoś nie doniósł CMR-ki.</p><small>Pieniądze za kurs wpływają tygodnie później, niż mogłyby.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Nie wiesz, który kurs naprawdę zarabia.</p><small>Paliwo, opłaty drogowe i puste kilometry zjadają marżę po cichu.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Zlecenia spływają mailem po niemiecku, francusku i włosku, a ktoś je ręcznie przepisuje.</p><small>Godziny pracy biura dziennie, a do tego literówki w adresach i datach.</small></div>
     </div>
   </div>
 </section>
@@ -709,6 +720,7 @@ function payload() {
     telefon: $("f-phone").value.trim(),
     firma: $("f-company").value.trim(),
     flota: $("f-fleet").value,
+    pora: $("f-when").value,
     email: $("f-email").value.trim(),
     zrodlo: "Strona TMS",
     data: new Date().toLocaleString("pl-PL")
@@ -747,6 +759,7 @@ form.addEventListener("submit", async e => {
     "Dzień dobry,\n\nproszę o kontakt w sprawie prezentacji systemu.\n\n" +
     "Imię: " + d.imie + "\nTelefon: " + d.telefon +
     "\nFirma: " + (d.firma || "-") + "\nLiczba aut: " + d.flota +
+    "\nKiedy zadzwonić: " + (d.pora || "obojętnie") +
     "\nE-mail: " + (d.email || "-") + "\n";
   window.location.href = "mailto:" + CONFIG.EMAIL +
     "?subject=" + encodeURIComponent("Prośba o prezentację TMS: " + d.imie) +
