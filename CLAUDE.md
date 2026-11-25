@@ -37,15 +37,7 @@ Polecenie „sprawdź stronę” uruchamia skill `sprawdz-strone` (18 pytań TAK
 - Elementy wspólne: menu, stopka, blok CSS `WSPÓLNE` we wszystkich plikach.
 
 ## Kolory i styl
-Wariant C z makiet „Strona TMS — klocki (wariant C)”: krem, nocne indygo i fiolety z kwadratów logo, limonkowa linia jezdni na dole pierwszego ekranu i na górze końcowego zaproszenia. Pierwszy ekran ma przejście od indygo do fioletu. Nagłówki są cienkie, z pogrubionym pierwszym fragmentem w `<strong>`. Karty mają zaokrąglenie 16 px i cienką obwódkę, przyciski 8 px. Główny przycisk ma kwadrat ze strzałką (klasa `btn-arrow`).
-- `--ink #0D0B2B`, `--ink-2 #15133A`, `--ink-3 #08071F`: tekst, ciemne sekcje, stopka
-- `--indigo #3D3DF5`, `--indigo-2 #6E70FA`, `--indigo-3 #9BA0FF`, `--indigo-4 #C3C7FF`, `--indigo-bg #E6E8FF`: kolory z logo, ikony, tła ikon
-- `--link #2B2BC7`: linki, nadtytuły, fokus z klawiatury; `--lime #BFFFA2`: linia jezdni i detale na ciemnym tle (nigdy jako tekst na jasnym)
-- `--paper #F6F5F1`, `--paper-2 #EEEDE7`: tła sekcji; `--card #fff`; `--line #E0DED6`
-- `--text #0D0B2B`, `--text-2 #34324A`, `--muted #67657A`; `--ok #0B6E45`, `--err #B8242A`
-- Każdy tekst ma kontrast co najmniej 4,5:1 do tła.
-
-Czcionki z Google Fonts: Inter Tight (nagłówki), Inter (tekst), JetBrains Mono (nadtytuły, numery kroków), Michroma (tylko nazwa w logo). Gdy ich brak, Segoe UI lub systemowa. Zmiana czcionek to też zmiana zdania o Google Fonts w `polityka-prywatnosci.html`. Kolory zmieniaj tylko przez zmienne w `:root`. Strona ma działać na telefonie: punkty przełamania układu to 960 px, 760 px (menu z trzema kreskami) i 600 px.
+Cały design system (kolory, kroje, odstępy, komponenty) jest opisany niżej, w punkcie „3 · Ton i wygląd”.
 
 ## Język i ton tekstów
 Tylko po polsku. Zwracamy się do czytelnika na „Ty”, prosto i po przewoźnicku („CMR-ki”, „fracht”, „puste kilometry”), bez korpomowy.
@@ -69,6 +61,54 @@ Lista funkcji na `strona.html` jest ogólna. Właściciel ma ją jeszcze sprawdz
 Zakazy działają lepiej niż nakazy:
 
 > Bez wykrzykników. Bez słowa „innowacyjny". Bez zdjęć z banku zdjęć, na których ludzie w garniturach podają sobie ręce.
+
+#### Design system (wariant C)
+Wygląd: kremowe tło, nocne indygo i fiolety z kwadratów logo, limonkowa „linia jezdni”. Ma budzić zaufanie jak firma przewozowa, a nie wyglądać jak startupowy gadżet. Wszystkie wartości są zmiennymi w `:root` w bloku `WSPÓLNE`. Zmieniasz je tylko tam, we wszystkich sześciu plikach naraz.
+
+**Kolory**
+- `--ink #0D0B2B` (nocne indygo): tekst główny, tła ciemnych sekcji, główny przycisk. `--ink-2 #15133A`: sekcja wyróżnika i menu na telefonie. `--ink-3 #08071F`: stopka.
+- Fiolety z logo: `--indigo #3D3DF5`, `--indigo-2 #6E70FA`, `--indigo-3 #9BA0FF`, `--indigo-4 #C3C7FF`. Służą do kresek przy nadtytułach, ikon, kwadratu ze strzałką w przycisku i podkreśleń linków. `--indigo-bg #E6E8FF` to tło ikon i motta.
+- `--link #2B2BC7`: linki, tekst nadtytułów, ramka fokusu z klawiatury. Na ciemnym tle fokus jest `#C3C7FF`.
+- `--lime #BFFFA2`: linia jezdni, haczyki w pierwszym ekranie, numery kroków, plakietka „Tak pracujemy”. Tylko na ciemnym tle albo jako tło pod ciemnym tekstem, nigdy jako tekst na jasnym.
+- Tła: `--paper #F6F5F1` (zwykła sekcja), `--paper-2 #EEEDE7` (`section.alt`), `#fff` (`section.white`), `--card #fff`, pola formularza `--field #FBFAF7`.
+- Tekst: `--text #0D0B2B`, `--text-2 #34324A` (opisy), `--muted #67657A` (podpisy). Na ciemnym: biały, `#D6D5EA` (opisy w pierwszym ekranie), `#A3A2C2` (opisy w ciemnych sekcjach i stopce).
+- Linie: `--line #E0DED6` (obwódki kart), `--line-2 #CFCBC3` (ramki pól). Stany: `--ok #0B6E45` na `#E3F4EA`, `--err #B8242A` na `#FFF8F7`.
+- Pierwszy ekran: przejście z góry na dół `#0D0B2B → #1E1E8C → #3D3DF5 → #1E1E8C`. Bez innych gradientów.
+- Każdy tekst ma kontrast co najmniej 4,5:1 do swojego tła.
+
+**Kroje** (Google Fonts, zapasowo Segoe UI albo systemowy)
+- Inter Tight do nagłówków. H1 ma 38–56 px, H2 30–44 px, oba waga 300 (cienkie), a pierwszy fragment w `<strong>` ma wagę 600, np. `<strong>Prosto,</strong> po przewoźnicku`. Odstęp między literami jest ujemny (−4% dla H1, −3,5% dla H2). H3 ma 19–21 px, waga 600.
+- Inter do tekstu: 17 px (16 px na telefonie), interlinia 1,6. Opisy w kartach 15–16 px. Drobny tekst (zgoda, przypisy) 13 px.
+- JetBrains Mono do nadtytułów (12 px, wersaliki, odstęp +10%, z kreską 22×3 px przed tekstem), numerów kroków, plakietek i zaślepek.
+- Michroma tylko w nazwie w logu, nigdzie indziej.
+- Zmiana krojów to też zmiana zdania o Google Fonts w `polityka-prywatnosci.html`.
+
+**Odstępy i kształty**
+- Treść ma maksymalnie 1160 px szerokości i margines boczny 24 px (20 px na telefonie).
+- Sekcje mają 96 px odstępu u góry i u dołu (64 px na telefonie). Pod nagłówkiem sekcji (`.head`) jest 48 px (32 px na telefonie). Między nadtytułem a nagłówkiem jest 18 px.
+- Siatki kart mają odstęp 20 px (liczby 16 px, porównanie 24 px). Karty mają 24 px wnętrza (28 px dla większych).
+- Zaokrąglenia: 16 px karty, 18 px formularz i karta ceny, 12 px pytania FAQ i tła ikon, 8 px przyciski i pola, 6 px plakietki, pełne dla pigułek z narzędziami.
+- Karty nie mają cienia, tylko cienką obwódkę `inset 0 0 0 1px var(--line)`. Wyróżniona karta (np. „My, czyli przewoźnik”, „Teraz, automatycznie”, cena) ma fioletową poświatę `--glow`.
+- Wysokości: przycisk 56 px, mały przycisk w menu 36 px, pole formularza 48 px. Wszystko, w co się klika, ma co najmniej 44 px.
+- Linia jezdni: pas 6 px, kreski 60 px co 110 px. Jest na dole pierwszego ekranu, 32 px nad krawędzią, i na górze końcowego zaproszenia.
+- Punkty przełamania: 960 px (jedna kolumna w pierwszym ekranie, siatki po 2), 760 px (menu z trzema kreskami na jasnym pasku), 600 px (wszystko w jednej kolumnie, przycisk przyklejony na dole).
+
+**Skąd są komponenty**
+- Źródłem wyglądu są makiety na płótnie „Strona TMS — klocki (wariant C)”: https://claude.ai/artifact/UtaX4hhn7U1Xyt7c1TDoXs. Mają 7 zakładek, ponumerowanych jak w `klocki-do-iteracji.md`. Każdy klocek jest w wersji na komputer (1440 px) i na telefon (390 px). Warianty A, B i C oraz logo są na płótnie „PRO-OUT — system projektowy”: https://claude.ai/artifact/Bghja37jdVt4MXD2XcuZZ3.
+- Z makiet bierzemy tylko wygląd. Teksty w makietach są propozycjami i część różni się od strony: telefon usunięty, pole „Kiedy zadzwonić?”, nowe sekcje. Obowiązują teksty z plików `.html`. Ramki „Decyzja Adriana” i znaczniki „Działa u nas” są tylko na makietach i nie trafiają na stronę.
+- W kodzie komponenty to klasy z bloku `WSPÓLNE`:
+  - `.nav` i `.mnav` (menu i menu na telefonie, zakładka 0.1);
+  - `.btn`, `.btn-arrow`, `.btn-light`, `.btn-ghost`, `.btn-sm` i `.more-link` (przyciski, 0.2);
+  - `.eyebrow`, `.tag` i pigułki `.tools` (drobne elementy, 0.3);
+  - `.final` (zaproszenie, 0.4);
+  - `footer` (stopka, 0.5);
+  - `.mcta` (przyklejony pasek, 0.6);
+  - `.phero` i `.hero` (pierwszy ekran);
+  - `.head` (nadtytuł, nagłówek i opis sekcji);
+  - `.card` (karta).
+
+  Ciemne sekcje mają klasę `dark`, która przełącza kolory tekstu, nadtytułów i fokusu. Klocki konkretnych stron, np. formularz, FAQ, liczby i oś kroków, są w bloku `TA STRONA` danego pliku.
+- Nowy klocek budujemy z tych klas. Nowego koloru, kroju ani zaokrąglenia nie dodajemy bez zmiany tego opisu.
 
 ### 4 · Czego nie ruszać
 
