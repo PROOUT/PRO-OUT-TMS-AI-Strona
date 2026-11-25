@@ -34,8 +34,8 @@ Odhaczaj `[x]`, gdy klocek jest dopracowany.
 
 - [ ] **1.1 Pierwszy ekran**: „Sami wozimy towar po całej Unii. Znamy transport od podszewki.”, opis i cztery dowody
   - [ ] Jednym prostym zdaniem: co to jest TMS i co dokładnie dostaję, program czy automaty do poczty (raport 3, 11)
-  - [ ] „Zdejmują z biura”: dopisać małego przewoźnika, który sam jest biurem (raport 11)
-  - [ ] „Pokaz na przykładach z Twojej firmy” vs „na kursach podobnych do Twoich”: wybrać jedno (raport 13)
+  - [x] „Zdejmują z biura”: dopisać małego przewoźnika, który sam jest biurem (raport 11)
+  - [x] „Pokaz na przykładach z Twojej firmy” vs „na kursach podobnych do Twoich”: wybrać jedno (raport 13)
 - [ ] **1.2 Formularz**: Imię, Telefon, Firma, Ile masz aut?, E-mail, zgoda, „Chcę zobaczyć system”
   - [x] Zdanie o czasie wdrożenia „od pierwszego tygodnia” kłóci się z „powiemy po rozmowie” (raport 6, 9)
   - [x] Pole albo wybór „kiedy zadzwonić”, skoro obiecujemy „w dogodnej porze” (raport 6)
