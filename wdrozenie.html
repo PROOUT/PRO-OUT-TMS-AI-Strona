@@ -180,6 +180,10 @@
   .price p{color:var(--text-2);font-size:18px;line-height:1.6;margin:0}
   .price p + p{margin-top:12px}
   .price p strong{color:var(--ink);font-weight:600}
+  /* trzy przykłady cen w ramce cennika */
+  .price .need{margin:24px 0}
+  .price .card h3{margin:0 0 4px}
+  @media (min-width:601px){.price .need.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:960px){.need,.need.cols-3{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){
     .need,.need.cols-3{grid-template-columns:1fr}
@@ -234,12 +238,12 @@
     <div class="head">
       <div class="eyebrow">Jak to przebiega</div>
       <h2><strong>Pięć kroków</strong> od rozmowy do codziennej pracy</h2>
-      <p>Całość trwa od 7 do 14 dni, zależnie od konfiguracji u Ciebie. Przebieg jest taki sam, czy wozisz busami, czy ciężarówkami.</p>
+      <p>Całość trwa od 7 do 14 dni, zależnie od tego, co trzeba u Ciebie podłączyć i ustawić. Przebieg jest taki sam, czy wozisz busami, czy ciężarówkami.</p>
     </div>
     <ol class="timeline">
       <li><h3>Rozmowa</h3><p>Opowiadasz, jak dziś wygląda Twoja papierologia: od jakich spedycji przychodzą zlecenia, jak wracają CMR-ki, w czym wystawiasz faktury.</p></li>
       <li><h3>Wyliczenie oszczędności</h3><p>Liczymy razem: ile zleceń miesięcznie i ile minut biura idzie na każde. Liczby dostajesz, zanim cokolwiek postanowisz.</p></li>
-      <li><h3>Podłączenie i ustawienia</h3><p>Podłączamy Frachtomat do Twojej skrzynki i Twojego programu do faktur. Wskazujesz, z jakich adresów piszą Twoje spedycje. Dla każdej spedycji ustawiamy, jak mają się nazywać pliki i na jaki adres idą dokumenty.</p></li>
+      <li><h3>Podłączenie i ustawienia</h3><p>Podłączamy Frachtomat do Twojej skrzynki i Twojego programu do faktur. Wskazujesz, z jakich adresów piszą Twoje spedycje. Dla każdej spedycji ustawiamy, jak mają się nazywać pliki i na jaki adres idą dokumenty. Pomagamy Ci zainstalować na telefonie Telegram, darmową aplikację, w której dostajesz karty zleceń. Kierowca niczego nie instaluje.</p></li>
       <li><h3>Sprawdzenie na Twoich zleceniach</h3><p>Frachtomat pracuje na Twoich prawdziwych zleceniach i CMR-kach. Gdy nie jest pewien CMR-ki, nie zgaduje: pokazuje Ci ją na telefonie i czeka na Twoją decyzję.</p></li>
       <li><h3>Codzienna praca</h3><p>Zlecenie wpada do skrzynki, Ty przypisujesz kierowcę jednym kliknięciem, a kierowca dostaje zlecenie mailem. Po zdjęciu CMR faktura i skan idą do spedycji. Większość zleceń domyka się bez kliknięcia, reszta jednym kliknięciem.</p></li>
     </ol>
@@ -255,9 +259,9 @@
       <p>Nie musisz niczego wymieniać: ani skrzynki, ani programu do faktur. Frachtomat podłącza się do tego, czego już używasz.</p>
     </div>
     <div class="need">
-      <div class="card"><h3>Skrzynka pocztowa</h3><p>Dostęp do skrzynki, na którą przychodzą zlecenia od spedycji.</p></div>
-      <div class="card"><h3>Program do faktur</h3><p>Ten, w którym dziś wystawiasz faktury. Sprawdzimy za Ciebie, czy pozwala się połączyć. Jeśli trzeba, połączenie dobudujemy w ramach wdrożenia.</p></div>
-      <div class="card"><h3>Dysk w chmurze</h3><p>Na archiwum. Faktury i CMR-ki trafiają tam do poukładanych folderów: rok, miesiąc, spedycja.</p></div>
+      <div class="card"><h3>Skrzynka pocztowa</h3><p>Ta, na którą przychodzą zlecenia od spedycji. Przy Gmailu podłączenie to Twoja zgoda w koncie Google, bez podawania hasła. Możesz ją cofnąć w każdej chwili. Inną pocztę, np. we własnej domenie albo w Outlooku, podłączamy tak, jak ustalimy przy uruchomieniu.</p></div>
+      <div class="card"><h3>Program do faktur</h3><p>Ten, w którym dziś wystawiasz faktury. Sprawdzimy za Ciebie, czy pozwala się połączyć. Jeśli trzeba, połączenie dobudujemy w ramach uruchomienia. Nie masz programu do faktur? Pomożemy założyć taki, z którym Frachtomat działa, np. inFakt. Za sam program płacisz jego dostawcy.</p></div>
+      <div class="card"><h3>Dysk w chmurze</h3><p>Np. Dysk Google, na archiwum. Faktury i CMR-ki trafiają tam do poukładanych folderów: rok, miesiąc, spedycja.</p></div>
       <div class="card"><h3>Przykładowe zlecenia i CMR-ki</h3><p>Kilka Twoich dokumentów. Na nich ustawiamy Frachtomat i sprawdzamy, czy czyta je bez błędów.</p></div>
     </div>
   </div>
@@ -269,12 +273,12 @@
     <div class="head">
       <div class="eyebrow">Bezpieczeństwo</div>
       <h2><strong>Twoja poczta</strong> jest bezpieczna</h2>
-      <p>Frachtomat dostaje dostęp do Twojej skrzynki, więc mówimy wprost, co w niej robi.</p>
+      <p>Przy Gmailu dostęp dajesz zgodą w koncie Google, bez podawania hasła, i cofasz ją w każdej chwili. Mówimy wprost, co Frachtomat robi w Twojej skrzynce.</p>
     </div>
     <div class="need cols-3">
       <div class="card"><h3>Czyta tylko maile o zleceniach</h3><p>Maile z adresów spedycji, które sam wskażesz, i odpowiedzi kierowców w wątkach zleceń. Innych wiadomości nie czyta.</p></div>
       <div class="card"><h3>Dokumenty wysyła tylko spedycji</h3><p>Fakturę z Twojego programu do faktur i skan CMR wysyła na adres spedycji do dokumentów. Kierowca dostaje mailem tylko dane potrzebne do frachtu, bez stawki.</p></div>
-      <div class="card"><h3>Dane zostają u Ciebie</h3><p>W Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy i niczego nie zamyka u siebie.</p></div>
+      <div class="card"><h3>Dane zostają u Ciebie</h3><p>W Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy i niczego nie zamyka u siebie. Gdy zrezygnujesz albo nas zabraknie, faktury, CMR-ki i maile zostają w Twojej poczcie, Twoim programie do faktur i na Twoim dysku.</p></div>
     </div>
   </div>
 </section>
@@ -299,10 +303,18 @@
   <div class="wrap">
     <div class="price">
       <div class="eyebrow">Ile to kosztuje</div>
-      <h2><strong>Najpierw liczymy,</strong> ile oszczędzisz</h2>
-      <p><strong>Gdy korzystasz z Frachtomatu w całości:</strong> abonament miesięczny. Jego wysokość zależy od liczby zleceń.</p>
-      <p><strong>Gdy trzeba coś zbudować pod Ciebie:</strong> opłata jednorazowa za uruchomienie i abonament za utrzymanie i rozwój.</p>
-      <p>Dokładną kwotę podajemy po rozmowie, gdy już wiemy, ile oszczędzisz.</p>
+      <h2><strong>399&nbsp;zł miesięcznie</strong> za 50 zleceń</h2>
+      <p>Każde kolejne zlecenie to 7&nbsp;zł. Nigdy nie zapłacisz więcej niż 1&nbsp;699&nbsp;zł miesięcznie. Ceny netto.</p>
+      <p><strong>Liczy się tylko zlecenie, które Frachtomat przeprowadził sam,</strong> czyli sam wystawił fakturę. Anulowane i zrobione ręcznie się nie liczą.</p>
+      <div class="need cols-3">
+        <div class="card"><h3>399&nbsp;zł miesięcznie</h3><p>30 zleceń, ok. 3 auta</p></div>
+        <div class="card"><h3>749&nbsp;zł miesięcznie</h3><p>100 zleceń, ok. 10 aut</p></div>
+        <div class="card"><h3>1&nbsp;449&nbsp;zł miesięcznie</h3><p>200 zleceń, ok. 20 aut</p></div>
+      </div>
+      <p><strong>Bez umowy na rok.</strong> Wypowiadasz z miesiąca na miesiąc. Wolisz umowę na rok? Płacisz za 12 miesięcy jak za 10.</p>
+      <p><strong>Uruchomienie: 0&nbsp;zł.</strong></p>
+      <p><strong>Pierwszy miesiąc to pilotaż.</strong> Płacisz za niego cenę pierwszego miesiąca z cennika i to jest Twój pierwszy miesiąc abonamentu, a nie osobna opłata. Jeśli po 30 dniach Frachtomat nie przeprowadzi sam co najmniej 7 z 10 Twoich zleceń, oddajemy pieniądze.</p>
+      <p><strong>Dopłata tylko z wyceną na piśmie.</strong> Osobno płacisz tylko za to, co trzeba zbudować wyłącznie dla Ciebie, np. portal konkretnej spedycji albo jej procedury. Kwotę dostajesz na piśmie przed startem. Bez takiej wyceny dopłata wynosi 0&nbsp;zł.</p>
     </div>
   </div>
 </section>
@@ -316,7 +328,7 @@
     </div>
     <div class="need cols-3">
       <div class="card"><h3>Pracuje całą dobę</h3><p>Także w nocy i w weekend. Wyjątkiem są przerwy serwisowe, zwykle wieczorem.</p></div>
-      <div class="card"><h3>Opieka w abonamencie</h3><p>W godzinach pracy biura możesz do nas zadzwonić. Ta opieka jest w cenie abonamentu.</p></div>
+      <div class="card"><h3>Opieka w abonamencie</h3><p>W godzinach pracy biura możesz do nas zadzwonić. Ta opieka jest w cenie abonamentu, a abonament wypowiadasz z miesiąca na miesiąc.</p></div>
       <div class="card"><h3>Twój program może zostać</h3><p>Jeśli masz już program do prowadzenia firmy transportowej, nie musisz go wyłączać. Frachtomat działa obok niego.</p></div>
     </div>
   </div>

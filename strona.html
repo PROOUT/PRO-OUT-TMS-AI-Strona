@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frachtomat: automat dokumentów dla przewoźnika</title>
-<meta name="description" content="Frachtomat, automat dokumentów od przewoźnika dla przewoźników z 1–30 autami. Zlecenie trafia do kierowcy, a po zdjęciu CMR-ki faktura i skan idą do spedycji w kilka minut.">
+<meta name="description" content="Frachtomat, automat dokumentów od przewoźnika dla przewoźników, od jednego auta wzwyż. Zlecenie trafia do kierowcy, a po zdjęciu CMR-ki faktura i skan idą do spedycji w kilka minut.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Michroma&display=swap" rel="stylesheet">
@@ -252,6 +252,21 @@
   .calc-base{color:var(--text-2);font-size:15px;margin:16px 0 0}
   .assume{margin:16px 0 0;padding:0 0 0 20px;color:var(--text-2);font-size:15px;line-height:1.55}
   .assume li{margin-bottom:6px}
+  .field .hint{display:block;color:var(--muted);font-size:13px;line-height:1.45;margin-top:6px}
+
+  /* cennik */
+  .price{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+  .price-main{box-shadow:var(--glow);padding:32px;display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .price-main .price-from{font-family:var(--f-head);font-size:20px;line-height:1.3;font-weight:300;letter-spacing:-.02em;color:var(--ink);margin:0 0 16px}
+  .price-from b{display:block;font-size:clamp(52px,6vw,72px);line-height:1;font-weight:600;letter-spacing:-.04em;margin:4px 0 6px}
+  .price-main .price-rule{font-size:17px;margin:0 0 28px}
+  .price-main .btn{margin-top:auto}
+  .price-ex{display:flex;flex-direction:column;gap:16px;min-width:0}
+  .price-ex .stat{flex:1}
+  .price-terms{margin-top:24px;padding:28px}
+  .terms{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+  .terms li{display:flex;gap:12px;align-items:flex-start;color:var(--text-2);font-size:15px;line-height:1.55;min-width:0}
+  .terms svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--ok)}
 
   /* bezpieczeństwo */
   .safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -276,12 +291,17 @@
     .compare{grid-template-columns:1fr;gap:32px}
     .col.us{order:-1}
     .calc{grid-template-columns:1fr}
+    .price{grid-template-columns:1fr}
+    .price-ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media (max-width:600px){
     .hero{padding:32px 0 92px}
     .pains,.steps,.steps.flow,.safe,.stats,.row2{grid-template-columns:1fr}
     .form-card{padding:22px}
     .calc .card{padding:22px}
+    .price-main,.price-terms{padding:22px}
+    .price-main .btn{width:100%}
+    .price-ex,.terms{grid-template-columns:1fr}
     details{padding:0 18px}
     summary{font-size:16px}
     .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px 20px;background:rgba(246,245,241,.96);box-shadow:0 -1px 0 var(--line),0 -12px 32px -12px rgba(13,11,43,.25);transform:translateY(110%);transition:transform .25s ease}
@@ -328,7 +348,7 @@
     <div>
       <div class="eyebrow">Automat dokumentów od przewoźnika</div>
       <h1><strong>Kierowca robi zdjęcie <span class="nw">CMR-ki.</span></strong> Spedycja ma fakturę i skan, zanim kierowca odpali silnik.</h1>
-      <p class="lead">Frachtomat przekazuje kierowcy zlecenie od spedycji, pilnuje, czy je potwierdził, a po rozładunku sam wystawia fakturę i wysyła ją spedycji razem ze skanem CMR-ki. Dla przewoźników z 1 do 30 aut, którzy dostają zlecenia mailem od spedycji. Ty klikasz tylko wtedy, gdy coś jest niejasne.</p>
+      <p class="lead">Frachtomat przekazuje kierowcy zlecenie od spedycji, pilnuje, czy je potwierdził, a po rozładunku sam wystawia fakturę i wysyła ją spedycji razem ze skanem CMR-ki. Dla przewoźników, którzy dostają zlecenia mailem od spedycji, od jednego auta wzwyż. Ty klikasz tylko wtedy, gdy coś jest niejasne.</p>
       <ul class="proof">
         <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Od czerwca do listopada 2026 przez Frachtomat przeszło 186 zleceń w firmie przewozowej, w której powstał. W listopadzie 9 na 10 zleceń domknęło się bez kliknięcia, reszta jednym kliknięciem.</li>
       </ul>
@@ -337,7 +357,7 @@
     <div class="form-card" id="kontakt">
       <form id="leadForm" novalidate>
         <h3>Zostaw kontakt, oddzwonimy</h3>
-        <p class="sub">Krótka rozmowa o Twojej firmie. Pokażemy, co da się uprościć i zautomatyzować.</p>
+        <p class="sub">Krótka rozmowa o Twojej firmie. Pokażemy, co Frachtomat zrobi za Ciebie w papierach.</p>
 
         <div class="field" data-f="name">
           <label for="f-name">Imię</label>
@@ -390,17 +410,17 @@
 
         <label class="consent" id="consentWrap">
           <input type="checkbox" id="f-consent" name="zgoda">
-          <span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie prezentacji systemu. Dane przetwarzamy tylko w tym celu. Możesz wycofać zgodę w każdej chwili. <a href="polityka-prywatnosci.html" target="_blank">Polityka prywatności</a>.</span>
+          <span>Zgadzam się na kontakt telefoniczny lub mailowy w sprawie Frachtomatu. Dane przetwarzamy tylko w tym celu. Możesz wycofać zgodę w każdej chwili. <a href="polityka-prywatnosci.html" target="_blank">Polityka prywatności</a>.</span>
         </label>
 
-        <button class="btn btn-arrow" type="submit" id="submitBtn">Chcę zobaczyć system</button>
+        <button class="btn btn-arrow" type="submit" id="submitBtn">Proszę o telefon</button>
         <p class="form-note">Nie wysyłamy spamu. Zadzwonimy raz, w dogodnej porze.</p>
       </form>
 
       <div class="thanks" role="status" aria-live="polite">
         <div class="ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
         <h3>Dzięki, mamy Twój kontakt.</h3>
-        <p class="sub" id="thanksText">Odezwiemy się najszybciej, jak to możliwe. Przygotuj pytania, na które Excel nie daje Ci odpowiedzi.</p>
+        <p class="sub" id="thanksText">Oddzwonimy w porze, którą wybrałeś. Na rozmowę przygotuj 3 zlecenia od spedycji, z którą najwięcej współpracujesz.</p>
       </div>
     </div>
   </div>
@@ -437,7 +457,7 @@
         <ul>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Zna transport z ankiet i rozmów z klientami</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Uruchomienie prowadzi ktoś, kto nigdy nie czekał na CMR-kę od kierowcy</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Funkcje „na papierze”, które w praktyce nikomu nie służą</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Funkcje, które dobrze wyglądają w ofercie, a w praktyce nikomu nie służą</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Trzeba mu tłumaczyć, czym jest CMR, fracht czy prefaktura</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>„AI” jako hasło w ofercie, bez pomysłu, co ma robić u przewoźnika</li>
         </ul>
@@ -473,7 +493,7 @@
       </div>
       <div class="step">
         <h3>Wybierasz kierowcę</h3>
-        <p>Na telefon dostajesz kartę zlecenia z przyciskami kierowców. Klikasz, a kierowca dostaje osobnego maila, w swoim języku, ze wszystkim, czego potrzebuje do frachtu: miejsce załadunku i rozładunku, towar, waga i ilość, numery referencyjne. Bez PDF-a od spedycji i bez stawki.</p>
+        <p>Kartę zlecenia z przyciskami kierowców dostajesz na telefon, w darmowej aplikacji Telegram. Klikasz, a kierowca dostaje osobnego maila, w swoim języku, ze wszystkim, czego potrzebuje do frachtu: miejsce załadunku i rozładunku, towar, waga i ilość, numery referencyjne. Bez PDF-a od spedycji i bez stawki.</p>
         <span class="tag soft">Co robisz Ty: jedno kliknięcie</span>
       </div>
       <div class="step">
@@ -521,8 +541,9 @@
           <input id="c-orders" type="number" inputmode="numeric" min="0" step="1" value="10">
         </div>
         <div class="field">
-          <label for="c-rate">Koszt godziny pracy biura <span>(zł)</span></label>
-          <input id="c-rate" type="number" inputmode="numeric" min="0" step="1" value="60">
+          <label for="c-rate">Ile warta jest godzina pracy przy papierach <span>(zł)</span></label>
+          <input id="c-rate" type="number" inputmode="numeric" min="0" step="1" value="60" aria-describedby="c-rate-hint">
+          <small class="hint" id="c-rate-hint">Jeśli robisz je sam, wpisz, ile zapłaciłbyś komuś za tę godzinę.</small>
         </div>
         <div class="field">
           <label for="c-revenue">Przychód miesięczny <span>(zł)</span></label>
@@ -538,7 +559,7 @@
           <div class="stat"><b id="r-hours">~21 h</b><span>mniej pracy biura co miesiąc</span></div>
           <div class="stat"><b id="r-month">~1 250 zł</b><span>tyle jest wart ten czas miesięcznie</span></div>
           <div class="stat"><b id="r-year">~15 000 zł</b><span>tyle jest wart ten czas w roku</span></div>
-          <div class="stat"><b id="r-cash">~105 000 zł</b><span>szybciej wraca do obrotu, jednorazowo</span></div>
+          <div class="stat"><b id="r-cash">~105 000 zł</b><span>tyle z Twoich faktur wpłynie wcześniej, raz, przy przejściu na Frachtomat.<br>Nie co miesiąc i nie jako dodatkowy zarobek.</span></div>
         </div>
         <p class="calc-base" id="r-base">Liczymy dla 50 zleceń miesięcznie.</p>
         <ul class="assume">
@@ -547,6 +568,41 @@
           <li>To szacunek, nie gwarancja.</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CENNIK ============ -->
+<section class="white" id="cennik">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Ile kosztuje</div>
+      <h2><strong>Płacisz za zlecenia,</strong> które Frachtomat przeprowadził sam</h2>
+      <p>Jedna cena za miesiąc, zależna od liczby zleceń. Anulowane i zrobione ręcznie się nie liczą.</p>
+    </div>
+    <div class="price">
+      <div class="card price-main">
+        <span class="tag">Cennik netto</span>
+        <p class="price-from">od <b>399&nbsp;zł</b> netto miesięcznie</p>
+        <p class="price-rule">50 zleceń w cenie, każde kolejne 7&nbsp;zł. Nigdy więcej niż 1&nbsp;699&nbsp;zł miesięcznie.</p>
+        <a href="#kontakt" class="btn btn-arrow" data-focus-form>Proszę o telefon</a>
+      </div>
+      <div class="price-ex">
+        <div class="stat"><b>399&nbsp;zł</b><span>30 zleceń w miesiącu, ok. 3 auta.<br>Mieści się w 50 zleceniach w cenie.</span></div>
+        <div class="stat"><b>749&nbsp;zł</b><span>100 zleceń w miesiącu, ok. 10 aut.<br>399&nbsp;zł + 50 kolejnych po 7&nbsp;zł.</span></div>
+        <div class="stat"><b>1&nbsp;449&nbsp;zł</b><span>200 zleceń w miesiącu, ok. 20 aut.<br>399&nbsp;zł + 150 kolejnych po 7&nbsp;zł.</span></div>
+      </div>
+    </div>
+    <div class="card price-terms">
+      <h3>Warunki</h3>
+      <ul class="terms">
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Płacisz tylko za zlecenia, które Frachtomat przeprowadził sam, aż do wystawienia faktury.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Bez umowy na rok. Wypowiadasz z miesiąca na miesiąc.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wolisz umowę na rok? Masz 12 miesięcy w cenie 10.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Uruchomienie kosztuje 0&nbsp;zł.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pilotaż to pierwszy miesiąc abonamentu za cenę z cennika, a nie osobna opłata. Jeśli po 30 dniach Frachtomat nie przeprowadzi sam co najmniej 7 z 10 Twoich zleceń, oddajemy pieniądze.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Dopłacasz tylko za to, co trzeba zbudować wyłącznie dla Ciebie, np. portal konkretnej spedycji albo jej procedury, zawsze z kwotą na piśmie przed startem. Bez takiej wyceny dopłata wynosi 0&nbsp;zł.</li>
+      </ul>
     </div>
   </div>
 </section>
@@ -564,8 +620,8 @@
       <div class="card"><h3>AI czyta, liczy zwykły program</h3><p>AI odczytuje tylko zdjęcia CMR-ek i nietypowe PDF-y. Kwoty, faktury i terminy liczy zwykły program, który przy tych samych danych zawsze daje ten sam wynik.</p></div>
       <div class="card"><h3>Faktura nie wyjdzie dwa razy</h3><p>Przed wystawieniem Frachtomat sprawdza, czy faktura do tego zlecenia już istnieje. Na każdej fakturze jest numer zlecenia.</p></div>
       <div class="card"><h3>Cała historia w jednym wątku</h3><p>Jeden fracht to jeden wątek mailowy: zlecenie, potwierdzenie, CMR-ka i pytania, z datami. W sporze ze spedycją albo z kierowcą masz wszystko w jednym miejscu.</p></div>
-      <div class="card"><h3>Dane zostają u Ciebie</h3><p>Wszystko jest w Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy, niczego nie zamyka u siebie.</p></div>
-      <div class="card"><h3>Bot czyta tylko maile o zleceniach</h3><p>Czyta maile z adresów spedycji, które wskażesz, i odpowiedzi kierowców w wątkach zleceń. Reszty Twojej poczty nie czyta. Fakturę bierze z Twojego programu do faktur i wysyła na adres spedycji do dokumentów.</p></div>
+      <div class="card"><h3>Dane zostają u Ciebie</h3><p>Wszystko jest w Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy, niczego nie zamyka u siebie. Gdy zrezygnujesz albo nas zabraknie, faktury, CMR-ki i maile zostają w Twojej poczcie, Twoim programie do faktur i na Twoim dysku.</p></div>
+      <div class="card"><h3>Frachtomat czyta tylko maile o zleceniach</h3><p>Przy Gmailu podłączenie to zgoda w Twoim koncie Google, bez podawania hasła, i możesz ją cofnąć w każdej chwili. Frachtomat czyta tylko maile od spedycji, które wskażesz, i odpowiedzi kierowców w wątkach zleceń. Reszty Twojej poczty nie czyta. Fakturę bierze z Twojego programu do faktur i wysyła na adres spedycji do dokumentów.</p></div>
     </div>
   </div>
 </section>
@@ -582,7 +638,7 @@
       <div class="step"><h3>Zostawiasz kontakt</h3><p>Wystarczy imię, telefon i liczba aut. To chwila.</p></div>
       <div class="step"><h3>Krótka rozmowa</h3><p>Pytamy, skąd przychodzą zlecenia, jakiej poczty i jakiego programu do faktur używasz i co najbardziej męczy Cię w papierach.</p></div>
       <div class="step"><h3>Pokaz na prawdziwych zleceniach</h3><p>Pokazujemy, jak Frachtomat prowadzi zlecenie od maila spedycji do faktury, na prawdziwych kursach podobnych do Twoich, a nie na wymyślonym przykładzie.</p></div>
-      <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, podłączamy Frachtomat do Twojej poczty i programu do faktur. Uruchomienie u Ciebie trwa od 7 do 14 dni, zależnie od konfiguracji. Jeśli nie pasuje, rozstajemy się w zgodzie.</p></div>
+      <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, podłączamy Frachtomat do Twojej poczty i programu do faktur. Uruchomienie u Ciebie trwa od 7 do 14 dni, zależnie od tego, ile spedycji i programów podłączamy. Jeśli nie pasuje, rozstajemy się w zgodzie.</p></div>
     </div>
     <p class="more-link"><a href="wdrozenie.html">Zobacz, jak wygląda uruchomienie krok po kroku</a></p>
   </div>
@@ -598,27 +654,35 @@
     <div class="faq">
       <details>
         <summary>Ile to kosztuje?</summary>
-        <p>Są dwa modele. Gdy korzystasz z Frachtomatu w całości, płacisz miesięczny abonament zależny od liczby zleceń. Gdy u Ciebie trzeba coś zbudować, jest opłata jednorazowa plus abonament za utrzymanie i rozwój. Dokładną kwotę podajemy po rozmowie.</p>
+        <p>399&nbsp;zł netto miesięcznie za 50 zleceń, każde kolejne 7&nbsp;zł, nigdy więcej niż 1&nbsp;699&nbsp;zł miesięcznie. Liczy się tylko zlecenie, które Frachtomat przeprowadził sam, aż do faktury, a uruchomienie kosztuje 0&nbsp;zł. Przykłady znajdziesz w <a href="#cennik">cenniku</a>.</p>
+      </details>
+      <details>
+        <summary>Czy muszę podpisać umowę na rok?</summary>
+        <p>Nie. Umowę wypowiadasz z miesiąca na miesiąc. Jeśli wolisz umowę na rok, masz 12 miesięcy w cenie 10.</p>
       </details>
       <details>
         <summary>Ile trwa uruchomienie u mnie?</summary>
-        <p>Od 7 do 14 dni, zależnie od konfiguracji. Na rozmowie powiemy, ile to potrwa w Twojej firmie.</p>
+        <p>Od 7 do 14 dni, zależnie od tego, ile spedycji i programów podłączamy. Na rozmowie powiemy, ile to potrwa w Twojej firmie.</p>
       </details>
       <details>
         <summary>Mam kilka aut. Czy to nie za duże dla mnie?</summary>
-        <p>Nie. Frachtomat jest dla firm od 1 do 30 aut. Przy kilku autach właściciel zwykle sam przepisuje zlecenia i wystawia faktury, więc to jego czas wraca.</p>
+        <p>Nie. Frachtomat jest dla przewoźników od jednego auta wzwyż. Przy kilku autach właściciel zwykle sam przepisuje zlecenia i wystawia faktury, więc to jego czas wraca.</p>
       </details>
       <details>
-        <summary>Czy kierowca musi instalować aplikację?</summary>
-        <p>Nie. Wystarczy poczta w telefonie i aparat. Zlecenie dostaje mailem, a zdjęcie CMR-ki odsyła w odpowiedzi na tego samego maila.</p>
+        <summary>Co muszę zainstalować?</summary>
+        <p>Ty: darmową aplikację Telegram na telefonie, w niej dostajesz karty zleceń. Pomagamy ją zainstalować przy uruchomieniu. Kierowca niczego nie instaluje, wystarczy mu poczta w telefonie i aparat.</p>
       </details>
       <details>
         <summary>Moi kierowcy piszą na WhatsAppie.</summary>
-        <p>Nie szkodzi. Gdy kierowca przyśle CMR-kę WhatsAppem, przekazujesz zdjęcie mailem w wątek zlecenia i dalej wszystko działa tak samo. Samo zlecenie kierowca dostaje mailem.</p>
+        <p>Dziś kierowca dostaje zlecenie mailem. Gdy przyśle CMR-kę WhatsAppem, przekazujesz zdjęcie mailem w wątek zlecenia i dalej wszystko działa tak samo. Zasady w swojej firmie ustalasz sam.</p>
       </details>
       <details>
         <summary>Mam już program do zleceń. Muszę go wyrzucić?</summary>
         <p>Nie. Twój program może zostać, a Frachtomat działa obok: podłącza się do Twojej skrzynki i programu do faktur. U nas to Gmail i inFakt, ale działa też z innymi.</p>
+      </details>
+      <details>
+        <summary>Nie mam programu do faktur.</summary>
+        <p>Pomożemy Ci założyć program, z którym Frachtomat już działa, np. inFakt. Za sam program płacisz jego dostawcy.</p>
       </details>
       <details>
         <summary>Mam ciężarówki, nie busy.</summary>
@@ -629,16 +693,12 @@
         <p>To też obsługujemy. Frachtomat zbiera CMR-ki do wszystkich kursów z prefaktury i wystawia jedną fakturę 1:1 z prefakturą. Gdy brakuje którejś CMR-ki, wstrzymuje fakturę i pilnuje, aż komplet będzie.</p>
       </details>
       <details>
-        <summary>Część zleceń mam na papierze albo w skanie.</summary>
-        <p>Dla takich zleceń jest tryb półautomatyczny: wgrywasz skan, a Frachtomat tworzy kartę zlecenia i fakturę.</p>
-      </details>
-      <details>
         <summary>Czy działa w nocy i w weekend?</summary>
         <p>Tak. Frachtomat działa całą dobę, także w weekend, poza przerwami serwisowymi, zwykle wieczorem. W godzinach pracy biura masz w abonamencie opiekę i możesz do nas zadzwonić.</p>
       </details>
       <details>
         <summary>Kto czyta moją pocztę?</summary>
-        <p>Bot, czyli program, i tylko maile z adresów spedycji, które wskażesz, oraz odpowiedzi kierowców w wątkach zleceń. Reszty poczty nie czyta.</p>
+        <p>Bot, czyli program, i tylko maile od spedycji, które wskażesz, oraz odpowiedzi kierowców w wątkach zleceń. Reszty poczty nie czyta. Przy Gmailu podłączenie to zgoda w Twoim koncie Google, bez podawania hasła, którą możesz w każdej chwili cofnąć, a inne skrzynki, np. pocztę we własnej domenie albo Outlooka, podłączamy tak, jak ustalimy przy uruchomieniu.</p>
       </details>
       <details>
         <summary>Dlaczego mam Wam zaufać?</summary>
@@ -652,7 +712,7 @@
 <section class="final dark">
   <div class="wrap">
     <h2><strong>Porozmawiajmy jak przewoźnik</strong> z przewoźnikiem</h2>
-    <p>Zostaw numer. Oddzwonimy, posłuchamy, jak pracujesz, i pokażemy, co można uprościć i zautomatyzować z pomocą AI.</p>
+    <p>Zostaw numer. Oddzwonimy, posłuchamy, jak pracujesz, i pokażemy, co można uprościć w Twoich papierach.</p>
     <div class="actions">
       <a href="#kontakt" class="btn btn-light btn-arrow" data-focus-form>Zostaw kontakt</a>
       <a href="#" class="btn btn-ghost" id="phoneLink" hidden>Zadzwoń teraz</a>
@@ -810,7 +870,7 @@ form.addEventListener("submit", async e => {
       if (!r.ok) throw new Error(r.status);
       card.classList.add("sent");
     } catch (err) {
-      btn.disabled = false; btn.textContent = "Chcę zobaczyć system";
+      btn.disabled = false; btn.textContent = "Proszę o telefon";
       alert("Nie udało się wysłać formularza. Spróbuj ponownie albo napisz na " + CONFIG.EMAIL);
     }
     return;
@@ -818,7 +878,7 @@ form.addEventListener("submit", async e => {
 
   // Bez serwera: gotowa wiadomość w programie pocztowym
   const body =
-    "Dzień dobry,\n\nproszę o kontakt w sprawie prezentacji systemu.\n\n" +
+    "Dzień dobry,\n\nproszę o kontakt w sprawie Frachtomatu.\n\n" +
     "Imię: " + d.imie + "\nTelefon: " + d.telefon +
     "\nFirma: " + (d.firma || "-") + "\nLiczba aut: " + d.flota +
     "\nKiedy zadzwonić: " + (d.pora || "obojętnie") +
@@ -826,7 +886,7 @@ form.addEventListener("submit", async e => {
   window.location.href = "mailto:" + CONFIG.EMAIL +
     "?subject=" + encodeURIComponent("Prośba o kontakt, Frachtomat: " + d.imie) +
     "&body=" + encodeURIComponent(body);
-  $("thanksText").textContent = "Otworzyliśmy Twój program pocztowy z gotową wiadomością. Kliknij „Wyślij”, a odezwiemy się najszybciej, jak to możliwe.";
+  $("thanksText").textContent = "Otworzyliśmy Twój program pocztowy z gotową wiadomością. Kliknij „Wyślij”, inaczej zgłoszenie do nas nie dotrze. Na rozmowę przygotuj 3 zlecenia od spedycji, z którą najwięcej współpracujesz.";
   card.classList.add("sent");
 });
 

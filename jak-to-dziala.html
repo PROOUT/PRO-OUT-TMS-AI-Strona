@@ -198,8 +198,14 @@
   /* 10 kroków w trzech kolumnach: ostatni krok na całą szerokość, bez dziury w rzędzie */
   @media (min-width:961px){
     .flow .card:last-child:nth-child(3n+1){grid-column:1/-1}
+    /* sytuacje szczególne: dwie karty w ostatnim rzędzie po pół szerokości, jedna na całą, bez dziury */
+    .cases{grid-template-columns:repeat(6,minmax(0,1fr))}
+    .cases .card{grid-column:span 2}
+    .cases .card:nth-last-child(2):nth-child(3n+1),.cases .card:last-child:nth-child(3n+2){grid-column:span 3}
+    .cases .card:last-child:nth-child(3n+1){grid-column:1/-1}
   }
   @media (max-width:960px){
+    .cases .card:last-child:nth-child(odd){grid-column:1/-1}
     .flow,.cases{grid-template-columns:1fr 1fr}
     .stats{grid-template-columns:1fr 1fr}
     .split{grid-template-columns:1fr}
@@ -278,7 +284,7 @@
         <h3>Z Frachtomatem</h3>
         <ul>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Przypisujesz kierowcę jednym kliknięciem</span><span class="min">~10 s</span></li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Potwierdzenia pilnuje strażnik, dzwonisz tylko po alarmie</span><span class="min">0</span></li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Potwierdzenia pilnuje Frachtomat, dzwonisz tylko po alarmie</span><span class="min">0</span></li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Maile i pliki układają się same</span><span class="min">0</span></li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Zdjęcie CMR-ki samo zamienia się w skan</span><span class="min">0</span></li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Pliki same dostają nazwy, jakich chce spedycja</span><span class="min">0</span></li>
@@ -306,13 +312,13 @@
       <div class="card"><h3>Zlecenie wpada do skrzynki</h3><p>Frachtomat co kilka minut zagląda do skrzynki i czyta tylko maile z adresów spedycji, które mu wskażesz, i odpowiedzi kierowców w wątkach zleceń. Z PDF-a wyciąga spedycję, numer zlecenia, numery referencyjne, załadunek, rozładunek, towar, stawkę i walutę.</p><p class="you">Ty: nic</p></div>
       <div class="card"><h3>Przypisanie kierowcy</h3><p>Na telefon dostajesz kartę zlecenia z trasą, datami, stawką i przyciskami z kierowcami. Mail ze zleceniem dostaje w skrzynce etykietę kierowcy, więc od razu widać, czyje to zlecenie.</p><p class="you">Ty: jedno kliknięcie</p></div>
       <div class="card"><h3>Zlecenie do kierowcy</h3><p>Kierowca dostaje osobnego maila w swoim języku, np. po polsku, ukraińsku, rosyjsku albo angielsku. Jest w nim wszystko, czego potrzebuje do frachtu: miejsce załadunku i rozładunku, towar, waga i ilość, numery referencyjne. Nie dostaje PDF-a od spedycji ani stawki. Jeden fracht to jeden wątek, czyli jedna rozmowa mailowa: zlecenie, potwierdzenie i CMR-ka są w jednym miejscu.</p><p class="you">Ty: nic</p></div>
-      <div class="card"><h3>Strażnik potwierdzenia</h3><p>Kierowca ma 30 minut, żeby odpisać choćby „ok”. Gdy milczy, co 30 minut dostaje przypomnienie, najwyżej 3 razy, a po około 1,5 h Ty dostajesz alarm. Alarm przychodzi też od razu, gdy kierowca zgłosi w odpowiedzi problem.</p><p class="you">Ty: telefon tylko po alarmie</p></div>
+      <div class="card"><h3>Pilnowanie potwierdzenia</h3><p>Kierowca ma 30 minut, żeby odpisać choćby „ok”. Gdy milczy, co 30 minut dostaje przypomnienie, najwyżej 3 razy, a po około 1,5 h Ty dostajesz alarm. Alarm przychodzi też od razu, gdy kierowca zgłosi w odpowiedzi problem.</p><p class="you">Ty: telefon tylko po alarmie</p></div>
       <div class="card"><h3>Pilnowanie CMR-ki</h3><p>Kierowca zgłosił „rozładowane”, a zdjęcia CMR-ki nie ma? Po 30 minutach dostaje przypomnienie, po kolejnych 30 Ty dostajesz alarm.</p><p class="you">Ty: nic, chyba że przyjdzie alarm</p></div>
       <div class="card"><h3>Ze zdjęcia skan</h3><p>Kierowca robi telefonem 1 do 4 zdjęć i odpowiada na maila ze zleceniem. Frachtomat wycina tło, prostuje zdjęcia i robi z nich skan PDF, odrzuca fotki, które nie są dokumentem, porównuje CMR-kę ze zleceniem i nazywa plik tak, jak chce spedycja.</p><p class="you">Ty: nic. CMR-kę z WhatsAppa przekazujesz mailem w wątek</p></div>
       <div class="card"><h3>Bez pewnego CMR nie ma faktury</h3><p>Pewna CMR-ka domyka zlecenie sama, bez kliknięcia. Wątpliwa, np. nieczytelna, z inną trasą albo bez pieczątki, trafia do Ciebie na kartę z podglądem: zatwierdzasz, odrzucasz albo prosisz o nowe zdjęcie.</p><p class="you">Ty: nic albo jedno kliknięcie</p></div>
       <div class="card"><h3>Faktura sama</h3><p>Frachtomat wystawia fakturę w Twoim programie do faktur z danymi 1:1 ze zlecenia: numer zlecenia, kwota, waluta, VAT po kursie NBP, data i termin płatności. Najpierw sprawdza, czy faktura do tego zlecenia już nie istnieje, więc podwójnej nie będzie.</p><p class="you">Ty: nic. Do KSeF wysyła ją Twój program do faktur, od razu albo wieczorem, jak wolisz</p></div>
       <div class="card"><h3>Komplet do spedycji</h3><p>Faktura i skan CMR-ki idą mailem na adres, który spedycja podała do dokumentów, z numerem frachtu w temacie. Kilka minut po zdjęciu CMR-ki, także w nocy i w weekend.</p><p class="you">Ty: nic</p></div>
-      <div class="card"><h3>Archiwum w porządku</h3><p>Faktura i CMR-ka lądują na dysku w chmurze, w folderach rok, miesiąc, spedycja, bez duplikatów. Każdy krok zapisuje się w dzienniku zdarzeń, więc pełną historię zlecenia masz pod ręką.</p><p class="you">Ty: nic</p></div>
+      <div class="card"><h3>Archiwum w porządku</h3><p>Faktura i CMR-ka lądują na dysku w chmurze, np. na Dysku Google, w folderach rok, miesiąc, spedycja, bez duplikatów. Każdy krok trafia do historii zlecenia: kto, co i kiedy zrobił. Wszystko masz pod ręką.</p><p class="you">Ty: nic</p></div>
     </div>
   </div>
 </section>
@@ -330,17 +336,16 @@
       <div class="card"><h3>Anulowanie</h3><p>Klikasz „Anuluj” i potwierdzasz. Kierowca sam dostaje mail, że zlecenie jest odwołane.</p></div>
       <div class="card"><h3>Zmiana kierowcy</h3><p>Kierowca zmienia się w trakcie? Przepinasz zlecenie na innego jednym kliknięciem.</p></div>
       <div class="card"><h3>Faktura zbiorcza z prefaktury</h3><p>Spedycja rozlicza się raz na okres swoją prefakturą? Frachtomat zbiera CMR-ki do wszystkich kursów i wystawia jedną fakturę 1:1 z prefakturą. Gdy brakuje którejś CMR-ki, wstrzymuje fakturę i pilnuje, aż komplet będzie.</p></div>
-      <div class="card"><h3>Zlecenie dla podwykonawcy</h3><p>Oddałeś kurs innemu przewoźnikowi? Oznaczasz to na karcie, a takie zlecenie rozlicza się osobno.</p></div>
-      <div class="card"><h3>Spedycja bez maili ze zleceniem</h3><p>Niektóre spedycje płacą np. stałą stawkę za kilometr albo dają zlecenie w skanie. Wtedy wgrywasz skan, a Frachtomat tworzy z niego karty i faktury. To tor półautomatyczny.</p></div>
+      <div class="card"><h3>Kurs oddany innemu przewoźnikowi</h3><p>Oddałeś kurs innemu przewoźnikowi? Oznaczasz to na karcie, a takie zlecenie rozlicza się osobno.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ LICZBY Z PRODUKCJI ============ -->
+<!-- ============ LICZBY Z NASZEJ FIRMY ============ -->
 <section>
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Liczby z produkcji</div>
+      <div class="eyebrow">Liczby z naszej firmy</div>
       <h2><strong>Tyle zrobił</strong> u nas Frachtomat</h2>
       <p>Bez procentów z broszury. To, co system naprawdę policzył u nas w firmie.</p>
     </div>
@@ -388,9 +393,9 @@
       <li>Gmail</li>
       <li>inFakt</li>
       <li>Telegram: karty dla właściciela</li>
-      <li>Dysk w chmurze</li>
+      <li>Dysk w chmurze, np. Dysk Google</li>
     </ul>
-    <p class="tools-note">U nas Frachtomat działa na Gmailu i inFakcie, a karty z przyciskami dla właściciela albo spedytora przychodzą na Telegram. Kierowca niczego nie instaluje: zlecenia dostaje mailem. Frachtomat działa też z innymi programami pocztowymi i z innymi programami do faktur, które mają API, czyli pozwalają się połączyć z innym programem. Czy Twój to potrafi, sprawdzimy za Ciebie.</p>
+    <p class="tools-note">U nas Frachtomat działa na Gmailu i inFakcie. Karty z przyciskami dla właściciela przychodzą w Telegramie, darmowej aplikacji na telefon. Pomagamy ją zainstalować przy uruchomieniu. Kierowca niczego nie instaluje: zlecenia dostaje mailem. Inną pocztę, np. we własnej domenie albo w Outlooku, podłączamy tak, jak ustalimy przy uruchomieniu. Frachtomat działa też z innymi programami do faktur, które mają API, czyli pozwalają się połączyć z innym programem. Czy Twój to potrafi, sprawdzimy za Ciebie.</p>
     <div class="shot">(do uzupełnienia: zrzuty ekranu z naszego systemu, bez danych kontrahentów)</div>
   </div>
 </section>
