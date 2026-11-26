@@ -46,6 +46,8 @@ Nie wymyślaj opinii klientów, liczb ani statystyk. Liczby pochodzą z briefu F
 - oszczędność czasu to szacunek: ~27 min ręcznie → ~1–2 min z Frachtomatem, czyli ~25 min na zlecenie; kalkulator: zlecenia × 25 min / 60 × stawka, gotówka uwolniona = przychód / 30 × dni; zawsze z założeniami, nigdy jako gwarancja;
 - dane z produkcji (wolno publikować): 186 zleceń od czerwca do listopada 2026, zlecenia bez kliknięcia słowami (sierpień około połowa, październik około 8 na 10, listopad 9 na 10), mediana 9 min od przypisania do potwierdzenia przez kierowcę, 66 automatycznych przypomnień;
 - bez procentów skuteczności i bez obietnicy 100%.
+- papiery od kierowcy wracają po 2–4 tygodniach (decyzja Adriana, brief mówi 2–6);
+- kierowca dostaje osobnego maila z danymi do frachtu (załadunek, rozładunek, towar, waga, ilość, numery referencyjne), bez PDF-a od spedycji i bez stawki (decyzja Adriana, brief mówi o oryginalnym PDF).
 Nazwy Gmail, inFakt i Telegram wolno wymieniać, z dopiskiem, że działa też z innymi.
 Nie publikujemy: liczby aut, listy krajów (piszemy tylko „UE i Wielka Brytania”), lat działalności, dat uruchomienia automatów, nazwy korporacji Adriana (piszemy „międzynarodowa korporacja z branży automotive”), imion kierowców i wspólnika, nazw kontrahentów, kwot, godzin wsparcia (godziny otwarcia biura na `kontakt.html` są wyjątkiem, Adrian je zatwierdził), linku do LinkedIna.
 Cena: na stronie bez kwot, cennika jeszcze nie ma. Dwa modele: pełny SaaS to abonament miesięczny zależny od liczby zleceń; trudniejsze uruchomienie to opłata jednorazowa plus abonament za utrzymanie i rozwój. Kwotę podajemy po rozmowie („najpierw liczymy, ile oszczędzisz”).
