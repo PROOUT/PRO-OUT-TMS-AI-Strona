@@ -4,7 +4,7 @@
 Strona sprzedażowa produktu **Frachtomat**: SaaS, czyli automat dokumentów dla przewoźnika. Frachtomat czyta zlecenia od spedycji ze skrzynki klienta, wysyła je kierowcy mailem, pilnuje potwierdzenia i CMR-ki, wystawia fakturę w programie do faktur klienta i wysyła fakturę ze skanem CMR do spedycji. Cel strony to zebranie kontaktu od odwiedzającego.
 Źródło faktów o produkcie: brief `D:\Claude\Transport-TMS\docs\saas-brief-strona-www.md` oraz decyzje Adriana niżej. Czego tam nie ma, nie piszemy.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
-Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, Śledziejowice 271, 32-020 Wieliczka). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
+Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, KRS 0001237775, REGON 544591876, kapitał zakładowy 5 000 zł, Sąd Rejonowy dla Krakowa-Śródmieścia w Krakowie, XII Wydział Gospodarczy KRS, kontakt@pro-out.pl, Śledziejowice 271, 32-020 Wieliczka). Dane rejestrowe (art. 206 KSH) są w bloku `#dane-firmy` na `kontakt.html`, a w stopce każdej strony KRS, NIP i link „Dane firmy”. **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
 Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `CONFIG.BRAND`, pisana zawsze „Frachtomat”, odmiana: Frachtomatu, Frachtomatem). PRO-OUT sp. z o.o. występuje jako sprzedawca: stopka, O nas, polityka, kontakt. Domena docelowa frachtomat.pl.
 
 ## Z czego się składa / co gdzie leży
@@ -29,7 +29,7 @@ Polecenie „sprawdź stronę” uruchamia skill `sprawdz-strone` (18 pytań TAK
 - Gdzie: pliki `.html` w tym folderze, otwierane z dysku. Adresu w internecie jeszcze nie ma.
 - Podstrony: `strona.html`, `jak-to-dziala.html`, `wdrozenie.html`, `o-nas.html`, `kontakt.html`, `polityka-prywatnosci.html`.
 - Główny cel: formularz `strona.html#kontakt`.
-- Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`). Adres tylko jako siedziba, bez zaproszenia do przyjazdu i bez mapy.
+- Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, KRS 0001237775, REGON 544591876, kapitał zakładowy 5 000 zł, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`). Adres tylko jako siedziba, bez zaproszenia do przyjazdu i bez mapy.
 - Marka: Frachtomat (sprzedawca PRO-OUT sp. z o.o.).
 - Ceny: na stronie bez kwot naszej ceny. Kwoty w kalkulatorze oszczędności klienta (`strona.html`) są dozwolone.
 - Zakazane: wykrzykniki, słowo „innowacyjny”, wymyślone opinie, rzeczy z listy „Nie publikujemy”.
