@@ -1,16 +1,17 @@
 # CLAUDE.md
 
 ## Czym jest projekt
-Strona sprzedażowa jednej usługi: system TMS i automatyzacja AI dla właścicieli firm transportowych. Cel strony to zebranie kontaktu od odwiedzającego.
+Strona sprzedażowa produktu **Frachtomat**: SaaS, czyli automat dokumentów dla przewoźnika. Frachtomat czyta zlecenia od spedycji ze skrzynki klienta, wysyła je kierowcy mailem, pilnuje potwierdzenia i CMR-ki, wystawia fakturę w programie do faktur klienta i wysyła fakturę ze skanem CMR do spedycji. Cel strony to zebranie kontaktu od odwiedzającego.
+Źródło faktów o produkcie: brief `D:\Claude\Transport-TMS\docs\saas-brief-strona-www.md` oraz decyzje Adriana niżej. Czego tam nie ma, nie piszemy.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
 Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, kontakt@pro-out.pl, Śledziejowice 271, 32-020 Wieliczka). **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
-Marka na stronie: PRO-OUT (logo z czterema kwadratami i strzałką, nazwa z `CONFIG.BRAND`; łącznik w nazwie rysuje się jako fioletowa kreska).
+Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `CONFIG.BRAND`, pisana zawsze „Frachtomat”, odmiana: Frachtomatu, Frachtomatem). PRO-OUT sp. z o.o. występuje jako sprzedawca: stopka, O nas, polityka, kontakt. Domena docelowa frachtomat.pl.
 
 ## Z czego się składa / co gdzie leży
 - Każdy plik `.html` jest samodzielny: HTML, CSS w `<style>`, JS w `<script>`. Otwiera się dwuklikiem, bez serwera i bez instalacji. Tak ma zostać.
-  - `strona.html`: strona główna z formularzem (`#kontakt`). Kolejność sekcji: nawigacja → hero z formularzem → „Brzmi znajomo?” → wyróżnik → funkcje → automatyzacja AI → 4 kroki → FAQ → końcowe CTA → stopka.
-  - `jak-to-dziala.html`: case study z PRO-OUT Transport (przed i po, przebieg, liczby oszczędności, narzędzia).
-  - `wdrozenie.html`: 5 kroków wdrożenia, czego potrzebujemy, 5S/kaizen, zdanie o cenie.
+  - `strona.html`: strona główna z formularzem (`#kontakt`). Kolejność sekcji: nawigacja → hero z formularzem → „Brzmi znajomo?” → wyróżnik → jak to działa (6 kroków, „co robisz Ty”) → kalkulator oszczędności → bezpieczeństwo i kontrola → 4 kroki → FAQ → końcowe CTA → stopka.
+  - `jak-to-dziala.html`: case study z PRO-OUT Transport (przed i po, przebieg krok po kroku, sytuacje szczególne, liczby z produkcji, szybsze pieniądze, narzędzia).
+  - `wdrozenie.html`: kroki uruchomienia (7–14 dni), czego potrzebujemy, bezpieczeństwo poczty, porządek przed automatem, cena (dwa modele bez kwot), po uruchomieniu.
   - `o-nas.html`: Adrian, dwie firmy, cztery zasady.
   - `kontakt.html`: telefon 508 821 284 (link `tel:`), e-mail, adres Śledziejowice 271, 32-020 Wieliczka (link do Map Google, bez wbudowanej mapy, żeby nie zmieniać polityki prywatności), godziny otwarcia pn–pt 10:00–16:00. Telefon, adres i godziny są wpisane dwa razy: w treści strony i w danych dla Google (`application/ld+json`, schema.org `LocalBusiness`) na górze pliku. Zmieniasz jedno, zmieniasz oba.
   - `polityka-prywatnosci.html`: RODO dla formularza.
@@ -29,8 +30,8 @@ Polecenie „sprawdź stronę” uruchamia skill `sprawdz-strone` (18 pytań TAK
 - Podstrony: `strona.html`, `jak-to-dziala.html`, `wdrozenie.html`, `o-nas.html`, `kontakt.html`, `polityka-prywatnosci.html`.
 - Główny cel: formularz `strona.html#kontakt`.
 - Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`).
-- Marka: PRO-OUT.
-- Ceny: na stronie bez kwot.
+- Marka: Frachtomat (sprzedawca PRO-OUT sp. z o.o.).
+- Ceny: na stronie bez kwot naszej ceny. Kwoty w kalkulatorze oszczędności klienta (`strona.html`) są dozwolone.
 - Zakazane: wykrzykniki, słowo „innowacyjny”, wymyślone opinie, rzeczy z listy „Nie publikujemy”.
 - Zaślepki do wyłapania: „NazwaTMS”, „do uzupełnienia”.
 - Wysyłka formularza: na razie świadomie przez program pocztowy (`mailto:`) na kontakt@pro-out.pl, docelowo `FORM_ENDPOINT` (do uzupełnienia).
@@ -41,10 +42,15 @@ Cały design system (kolory, kroje, odstępy, komponenty) jest opisany niżej, w
 
 ## Język i ton tekstów
 Tylko po polsku. Zwracamy się do czytelnika na „Ty”, prosto i po przewoźnicku („CMR-ki”, „fracht”, „puste kilometry”), bez korpomowy.
-Nie wymyślaj opinii klientów, liczb ani statystyk. Liczby na `jak-to-dziala.html` pochodzą z bazy Transport-TMS: około 50 frachtów miesięcznie, średnia z trzech miesięcy. Czas na fracht podał Adrian: około 5 minut na CMR i 3–5 minut na fakturę.
+Nie wymyślaj opinii klientów, liczb ani statystyk. Liczby pochodzą z briefu Frachtomatu:
+- oszczędność czasu to szacunek: ~27 min ręcznie → ~1–2 min z Frachtomatem, czyli ~25 min na zlecenie; kalkulator: zlecenia × 25 min / 60 × stawka, gotówka uwolniona = przychód / 30 × dni; zawsze z założeniami, nigdy jako gwarancja;
+- dane z produkcji (wolno publikować): 186 zleceń od czerwca do listopada 2026, zlecenia bez kliknięcia słowami (sierpień około połowa, październik około 8 na 10, listopad 9 na 10), mediana 9 min od przypisania do potwierdzenia przez kierowcę, 66 automatycznych przypomnień;
+- bez procentów skuteczności i bez obietnicy 100%.
+Nazwy Gmail, inFakt i Telegram wolno wymieniać, z dopiskiem, że działa też z innymi.
 Nie publikujemy: liczby aut, listy krajów (piszemy tylko „UE i Wielka Brytania”), lat działalności, dat uruchomienia automatów, nazwy korporacji Adriana (piszemy „międzynarodowa korporacja z branży automotive”), imion kierowców i wspólnika, nazw kontrahentów, kwot, godzin wsparcia (godziny otwarcia biura na `kontakt.html` są wyjątkiem, Adrian je zatwierdził), linku do LinkedIna.
-Cena: na stronie bez kwot („najpierw liczymy, ile oszczędzisz”). Model rozliczenia omawiamy tylko w rozmowie.
-Lista funkcji na `strona.html` jest ogólna. Właściciel ma ją jeszcze sprawdzić: (do uzupełnienia, co faktycznie działa).
+Cena: na stronie bez kwot, cennika jeszcze nie ma. Dwa modele: pełny SaaS to abonament miesięczny zależny od liczby zleceń; trudniejsze uruchomienie to opłata jednorazowa plus abonament za utrzymanie i rozwój. Kwotę podajemy po rozmowie („najpierw liczymy, ile oszczędzisz”).
+Działa i wolno opisywać: czytanie zleceń od spedycji (bot czyta tylko maile z adresów spedycji wskazanych przez klienta), mail do kierowcy (kierowca tylko mailem; Telegram tylko dla właściciela lub spedytora), strażnik potwierdzenia i CMR-ki, zdjęcie CMR-ki → skan, bramka „bez pewnego CMR nie ma faktury”, faktura w programie klienta, prefaktury i numery referencyjne, mail do spedycji, archiwum, KSeF przez program klienta. Uruchomienie 7–14 dni. Działa 24/7 poza przerwami serwisowymi wieczorem, opieka w godzinach pracy w abonamencie. Obecny program klienta może zostać. Przy ciężarówkach proces identyczny.
+Nie opisujemy (nie działa albo poza ofertą): planowanie floty, terminy OC i przeglądów, „gdzie jest mój towar?”, raport tygodniowy, GPS, rentowność, strażnik płatności, WhatsApp i Telegram dla kierowców, boty do zgłoszeń serwisowych.
 
 ### 1 · Dla kogo to jest
 > Firmy transportowe, które przytłacza papierkowa i schmetayczna robota

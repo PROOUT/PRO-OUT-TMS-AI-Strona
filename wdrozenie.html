@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wdrożenie krok po kroku</title>
-<meta name="description" content="Jak wygląda wdrożenie TMS i automatyzacji AI w firmie transportowej: od rozmowy i wyliczenia oszczędności do pierwszej działającej automatyzacji.">
+<meta name="description" content="Jak uruchamiamy Frachtomat w firmie transportowej: od rozmowy i wyliczenia oszczędności do codziennej pracy w 7 do 14 dni, bez zmiany skrzynki i programu do faktur.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Michroma&display=swap" rel="stylesheet">
@@ -170,7 +170,8 @@
   .timeline li:last-child::after{display:none}
   .timeline h3{font-size:21px;margin-bottom:6px;padding-top:9px}
   .timeline p{color:var(--text-2);margin:0;line-height:1.55}
-  .need{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .need{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .need.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
   .kaizen{max-width:900px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
   .kaizen .card h3{display:flex;align-items:center;gap:10px}
   .kaizen .card h3 span{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:6px;background:var(--ink);color:#fff;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
@@ -178,8 +179,10 @@
   .price h2{margin-bottom:18px}
   .price p{color:var(--text-2);font-size:18px;line-height:1.6;margin:0}
   .price p + p{margin-top:12px}
-  @media (max-width:960px){.need{grid-template-columns:1fr}}
+  .price p strong{color:var(--ink);font-weight:600}
+  @media (max-width:960px){.need,.need.cols-3{grid-template-columns:1fr 1fr}}
   @media (max-width:600px){
+    .need,.need.cols-3{grid-template-columns:1fr}
     .kaizen{grid-template-columns:1fr}
     .timeline li{padding-left:60px}
     .price{padding:24px}
@@ -219,9 +222,9 @@
 </div>
 <div class="phero dark">
   <div class="wrap">
-    <div class="eyebrow">Wdrożenie krok po kroku</div>
-    <h1><strong>Zaczynamy od jednej rzeczy,</strong> która da Ci najwięcej czasu</h1>
-    <p class="lead">Bez wywracania firmy do góry nogami. Najpierw liczymy, potem uruchamiamy jedną automatyzację, a kolejne dokładamy, gdy pierwsza działa.</p>
+    <div class="eyebrow">Uruchomienie krok po kroku</div>
+    <h1><strong>Uruchamiamy Frachtomat u Ciebie</strong> w 7 do 14 dni</h1>
+    <p class="lead">Bez wymiany skrzynki i programu do faktur. Frachtomat podłącza się do tego, czego już używasz, i przejmuje papierologię frachtu: od maila ze zleceniem do faktury i skanu CMR u spedycji.</p>
   </div>
 </div>
 
@@ -230,14 +233,15 @@
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Jak to przebiega</div>
-      <h2><strong>Pięć kroków</strong></h2>
+      <h2><strong>Pięć kroków</strong> od rozmowy do codziennej pracy</h2>
+      <p>Całość trwa od 7 do 14 dni, zależnie od konfiguracji u Ciebie. Przebieg jest taki sam, czy wozisz busami, czy ciężarówkami.</p>
     </div>
     <ol class="timeline">
-      <li><h3>Rozmowa</h3><p>Opowiadasz, jak dziś wygląda Twoja papierologia: skąd przychodzą zlecenia, jak wracają CMR-ki, w czym wystawiasz faktury.</p></li>
-      <li><h3>Wyliczenie oszczędności</h3><p>Liczymy razem: ile frachtów miesięcznie, ile minut na każdy dokument, ile godzin rocznie. Liczby dostajesz, zanim cokolwiek postanowisz.</p></li>
-      <li><h3>Pierwsza automatyzacja</h3><p>Zwykle ta, która zjada najwięcej czasu, na przykład droga od zdjęcia CMR-ki do faktury i maila do spedycji. Podpinamy ją do Twojej poczty i Twojego programu do faktur.</p></li>
-      <li><h3>Sprawdzamy na Twoich kursach</h3><p>Automat pracuje na prawdziwych frachtach. Gdy nie jest czegoś pewien, pyta człowieka, a nie zgaduje.</p></li>
-      <li><h3>Kolejne kroki</h3><p>Gdy pierwsza automatyzacja działa, dokładamy następne: zlecenia do kierowców, GPS, raporty rentowności.</p></li>
+      <li><h3>Rozmowa</h3><p>Opowiadasz, jak dziś wygląda Twoja papierologia: od jakich spedycji przychodzą zlecenia, jak wracają CMR-ki, w czym wystawiasz faktury.</p></li>
+      <li><h3>Wyliczenie oszczędności</h3><p>Liczymy razem: ile zleceń miesięcznie i ile minut biura idzie na każde. Liczby dostajesz, zanim cokolwiek postanowisz.</p></li>
+      <li><h3>Podłączenie i ustawienia</h3><p>Podłączamy Frachtomat do Twojej skrzynki i Twojego programu do faktur. Wskazujesz, z jakich adresów piszą Twoje spedycje. Dla każdej spedycji ustawiamy, jak mają się nazywać pliki i na jaki adres idą dokumenty.</p></li>
+      <li><h3>Sprawdzenie na Twoich zleceniach</h3><p>Frachtomat pracuje na Twoich prawdziwych zleceniach i CMR-kach. Gdy nie jest pewien CMR-ki, nie zgaduje: pokazuje Ci ją na telefonie i czeka na Twoją decyzję.</p></li>
+      <li><h3>Codzienna praca</h3><p>Zlecenie wpada do skrzynki, Ty przypisujesz kierowcę jednym kliknięciem, a kierowca dostaje zlecenie mailem. Po zdjęciu CMR faktura i skan idą do spedycji. Większość zleceń domyka się bez kliknięcia, reszta jednym kliknięciem.</p></li>
     </ol>
   </div>
 </section>
@@ -248,39 +252,72 @@
     <div class="head">
       <div class="eyebrow">Na start</div>
       <h2><strong>Czego potrzebujemy</strong> od Ciebie</h2>
-      <p>Nie musisz niczego kupować ani zmieniać programów.</p>
+      <p>Nie musisz niczego wymieniać: ani skrzynki, ani programu do faktur. Frachtomat podłącza się do tego, czego już używasz.</p>
     </div>
     <div class="need">
-      <div class="card"><h3>Poczta</h3><p>Dostęp do skrzynki, na którą przychodzą zlecenia i dokumenty. Działamy z Gmailem i z innymi programami pocztowymi.</p></div>
-      <div class="card"><h3>Program do faktur</h3><p>Każdy, który ma API, na przykład inFakt. Faktury dalej powstają tam, gdzie widzi je Twoja księgowość.</p></div>
-      <div class="card"><h3>Przykładowe dokumenty</h3><p>Kilka Twoich zleceń i CMR-ek. Na nich uczymy system i sprawdzamy, czy czyta je bez błędów.</p></div>
+      <div class="card"><h3>Skrzynka pocztowa</h3><p>Dostęp do skrzynki, na którą przychodzą zlecenia od spedycji.</p></div>
+      <div class="card"><h3>Program do faktur</h3><p>Ten, w którym dziś wystawiasz faktury. Sprawdzimy za Ciebie, czy pozwala się połączyć. Jeśli trzeba, połączenie dobudujemy w ramach wdrożenia.</p></div>
+      <div class="card"><h3>Dysk w chmurze</h3><p>Na archiwum. Faktury i CMR-ki trafiają tam do poukładanych folderów: rok, miesiąc, spedycja.</p></div>
+      <div class="card"><h3>Przykładowe zlecenia i CMR-ki</h3><p>Kilka Twoich dokumentów. Na nich ustawiamy Frachtomat i sprawdzamy, czy czyta je bez błędów.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEZPIECZEŃSTWO POCZTY ============ -->
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Bezpieczeństwo</div>
+      <h2><strong>Twoja poczta</strong> jest bezpieczna</h2>
+      <p>Frachtomat dostaje dostęp do Twojej skrzynki, więc mówimy wprost, co w niej robi.</p>
+    </div>
+    <div class="need cols-3">
+      <div class="card"><h3>Czyta tylko maile o zleceniach</h3><p>Maile z adresów spedycji, które sam wskażesz, i odpowiedzi kierowców w wątkach zleceń. Innych wiadomości nie czyta.</p></div>
+      <div class="card"><h3>Dokumenty wysyła tylko spedycji</h3><p>Fakturę z Twojego programu do faktur i skan CMR wysyła na adres spedycji do dokumentów. Kierowca dostaje mailem samo zlecenie.</p></div>
+      <div class="card"><h3>Dane zostają u Ciebie</h3><p>W Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy i niczego nie zamyka u siebie.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ 5S / KAIZEN ============ -->
-<section>
+<section class="alt">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Podejście z fabryki</div>
+      <div class="eyebrow">Zanim ruszy automat</div>
       <h2><strong>Najpierw porządek,</strong> potem automat</h2>
-      <p>Metody z zakładów produkcyjnych sprawdzają się też w biurze firmy transportowej.</p>
+      <p>Najpierw układamy, jak u Ciebie płyną dokumenty. Dopiero potem je automatyzujemy.</p>
     </div>
     <div class="kaizen">
-      <div class="card"><h3><span>5S</span>Porządek</h3><p>Zanim cokolwiek zautomatyzujemy, układamy proces: gdzie trafia dokument, jak się nazywa, kto go potrzebuje. Automat wtedy nie powiela bałaganu.</p></div>
-      <div class="card"><h3><span>Kaizen</span>Małe kroki</h3><p>Zamiast jednego wielkiego wdrożenia robimy małe zmiany, które od razu oddają czas. Każdą sprawdzamy, zanim dołożymy kolejną.</p></div>
+      <div class="card"><h3><span>5S</span>Porządek w papierach</h3><p>Ustalamy, skąd przychodzi każdy dokument, jak ma się nazywać i do kogo trafia. Automat nie powiela wtedy bałaganu.</p></div>
+      <div class="card"><h3><span>Kaizen</span>Małe kroki</h3><p>Zamiast wywracać biuro do góry nogami, zmieniamy po trochu. Każdą zmianę sprawdzamy na Twoich zleceniach, zanim dołożymy kolejną.</p></div>
     </div>
   </div>
 </section>
 
 <!-- ============ CENA ============ -->
-<section class="alt">
+<section>
   <div class="wrap">
     <div class="price">
       <div class="eyebrow">Ile to kosztuje</div>
       <h2><strong>Najpierw liczymy,</strong> ile oszczędzisz</h2>
-      <p>Nie mamy cennika z pakietami. Pracujemy razem tylko wtedy, gdy to się opłaca Tobie.</p>
-      <p>Ile potrwa wdrożenie, powiemy wprost po pierwszej rozmowie.</p>
+      <p><strong>Gdy korzystasz z Frachtomatu w całości:</strong> abonament miesięczny. Jego wysokość zależy od liczby zleceń.</p>
+      <p><strong>Gdy trzeba coś zbudować pod Ciebie:</strong> opłata jednorazowa za uruchomienie i abonament za utrzymanie i rozwój.</p>
+      <p>Dokładną kwotę podajemy po rozmowie, gdy już wiemy, ile oszczędzisz.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PO URUCHOMIENIU ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Po uruchomieniu</div>
+      <h2><strong>Co dalej,</strong> gdy Frachtomat już działa</h2>
+    </div>
+    <div class="need cols-3">
+      <div class="card"><h3>Pracuje całą dobę</h3><p>Także w nocy i w weekend. Wyjątkiem są przerwy serwisowe, zwykle wieczorem.</p></div>
+      <div class="card"><h3>Opieka w abonamencie</h3><p>W godzinach pracy biura możesz do nas zadzwonić. Ta opieka jest w cenie abonamentu.</p></div>
+      <div class="card"><h3>Twój program może zostać</h3><p>Jeśli masz już program do prowadzenia firmy transportowej, nie musisz go wyłączać. Frachtomat działa obok niego.</p></div>
     </div>
   </div>
 </section>
@@ -289,7 +326,7 @@
 <section class="final dark">
   <div class="wrap">
     <h2><strong>Zacznijmy</strong> od rozmowy</h2>
-    <p>Zostaw numer. Oddzwonimy i policzymy, ile czasu zjada dziś papierologia w Twojej firmie.</p>
+    <p>Zostaw numer. Oddzwonimy, policzymy, ile czasu zjada dziś papierologia w Twojej firmie, i powiemy, jak uruchomimy u Ciebie Frachtomat.</p>
     <div class="actions">
       <a href="strona.html#kontakt" class="btn btn-light btn-arrow">Zostaw kontakt</a>
     </div>

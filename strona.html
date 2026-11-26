@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Frachtomat: automat dokumentów dla przewoźnika</title>
-<meta name="description" content="System TMS i automatyzacja AI dla firm transportowych, wdrażane przez ludzi, którzy sami prowadzą firmę transportową w całej UE.">
+<meta name="description" content="Frachtomat, automat dokumentów od przewoźnika dla przewoźników z 1–30 autami. Zlecenie trafia do kierowcy, a po zdjęciu CMR-ki faktura i skan idą do spedycji w kilka minut.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Michroma&display=swap" rel="stylesheet">
@@ -172,6 +172,7 @@
   .proof{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;color:var(--on-dark-4);font-size:16px;line-height:1.5}
   .proof li{display:flex;gap:12px;align-items:flex-start}
   .proof svg{flex:none;width:18px;height:18px;margin-top:3px;color:var(--lime)}
+  .nw{white-space:nowrap}
 
   /* formularz */
   .form-card{background:var(--card);color:var(--text);border-radius:18px;padding:32px;box-shadow:0 0 0 1px var(--line),0 30px 60px -24px rgba(13,11,43,.45);position:relative;--focus:#2B2BC7}
@@ -226,26 +227,34 @@
   .quote{margin:48px auto 0;max-width:820px;text-align:center;font-family:var(--f-head);font-size:clamp(22px,2.6vw,28px);line-height:1.35;font-weight:300;letter-spacing:-.02em;color:#fff}
   .quote span{font-weight:600;color:var(--indigo-3)}
 
-  /* funkcje */
-  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-  .feat{background:var(--card);border-radius:var(--radius);box-shadow:var(--ring);padding:24px;transition:box-shadow .2s}
-  .feat:hover{box-shadow:inset 0 0 0 1px var(--indigo-3)}
-  .feat .ic{width:44px;height:44px;border-radius:12px;background:var(--indigo-bg);color:var(--link);display:grid;place-items:center;margin-bottom:16px}
-  .feat .ic svg{width:22px;height:22px}
-  .feat p{color:var(--text-2);margin:0;font-size:15px;line-height:1.55}
-
-  /* automatyzacja AI */
-  .ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-  .ai-item{background:var(--card);border-radius:var(--radius);box-shadow:var(--ring);padding:28px}
-  .ai-item h3{font-size:21px}
-  .ai-item p{color:var(--text-2);margin:0;font-size:16px;line-height:1.55}
-  .ai-note{color:var(--text-2);font-weight:500;margin:32px 0 0;max-width:720px}
-
   /* kroki */
   .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;counter-reset:s}
   .step{background:var(--card);border-radius:var(--radius);box-shadow:var(--ring);padding:24px}
   .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lime);font-family:var(--f-mono);font-weight:600;font-size:16px;margin-bottom:16px}
   .step p{color:var(--text-2);margin:0;font-size:15px;line-height:1.55}
+
+  /* jak to działa: 6 kroków z etykietą „Co robisz Ty” */
+  .steps.flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow .step{display:flex;flex-direction:column}
+  .flow .step p{margin-bottom:18px}
+  .flow .tag{height:auto;min-height:26px;padding:5px 10px;line-height:1.35;margin:auto 0 0;align-self:flex-start;white-space:normal}
+  .flow .tag.soft{background:var(--indigo-bg);color:var(--ink)}
+  .flow-note{color:var(--text-2);max-width:760px;margin:32px 0 0}
+
+  /* kalkulator */
+  .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+  .calc .card{padding:28px}
+  .calc .field:last-child{margin-bottom:0}
+  .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .stat{background:var(--ink);border-radius:var(--radius);padding:24px;display:flex;flex-direction:column;gap:8px;min-width:0}
+  .stat b{font-family:var(--f-head);font-size:clamp(30px,3.2vw,40px);line-height:1.1;font-weight:600;letter-spacing:-.03em;color:var(--lime);overflow-wrap:anywhere}
+  .stat span{font-size:15px;line-height:1.5;color:var(--on-dark-4)}
+  .calc-base{color:var(--text-2);font-size:15px;margin:16px 0 0}
+  .assume{margin:16px 0 0;padding:0 0 0 20px;color:var(--text-2);font-size:15px;line-height:1.55}
+  .assume li{margin-bottom:6px}
+
+  /* bezpieczeństwo */
+  .safe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 
   /* pytania */
   .faq{max-width:900px}
@@ -263,15 +272,16 @@
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr;gap:40px}
     .form-card{max-width:560px}
-    .pains,.steps,.features{grid-template-columns:1fr 1fr}
+    .pains,.steps,.steps.flow,.safe{grid-template-columns:1fr 1fr}
     .compare{grid-template-columns:1fr;gap:32px}
     .col.us{order:-1}
+    .calc{grid-template-columns:1fr}
   }
   @media (max-width:600px){
     .hero{padding:32px 0 92px}
-    .pains,.steps,.features,.row2,.ai-grid{grid-template-columns:1fr}
+    .pains,.steps,.steps.flow,.safe,.stats,.row2{grid-template-columns:1fr}
     .form-card{padding:22px}
-    .ai-item{padding:24px}
+    .calc .card{padding:22px}
     details{padding:0 18px}
     summary{font-size:16px}
     .mcta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:12px 16px 20px;background:rgba(246,245,241,.96);box-shadow:0 -1px 0 var(--line),0 -12px 32px -12px rgba(13,11,43,.25);transform:translateY(110%);transition:transform .25s ease}
@@ -316,11 +326,11 @@
 <div class="hero dark">
   <div class="wrap hero-grid">
     <div>
-      <div class="eyebrow">TMS i automatyzacja AI od przewoźnika</div>
-      <h1><strong>Zlecenia, CMR-ki i faktury</strong> bez ręcznego przepisywania.</h1>
-      <p class="lead">Wdrażamy w firmach transportowych system TMS i automatyzację AI. AI czyta zlecenia z maili i CMR-ki ze zdjęć kierowców, a faktura wystawia się sama. Gdy automat ma wątpliwość, pyta Ciebie, a odpowiedź to jedno kliknięcie w telefonie. Dla przewoźników, także tych z kilkoma autami, w których właściciel sam robi papiery.</p>
+      <div class="eyebrow">Automat dokumentów od przewoźnika</div>
+      <h1><strong>Kierowca robi zdjęcie <span class="nw">CMR-ki.</span></strong> Spedycja ma fakturę i skan, zanim kierowca odpali silnik.</h1>
+      <p class="lead">Frachtomat przekazuje kierowcy zlecenie od spedycji, pilnuje, czy je potwierdził, a po rozładunku sam wystawia fakturę i wysyła ją spedycji razem ze skanem CMR-ki. Dla przewoźników z 1 do 30 aut, którzy dostają zlecenia mailem od spedycji. Ty klikasz tylko wtedy, gdy coś jest niejasne.</p>
       <ul class="proof">
-        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Działa w naszej firmie przewozowej: przez automat przechodzi około 50 frachtów miesięcznie, a każdy to około 9 minut papierów mniej. Rocznie to około 90 godzin.</li>
+        <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Od czerwca do listopada 2026 przez Frachtomat przeszło 186 zleceń w firmie przewozowej, w której powstał. W listopadzie 9 na 10 zleceń domknęło się bez kliknięcia, reszta jednym kliknięciem.</li>
       </ul>
     </div>
 
@@ -402,13 +412,13 @@
     <div class="head">
       <div class="eyebrow">Znamy to z własnego biura</div>
       <h2><strong>Brzmi znajomo?</strong></h2>
-      <p>To nie są przypadki z prezentacji. To nasze własne poniedziałki, zanim zbudowaliśmy ten system.</p>
+      <p>To nie są przypadki z prezentacji. Tak wyglądało nasze własne biuro, zanim powstał Frachtomat.</p>
     </div>
     <div class="pains">
-      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Zlecenia w Excelu, ustalenia na WhatsAppie, reszta w głowie dyspozytora.</p><small>A jak dyspozytor jest na urlopie, staje pół firmy.</small></div>
-      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Faktura czeka, bo ktoś nie doniósł CMR-ki.</p><small>Pieniądze za kurs wpływają tygodnie później, niż mogłyby.</small></div>
-      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Nie wiesz, który kurs naprawdę zarabia.</p><small>Paliwo, opłaty drogowe i puste kilometry zjadają marżę po cichu.</small></div>
-      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Zlecenia spływają mailem po niemiecku, francusku i włosku, a ktoś je ręcznie przepisuje.</p><small>Godziny pracy biura dziennie, a do tego literówki w adresach i datach.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Papiery od kierowcy wracają po 2–6 tygodniach.</p><small>A spedycja zwykle liczy termin płatności od dnia, w którym dostanie dokumenty. Każdy tydzień zwłoki to tydzień później pieniądze na koncie.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Wydzwaniasz, czy kierowca w ogóle przyjął zlecenie.</p><small>Zlecenie poszło SMS-em albo WhatsAppem, odpowiedzi nie ma. Telefon, drugi telefon i nerwy.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Jeden błąd przy przepisywaniu i faktura wraca.</p><small>Zły numer zlecenia, kwota albo dane. Korekta, kolejny mail do spedycji i przesunięty termin płatności.</small></div>
+      <div class="pain"><div class="q" aria-hidden="true">„</div><p>Bez Ciebie żadna faktura nie wychodzi.</p><small>Ty przepisujesz zlecenia, skanujesz CMR-ki, nazywasz pliki i wysyłasz maile. Twój urlop to zator w fakturach.</small></div>
     </div>
   </div>
 </section>
@@ -418,28 +428,28 @@
   <div class="wrap">
     <div class="head">
       <div class="eyebrow">Co nas wyróżnia</div>
-      <h2><strong>Nie jesteśmy software house’em,</strong> który „robi też logistykę”</h2>
-      <p>Prowadzimy własną firmę transportową i jeździmy po całej Unii. Mamy auta, kierowców, klientów z różnych krajów i te same problemy co Ty. TMS i automatyzacje AI powstały, bo sami ich potrzebowaliśmy.</p>
+      <h2><strong>Zbudował go przewoźnik,</strong> nie firma od programów</h2>
+      <p>Prowadzimy własną firmę przewozową i jeździmy po całej Unii. Mamy kierowców, spedycje, papiery i te same terminy płatności co Ty. Frachtomat powstał, bo sami go potrzebowaliśmy.</p>
     </div>
     <div class="compare">
       <div class="col them">
-        <h3>Typowy dostawca oprogramowania</h3>
+        <h3>Typowy dostawca programu</h3>
         <ul>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Zna transport z ankiet i rozmów z klientami</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Wdrożenie prowadzi ktoś, kto nigdy nie planował kursu</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Uruchomienie prowadzi ktoś, kto nigdy nie czekał na CMR-kę od kierowcy</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Funkcje „na papierze”, które w praktyce nikomu nie służą</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Trzeba tłumaczyć, czym jest CMR, fracht czy pusty przebieg</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>„AI” jako hasło w ofercie, bez pomysłu, co ma robić w spedycji</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>Trzeba mu tłumaczyć, czym jest CMR, fracht czy prefaktura</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>„AI” jako hasło w ofercie, bez pomysłu, co ma robić u przewoźnika</li>
         </ul>
       </div>
       <div class="col us">
         <h3>My, czyli przewoźnik</h3>
         <ul>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Korzystamy z systemu codziennie we własnej firmie, na trasach w całej UE</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wdrażają Cię ludzie, którzy sami planują trasy i rozliczają kierowców</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Każda nowa funkcja najpierw przechodzi test na naszych autach</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Frachtomat na co dzień prowadzi zlecenia w naszej własnej firmie przewozowej</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Każda zmiana najpierw działa na naszych zleceniach, dopiero potem u Ciebie</li>
           <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mówimy Twoim językiem, bez tłumaczenia branży od zera</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Wdrażamy AI tam, gdzie u nas samych realnie oszczędza godziny pracy biura</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Podłączamy się do Twojej poczty i programu do faktur. Niczego nie musisz wyrzucać</li>
+          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>AI tylko tam, gdzie trzeba przeczytać zdjęcie CMR-ki albo nietypowy PDF</li>
         </ul>
       </div>
     </div>
@@ -447,85 +457,120 @@
   </div>
 </section>
 
-<!-- ============ FUNKCJE ============ -->
+<!-- ============ JAK TO DZIAŁA ============ -->
+<section class="white" id="jak-dziala">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Jak to działa</div>
+      <h2><strong>Od maila ze zleceniem</strong> do faktury u spedycji</h2>
+      <p>Sześć kroków. Większość robi się sama. Ty klikasz tylko tam, gdzie trzeba podjąć decyzję.</p>
+    </div>
+    <div class="steps flow">
+      <div class="step">
+        <h3>Zlecenie wpada do skrzynki</h3>
+        <p>Frachtomat co kilka minut sprawdza pocztę. Z PDF-a od spedycji sam wyciąga numer zlecenia, numery referencyjne, załadunek, rozładunek, daty, towar i stawkę.</p>
+        <span class="tag">Co robisz Ty: nic</span>
+      </div>
+      <div class="step">
+        <h3>Wybierasz kierowcę</h3>
+        <p>Na telefon dostajesz kartę zlecenia z przyciskami kierowców. Klikasz, a kierowca dostaje maila z krótkim streszczeniem i oryginalnym PDF-em, w swoim języku.</p>
+        <span class="tag soft">Co robisz Ty: jedno kliknięcie</span>
+      </div>
+      <div class="step">
+        <h3>Kierowca potwierdza</h3>
+        <p>Kierowca ma 30 minut, żeby odpisać „ok”. Jeśli milczy, Frachtomat przypomina mu co 30 minut, najwyżej 3 razy, a potem daje Ci znać, że trzeba zadzwonić. U nas od przypisania zlecenia do potwierdzenia przez kierowcę mija zwykle 9 minut: połowa potwierdzeń przychodzi szybciej, połowa później.</p>
+        <span class="tag">Co robisz Ty: nic</span>
+      </div>
+      <div class="step">
+        <h3>Kierowca odsyła zdjęcie CMR-ki</h3>
+        <p>Po rozładunku robi 1–4 zdjęcia i odpowiada na tego samego maila. Frachtomat robi z nich skan, sprawdza trasę, daty, numery i pieczątkę odbiorcy. Gdy coś się nie zgadza, dostajesz kartę z podglądem i decydujesz jednym kliknięciem.</p>
+        <span class="tag">Co robisz Ty: nic</span>
+      </div>
+      <div class="step">
+        <h3>Faktura wystawia się sama</h3>
+        <p>W Twoim programie do faktur, z danymi 1:1 ze zlecenia: numer zlecenia, kwota, waluta, kurs NBP do VAT i termin płatności. Do KSeF fakturę wysyła Twój program, od razu albo wieczorem tego samego dnia.</p>
+        <span class="tag">Co robisz Ty: nic</span>
+      </div>
+      <div class="step">
+        <h3>Spedycja dostaje komplet</h3>
+        <p>Mail na adres spedycji do dokumentów: faktura i skan CMR-ki, pliki nazwane tak, jak chce spedycja. W kilka minut po zdjęciu, także w nocy i w weekend. Kopie lądują na Twoim dysku w folderach.</p>
+        <span class="tag">Co robisz Ty: nic</span>
+      </div>
+    </div>
+    <p class="flow-note">Frachtomat ogarnia też prefaktury, korekty zleceń od spedycji, anulowanie zlecenia i zmianę kierowcy w trakcie kursu. U nas to Gmail, inFakt i Telegram, ale Frachtomat współpracuje też z innymi programami.</p>
+    <p class="more-link"><a href="jak-to-dziala.html">Zobacz, jak to działa w naszej firmie</a></p>
+  </div>
+</section>
+
+<!-- ============ KALKULATOR ============ -->
+<section class="alt" id="kalkulator">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Policz sam</div>
+      <h2><strong>Ile czasu i pieniędzy</strong> zostaje u Ciebie</h2>
+      <p>Wpisz swoje liczby. Wynik przelicza się od razu. To szacunek, nie obietnica.</p>
+    </div>
+    <div class="calc">
+      <div class="card" id="calc">
+        <div class="field">
+          <label for="c-trucks">Liczba aut</label>
+          <input id="c-trucks" type="number" inputmode="numeric" min="0" step="1" value="5">
+        </div>
+        <div class="field">
+          <label for="c-orders">Zlecenia na auto miesięcznie</label>
+          <input id="c-orders" type="number" inputmode="numeric" min="0" step="1" value="10">
+        </div>
+        <div class="field">
+          <label for="c-rate">Koszt godziny pracy biura <span>(zł)</span></label>
+          <input id="c-rate" type="number" inputmode="numeric" min="0" step="1" value="60">
+        </div>
+        <div class="field">
+          <label for="c-revenue">Przychód miesięczny <span>(zł)</span></label>
+          <input id="c-revenue" type="number" inputmode="numeric" min="0" step="1000" value="150000">
+        </div>
+        <div class="field">
+          <label for="c-days">O ile dni szybciej dokumenty dotrą do spedycji</label>
+          <input id="c-days" type="number" inputmode="numeric" min="0" step="1" value="21">
+        </div>
+      </div>
+      <div>
+        <div class="stats" aria-live="polite">
+          <div class="stat"><b id="r-hours">~21 h</b><span>mniej pracy biura co miesiąc</span></div>
+          <div class="stat"><b id="r-month">~1 250 zł</b><span>tyle jest wart ten czas miesięcznie</span></div>
+          <div class="stat"><b id="r-year">~15 000 zł</b><span>tyle jest wart ten czas w roku</span></div>
+          <div class="stat"><b id="r-cash">~105 000 zł</b><span>szybciej wraca do obrotu, jednorazowo</span></div>
+        </div>
+        <p class="calc-base" id="r-base">Liczymy dla 50 zleceń miesięcznie.</p>
+        <ul class="assume">
+          <li>Na jednym zleceniu oszczędzasz około 25 minut. Tak wychodzi z naszego wyliczenia czynność po czynności: ręcznie papiery zajmują około 27 minut, z Frachtomatem 1–2 minuty, gdy trzeba zdecydować przy wątpliwej CMR-ce.</li>
+          <li>Szybsze pieniądze dotyczą spedycji, które przyjmują skan CMR-ki i od niego liczą termin płatności. Gdy spedycja czeka na oryginał pocztą, zostaje Ci oszczędność czasu biura.</li>
+          <li>To szacunek, nie gwarancja.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BEZPIECZEŃSTWO ============ -->
 <section>
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow">Co dostajesz</div>
-      <h2><strong>Cała firma transportowa</strong> w jednym miejscu</h2>
-      <p>Bez pięciu programów, segregatorów i karteczek na monitorze.</p>
+      <div class="eyebrow">Bezpieczeństwo i kontrola</div>
+      <h2><strong>Automat robi robotę,</strong> decyzje zostają u Ciebie</h2>
+      <p>Frachtomat domyka sam tylko to, co jest pewne. Wszystko inne trafia do Ciebie.</p>
     </div>
-    <div class="features">
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
-        <h3>Zlecenia i spedycja</h3>
-        <p>Od przyjęcia zlecenia do rozliczenia. Każdy w biurze widzi, co się dzieje z kursem.</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
-        <h3>Planowanie floty</h3>
-        <p>Kto jedzie, czym i kiedy wraca. Mniej pustych kilometrów, mniej telefonów.</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 15l2 2 4-4"/></svg></div>
-        <h3>CMR i faktury</h3>
-        <p>Dokumenty przypięte do kursu, faktura wystawiona od ręki. Szybciej dostajesz pieniądze.</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div>
-        <h3>Rentowność kursów</h3>
-        <p>Widzisz, ile realnie zostaje z frachtu po kosztach. Na kursie, kliencie i aucie.</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <h3>Kontakt z kierowcą</h3>
-        <p>Kierowca wie, gdzie jedzie dalej, a Ty wiesz, na jakim etapie jest kurs.</p>
-      </div>
-      <div class="feat">
-        <div class="ic"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg></div>
-        <h3>Terminy pod kontrolą</h3>
-        <p>Przeglądy, OC, badania i uprawnienia kierowców. Przypomnienie przychodzi zawczasu.</p>
-      </div>
+    <div class="safe">
+      <div class="card"><h3>Wątpliwą CMR-kę ocenia człowiek</h3><p>Bez pewnej CMR-ki nie ma faktury. Gdy zdjęcie jest nieczytelne, trasa się nie zgadza albo brakuje pieczątki, dostajesz kartę z podglądem: zatwierdzasz, odrzucasz albo prosisz kierowcę o nowe zdjęcie.</p></div>
+      <div class="card"><h3>AI czyta, liczy zwykły program</h3><p>AI odczytuje tylko zdjęcia CMR-ek i nietypowe PDF-y. Kwoty, faktury i terminy liczy zwykły program, który przy tych samych danych zawsze daje ten sam wynik.</p></div>
+      <div class="card"><h3>Faktura nie wyjdzie dwa razy</h3><p>Przed wystawieniem Frachtomat sprawdza, czy faktura do tego zlecenia już istnieje. Na każdej fakturze jest numer zlecenia.</p></div>
+      <div class="card"><h3>Cała historia w jednym wątku</h3><p>Jeden fracht to jeden wątek mailowy: zlecenie, potwierdzenie, CMR-ka i pytania, z datami. W sporze ze spedycją albo z kierowcą masz wszystko w jednym miejscu.</p></div>
+      <div class="card"><h3>Dane zostają u Ciebie</h3><p>Wszystko jest w Twojej skrzynce, Twoim programie do faktur i na Twoim dysku. Frachtomat je łączy, niczego nie zamyka u siebie.</p></div>
+      <div class="card"><h3>Bot czyta tylko maile o zleceniach</h3><p>Czyta maile z adresów spedycji, które wskażesz, i odpowiedzi kierowców w wątkach zleceń. Reszty Twojej poczty nie czyta. Fakturę bierze z Twojego programu do faktur i wysyła na adres spedycji do dokumentów.</p></div>
     </div>
   </div>
 </section>
 
-<!-- ============ AUTOMATYZACJA AI ============ -->
-<section class="white">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Automatyzacja AI</div>
-      <h2><strong>AI, które robi nudną robotę</strong> za Twoje biuro</h2>
-      <p>Nie sprzedajemy „sztucznej inteligencji” jako hasła. Wdrażamy konkretne automatyzacje, które u nas samych zdjęły z biura najwięcej przepisywania.</p>
-    </div>
-    <div class="ai-grid">
-      <div class="ai-item">
-        <span class="tag">Zlecenia</span>
-        <h3>Zlecenie z maila prosto do systemu</h3>
-        <p>AI czyta zlecenie z maila lub PDF-a, także po niemiecku, francusku czy włosku, i wpisuje załadunek, rozładunek, daty i fracht. Spedytor tylko zatwierdza.</p>
-      </div>
-      <div class="ai-item">
-        <span class="tag">Dokumenty</span>
-        <h3>CMR-ka ze zdjęcia, faktura od ręki</h3>
-        <p>Kierowca robi zdjęcie CMR-ki, system sam ją odczytuje, przypina do kursu i przygotowuje fakturę do wysyłki.</p>
-      </div>
-      <div class="ai-item">
-        <span class="tag">Klienci</span>
-        <h3>Odpowiedzi „gdzie jest mój towar?”</h3>
-        <p>Automatyczne informacje dla klienta o statusie kursu, bez dzwonienia do dyspozytora i kierowcy.</p>
-      </div>
-      <div class="ai-item">
-        <span class="tag">Raporty</span>
-        <h3>Raport na poniedziałek rano</h3>
-        <p>Podsumowanie tygodnia: rentowność kursów, puste kilometry, zaległe płatności i dokumenty, na które ktoś jeszcze czeka.</p>
-      </div>
-    </div>
-    <p class="ai-note">Zaczynamy od jednej automatyzacji, która da Ci najwięcej czasu. Kolejne dokładamy, gdy pierwsza działa.</p>
-    <p class="more-link"><a href="jak-to-dziala.html">Zobacz, jak to działa w naszej firmie i ile czasu oszczędza</a></p>
-  </div>
-</section>
-
-<!-- ============ JAK TO WYGLĄDA ============ -->
+<!-- ============ JAK ZACZYNAMY ============ -->
 <section class="alt">
   <div class="wrap">
     <div class="head">
@@ -535,11 +580,11 @@
     </div>
     <div class="steps">
       <div class="step"><h3>Zostawiasz kontakt</h3><p>Wystarczy imię, telefon i liczba aut. To chwila.</p></div>
-      <div class="step"><h3>Krótka rozmowa</h3><p>Pytamy, jak dziś pracujesz, co Cię najbardziej wkurza w papierologii i co da się zautomatyzować.</p></div>
-      <div class="step"><h3>Pokaz na Twoich przykładach</h3><p>Pokazujemy system na kursach podobnych do Twoich, a nie na wymyślonym demo.</p></div>
-      <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, pomagamy przenieść dane i wdrożyć zespół. Jeśli nie, rozstajemy się w zgodzie.</p></div>
+      <div class="step"><h3>Krótka rozmowa</h3><p>Pytamy, skąd przychodzą zlecenia, jakiej poczty i jakiego programu do faktur używasz i co najbardziej męczy Cię w papierach.</p></div>
+      <div class="step"><h3>Pokaz na prawdziwych zleceniach</h3><p>Pokazujemy, jak Frachtomat prowadzi zlecenie od maila spedycji do faktury, na prawdziwych kursach podobnych do Twoich, a nie na wymyślonym przykładzie.</p></div>
+      <div class="step"><h3>Decydujesz</h3><p>Jeśli pasuje, podłączamy Frachtomat do Twojej poczty i programu do faktur. Uruchomienie u Ciebie trwa od 7 do 14 dni, zależnie od konfiguracji. Jeśli nie pasuje, rozstajemy się w zgodzie.</p></div>
     </div>
-    <p class="more-link"><a href="wdrozenie.html">Zobacz, jak wygląda wdrożenie krok po kroku</a></p>
+    <p class="more-link"><a href="wdrozenie.html">Zobacz, jak wygląda uruchomienie krok po kroku</a></p>
   </div>
 </section>
 
@@ -552,32 +597,52 @@
     </div>
     <div class="faq">
       <details>
-        <summary>Mam kilka aut. Czy to nie za duży system dla mnie?</summary>
-        <p>Nie. Zaczynaliśmy jako mała firma i wiemy, że przy kilku autach właściciel często sam jest dyspozytorem i księgowym. Właśnie wtedy porządek w zleceniach i dokumentach oszczędza najwięcej czasu.</p>
-      </details>
-      <details>
-        <summary>Czy muszę od razu rzucić Excela?</summary>
-        <p>Nie musisz. Pomagamy przenieść to, co już masz, i przechodzimy krok po kroku, żeby firma nie stanęła ani na jeden dzień.</p>
-      </details>
-      <details>
-        <summary>Jeżdżę po całej Europie. Czy to ogarnie transport międzynarodowy?</summary>
-        <p>Tak, bo sami jeździmy po całej UE. Znamy z praktyki zlecenia w obcych językach, rozliczenia w euro, opłaty drogowe w różnych krajach i wymagania pakietu mobilności.</p>
-      </details>
-      <details>
-        <summary>Czy AI nie narobi błędów w zleceniach?</summary>
-        <p>AI przygotowuje dane, a ostateczną decyzję podejmuje człowiek. Spedytor widzi, co zostało odczytane, i zatwierdza jednym kliknięciem. Znika przepisywanie, a kontrola zostaje u Ciebie.</p>
-      </details>
-      <details>
-        <summary>Ile trwa wdrożenie?</summary>
-        <p>To zależy od wielkości firmy i tego, ile danych chcesz przenieść. Podczas rozmowy powiemy wprost, ile to potrwa u Ciebie.</p>
-      </details>
-      <details>
         <summary>Ile to kosztuje?</summary>
-        <p>Nie mamy cennika z pakietami. Najpierw liczymy, ile oszczędzisz, i pracujemy razem tylko wtedy, gdy to się opłaca Tobie.</p>
+        <p>Są dwa modele. Gdy korzystasz z Frachtomatu w całości, płacisz miesięczny abonament zależny od liczby zleceń. Gdy u Ciebie trzeba coś zbudować, jest opłata jednorazowa plus abonament za utrzymanie i rozwój. Dokładną kwotę podajemy po rozmowie.</p>
+      </details>
+      <details>
+        <summary>Ile trwa uruchomienie u mnie?</summary>
+        <p>Od 7 do 14 dni, zależnie od konfiguracji. Na rozmowie powiemy, ile to potrwa w Twojej firmie.</p>
+      </details>
+      <details>
+        <summary>Mam kilka aut. Czy to nie za duże dla mnie?</summary>
+        <p>Nie. Frachtomat jest dla firm od 1 do 30 aut. Przy kilku autach właściciel zwykle sam przepisuje zlecenia i wystawia faktury, więc to jego czas wraca.</p>
+      </details>
+      <details>
+        <summary>Czy kierowca musi instalować aplikację?</summary>
+        <p>Nie. Wystarczy poczta w telefonie i aparat. Zlecenie dostaje mailem, a zdjęcie CMR-ki odsyła w odpowiedzi na tego samego maila.</p>
+      </details>
+      <details>
+        <summary>Moi kierowcy piszą na WhatsAppie.</summary>
+        <p>Nie szkodzi. Gdy kierowca przyśle CMR-kę WhatsAppem, przekazujesz zdjęcie mailem w wątek zlecenia i dalej wszystko działa tak samo. Samo zlecenie kierowca dostaje mailem.</p>
+      </details>
+      <details>
+        <summary>Mam już program do zleceń. Muszę go wyrzucić?</summary>
+        <p>Nie. Twój program może zostać, a Frachtomat działa obok: podłącza się do Twojej skrzynki i programu do faktur. U nas to Gmail i inFakt, ale działa też z innymi.</p>
+      </details>
+      <details>
+        <summary>Mam ciężarówki, nie busy.</summary>
+        <p>Proces jest identyczny jak przy busach: zlecenie, kierowca, zdjęcie CMR-ki, faktura, mail do spedycji. Nadajnik GPS nie jest potrzebny.</p>
+      </details>
+      <details>
+        <summary>Spedycja rozlicza się zbiorczo, prefakturą.</summary>
+        <p>To też obsługujemy. Frachtomat zbiera CMR-ki do wszystkich kursów z prefaktury i wystawia jedną fakturę 1:1 z prefakturą. Gdy brakuje którejś CMR-ki, wstrzymuje fakturę i pilnuje, aż komplet będzie.</p>
+      </details>
+      <details>
+        <summary>Część zleceń mam na papierze albo w skanie.</summary>
+        <p>Dla takich zleceń jest tryb półautomatyczny: wgrywasz skan, a Frachtomat tworzy kartę zlecenia i fakturę.</p>
+      </details>
+      <details>
+        <summary>Czy działa w nocy i w weekend?</summary>
+        <p>Tak. Frachtomat działa całą dobę, także w weekend, poza przerwami serwisowymi, zwykle wieczorem. W godzinach pracy biura masz w abonamencie opiekę i możesz do nas zadzwonić.</p>
+      </details>
+      <details>
+        <summary>Kto czyta moją pocztę?</summary>
+        <p>Bot, czyli program, i tylko maile z adresów spedycji, które wskażesz, oraz odpowiedzi kierowców w wątkach zleceń. Reszty poczty nie czyta.</p>
       </details>
       <details>
         <summary>Dlaczego mam Wam zaufać?</summary>
-        <p>Bo gramy w tej samej lidze. Jeśli system nie działa, odczuwamy to najpierw we własnej firmie. Nie mamy interesu, żeby sprzedać Ci coś, czego sami byśmy nie używali. Zobacz, <a href="jak-to-dziala.html">jak to działa u nas</a> i <a href="o-nas.html">kim jesteśmy</a>.</p>
+        <p>Bo sami jesteśmy przewoźnikiem i Frachtomat na co dzień prowadzi nasze własne zlecenia. Jeśli coś nie działa, odczuwamy to najpierw u siebie. Zobacz, <a href="jak-to-dziala.html">jak to działa u nas</a> i <a href="o-nas.html">kim jesteśmy</a>.</p>
       </details>
     </div>
   </div>
@@ -719,7 +784,7 @@ function payload() {
     flota: $("f-fleet").value,
     pora: $("f-when").value,
     email: $("f-email").value.trim(),
-    zrodlo: "Strona TMS",
+    zrodlo: "Strona Frachtomat",
     data: new Date().toLocaleString("pl-PL")
   };
 }
@@ -759,7 +824,7 @@ form.addEventListener("submit", async e => {
     "\nKiedy zadzwonić: " + (d.pora || "obojętnie") +
     "\nE-mail: " + (d.email || "-") + "\n";
   window.location.href = "mailto:" + CONFIG.EMAIL +
-    "?subject=" + encodeURIComponent("Prośba o prezentację TMS: " + d.imie) +
+    "?subject=" + encodeURIComponent("Prośba o kontakt, Frachtomat: " + d.imie) +
     "&body=" + encodeURIComponent(body);
   $("thanksText").textContent = "Otworzyliśmy Twój program pocztowy z gotową wiadomością. Kliknij „Wyślij”, a odezwiemy się najszybciej, jak to możliwe.";
   card.classList.add("sent");
@@ -778,6 +843,34 @@ if ("IntersectionObserver" in window) {
   new IntersectionObserver(([en]) => mcta.classList.toggle("show", !en.isIntersecting && window.scrollY > 200))
     .observe(card);
 }
+
+/* ---------- kalkulator oszczędności (wzory z briefu, sekcja 7) ---------- */
+function initCalc() {
+  const box = document.getElementById("calc");
+  if (!box) return;
+  const MIN_SAVED = 25;                                   // ~27 min ręcznie, ~1–2 min z Frachtomatem
+  const num = id => { const v = parseFloat(document.getElementById(id).value); return isFinite(v) && v > 0 ? v : 0; };
+  const fmt = n => n.toLocaleString("pl-PL", { useGrouping: "always", maximumFractionDigits: 1 });
+  const money = v => v < 1000 ? Math.round(v / 10) * 10 : Math.round(v / 50) * 50;
+  const hrs = v => v < 20 ? Math.round(v * 2) / 2 : Math.round(v);
+  const show = (id, v, unit) => { document.getElementById(id).textContent = (v > 0 ? "~" : "") + fmt(v) + " " + unit; };
+
+  function calc() {
+    const orders = num("c-trucks") * num("c-orders");
+    const hours = orders * MIN_SAVED / 60;
+    const month = hours * num("c-rate");
+    show("r-hours", hrs(hours), "h");
+    show("r-month", money(month), "zł");
+    show("r-year", money(month * 12), "zł");
+    show("r-cash", money(num("c-revenue") / 30 * num("c-days")), "zł");
+    const n = Math.round(orders);
+    document.getElementById("r-base").textContent =
+      "Liczymy dla " + fmt(n) + " " + (n === 1 ? "zlecenia" : "zleceń") + " miesięcznie.";
+  }
+  box.addEventListener("input", calc);
+  calc();
+}
+initCalc();
 </script>
 </body>
 </html>
