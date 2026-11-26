@@ -138,7 +138,7 @@
     .foot-grid{grid-template-columns:1fr 1fr}
     .foot-brand{grid-column:1/-1}
   }
-  @media (max-width:760px){
+  @media (max-width:860px){
     .nav{padding:10px 12px;--logo-cut:var(--paper)}
     .nav .wrap{background:var(--paper);border-radius:12px;min-height:60px;padding:0 6px 0 14px}
     .nav .logo{color:var(--ink)}
@@ -194,6 +194,7 @@
     <nav class="nav-links" aria-label="Podstrony">
       <a href="jak-to-dziala.html">Jak to działa u nas</a>
       <a href="wdrozenie.html">Uruchomienie</a>
+      <a href="cennik.html">Cennik</a>
       <a href="o-nas.html" aria-current="page">O nas</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
@@ -211,6 +212,7 @@
   <nav aria-label="Podstrony">
       <a href="jak-to-dziala.html">Jak to działa u nas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="wdrozenie.html">Uruchomienie<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="cennik.html">Cennik<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="o-nas.html" aria-current="page">O nas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="kontakt.html">Kontakt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
@@ -301,6 +303,7 @@
         <a href="o-nas.html">O nas</a>
         <a href="jak-to-dziala.html">Jak to działa u nas</a>
         <a href="wdrozenie.html">Uruchomienie</a>
+        <a href="cennik.html">Cennik</a>
         <a href="kontakt.html">Kontakt</a>
         <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       </nav>
@@ -339,7 +342,7 @@ menuBtn.addEventListener("click", () => setMenu(true));
 mnav.querySelector(".mnav-close").addEventListener("click", () => setMenu(false));
 mnav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !mnav.hidden) setMenu(false); });
-window.addEventListener("resize", () => { if (!mnav.hidden && window.innerWidth > 760) setMenu(false); });
+window.addEventListener("resize", () => { if (!mnav.hidden && window.innerWidth > 860) setMenu(false); });
 const onScroll = () => navBar.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();

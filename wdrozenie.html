@@ -138,7 +138,7 @@
     .foot-grid{grid-template-columns:1fr 1fr}
     .foot-brand{grid-column:1/-1}
   }
-  @media (max-width:760px){
+  @media (max-width:860px){
     .nav{padding:10px 12px;--logo-cut:var(--paper)}
     .nav .wrap{background:var(--paper);border-radius:12px;min-height:60px;padding:0 6px 0 14px}
     .nav .logo{color:var(--ink)}
@@ -202,6 +202,7 @@
     <nav class="nav-links" aria-label="Podstrony">
       <a href="jak-to-dziala.html">Jak to działa u nas</a>
       <a href="wdrozenie.html" aria-current="page">Uruchomienie</a>
+      <a href="cennik.html">Cennik</a>
       <a href="o-nas.html">O nas</a>
       <a href="kontakt.html">Kontakt</a>
     </nav>
@@ -219,6 +220,7 @@
   <nav aria-label="Podstrony">
       <a href="jak-to-dziala.html">Jak to działa u nas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="wdrozenie.html" aria-current="page">Uruchomienie<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
+      <a href="cennik.html">Cennik<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="o-nas.html">O nas<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
       <a href="kontakt.html">Kontakt<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></a>
   </nav>
@@ -303,18 +305,9 @@
   <div class="wrap">
     <div class="price">
       <div class="eyebrow">Ile to kosztuje</div>
-      <h2><strong>399&nbsp;zł miesięcznie</strong> za 50 zleceń</h2>
-      <p>Każde kolejne zlecenie to 7&nbsp;zł. Nigdy nie zapłacisz więcej niż 1&nbsp;699&nbsp;zł miesięcznie. Ceny netto.</p>
-      <p><strong>Liczy się tylko zlecenie, które Frachtomat przeprowadził sam,</strong> czyli sam wystawił fakturę. Anulowane i zrobione ręcznie się nie liczą.</p>
-      <div class="need cols-3">
-        <div class="card"><h3>399&nbsp;zł miesięcznie</h3><p>30 zleceń, ok. 3 auta</p></div>
-        <div class="card"><h3>749&nbsp;zł miesięcznie</h3><p>100 zleceń, ok. 10 aut</p></div>
-        <div class="card"><h3>1&nbsp;449&nbsp;zł miesięcznie</h3><p>200 zleceń, ok. 20 aut</p></div>
-      </div>
-      <p><strong>Bez umowy na rok.</strong> Wypowiadasz z miesiąca na miesiąc. Wolisz umowę na rok? Płacisz za 12 miesięcy jak za 10.</p>
-      <p><strong>Uruchomienie: 0&nbsp;zł.</strong></p>
-      <p><strong>Pierwszy miesiąc to pilotaż.</strong> Płacisz za niego cenę pierwszego miesiąca z cennika i to jest Twój pierwszy miesiąc abonamentu, a nie osobna opłata. Jeśli po 30 dniach Frachtomat nie przeprowadzi sam co najmniej 7 z 10 Twoich zleceń, oddajemy pieniądze.</p>
-      <p><strong>Dopłata tylko z wyceną na piśmie.</strong> Osobno płacisz tylko za to, co trzeba zbudować wyłącznie dla Ciebie, np. portal konkretnej spedycji albo jej procedury. Kwotę dostajesz na piśmie przed startem. Bez takiej wyceny dopłata wynosi 0&nbsp;zł.</p>
+      <h2><strong>399&nbsp;zł netto miesięcznie</strong> za 50 zleceń</h2>
+      <p>Każde kolejne zlecenie to 7&nbsp;zł. Bez umowy na rok, uruchomienie 0&nbsp;zł.</p>
+      <p class="more-link"><a href="cennik.html">Zobacz cennik i policz swoją kwotę</a></p>
     </div>
   </div>
 </section>
@@ -356,6 +349,7 @@
         <a href="o-nas.html">O nas</a>
         <a href="jak-to-dziala.html">Jak to działa u nas</a>
         <a href="wdrozenie.html">Uruchomienie</a>
+        <a href="cennik.html">Cennik</a>
         <a href="kontakt.html">Kontakt</a>
         <a href="polityka-prywatnosci.html">Polityka prywatności</a>
       </nav>
@@ -394,7 +388,7 @@ menuBtn.addEventListener("click", () => setMenu(true));
 mnav.querySelector(".mnav-close").addEventListener("click", () => setMenu(false));
 mnav.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
 document.addEventListener("keydown", e => { if (e.key === "Escape" && !mnav.hidden) setMenu(false); });
-window.addEventListener("resize", () => { if (!mnav.hidden && window.innerWidth > 760) setMenu(false); });
+window.addEventListener("resize", () => { if (!mnav.hidden && window.innerWidth > 860) setMenu(false); });
 const onScroll = () => navBar.classList.toggle("scrolled", window.scrollY > 8);
 window.addEventListener("scroll", onScroll, { passive: true });
 onScroll();
