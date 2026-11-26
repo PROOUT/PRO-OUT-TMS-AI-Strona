@@ -4,35 +4,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kontakt</title>
-<meta name="description" content="Telefon, e-mail, adres i godziny otwarcia PRO-OUT sp. z o.o. w Wieliczce.">
+<meta name="description" content="Telefon, e-mail i godziny pracy PRO-OUT sp. z o.o., firmy, która sprzedaje i uruchamia Frachtomat.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Michroma&display=swap" rel="stylesheet">
-<!-- Dane dla Google: firma, adres, telefon i godziny otwarcia (schema.org).
+<!-- Dane dla Google: firma, adres siedziby, telefon i godziny pracy (schema.org).
+     Organization, nie LocalBusiness: firma nie przyjmuje wizyt, adres to tylko siedziba.
      Zmieniasz telefon, adres albo godziny na stronie? Zmień je też tutaj. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": "Organization",
   "name": "PRO-OUT sp. z o.o.",
+  "legalName": "PRO-OUT sp. z o.o.",
   "taxID": "6832155012",
   "telephone": "+48508821284",
   "email": "kontakt@pro-out.pl",
-  "address": {
+  "legalAddress": {
     "@type": "PostalAddress",
     "streetAddress": "Śledziejowice 271",
     "postalCode": "32-020",
     "addressLocality": "Wieliczka",
     "addressCountry": "PL"
   },
-  "openingHoursSpecification": [
-    {
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "customer service",
+    "telephone": "+48508821284",
+    "email": "kontakt@pro-out.pl",
+    "availableLanguage": "pl",
+    "hoursAvailable": {
       "@type": "OpeningHoursSpecification",
       "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
       "opens": "10:00",
       "closes": "16:00"
     }
-  ]
+  }
 }
 </script>
 <style>
@@ -191,6 +198,7 @@
 
   /* ===== TA STRONA ===== */
   .contact{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .contact .card.wide{grid-column:1/-1}
   .contact .card{display:flex;gap:18px;align-items:flex-start;padding:28px}
   a.card{text-decoration:none;transition:box-shadow .15s ease,transform .15s ease}
   a.card:hover{box-shadow:var(--glow);transform:translateY(-2px)}
@@ -245,8 +253,8 @@
 <div class="phero dark">
   <div class="wrap">
     <div class="eyebrow">Kontakt</div>
-    <h1><strong>Zadzwoń, napisz</strong> albo przyjedź</h1>
-    <p class="lead">Najszybciej złapiesz nas telefonicznie. Na telefonie wystarczy dotknąć numeru albo adresu.</p>
+    <h1><strong>Zadzwoń</strong> albo napisz</h1>
+    <p class="lead">Najszybciej złapiesz nas telefonicznie. Na telefonie wystarczy dotknąć numeru.</p>
   </div>
 </div>
 
@@ -274,30 +282,20 @@
         </div>
       </a>
 
-      <!-- Adres: dotknięcie otwiera Mapy Google (na telefonie aplikację) -->
-      <a class="card" href="https://www.google.com/maps/search/?api=1&amp;query=%C5%9Aledziejowice%20271%2C%2032-020%20Wieliczka" target="_blank" rel="noopener">
-        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
-        <div>
-          <h3>Adres</h3>
-          <address class="big" style="font-style:normal">Śledziejowice 271<br>32-020 Wieliczka</address>
-          <span class="act">Pokaż na mapie →</span>
-        </div>
-      </a>
-
-      <!-- Godziny otwarcia: zmieniasz je tutaj i w danych dla Google na górze pliku -->
-      <div class="card">
+      <!-- Godziny pracy: zmieniasz je tutaj i w danych dla Google na górze pliku -->
+      <div class="card wide">
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></span>
         <div style="flex:1">
-          <h3>Godziny otwarcia</h3>
+          <h3>Godziny pracy</h3>
           <ul class="hours">
             <li><span>Poniedziałek–piątek</span><span><time datetime="10:00">10:00</time>–<time datetime="16:00">16:00</time></span></li>
-            <li class="off"><span>Sobota i niedziela</span><span>nieczynne</span></li>
+            <li class="off"><span>Sobota i niedziela</span><span>wolne</span></li>
           </ul>
         </div>
       </div>
 
     </div>
-    <p class="firm">PRO-OUT sp. z o.o. · NIP 683 21 55 012</p>
+    <p class="firm">PRO-OUT sp. z o.o. · NIP 683 21 55 012 · siedziba: Śledziejowice 271, 32-020 Wieliczka. Pracujemy zdalnie, pod adresem siedziby nie przyjmujemy wizyt.</p>
   </div>
 </section>
 

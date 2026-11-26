@@ -13,7 +13,7 @@ Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `
   - `jak-to-dziala.html`: case study z PRO-OUT Transport (przed i po, przebieg krok po kroku, sytuacje szczególne, liczby z produkcji, szybsze pieniądze, narzędzia).
   - `wdrozenie.html`: kroki uruchomienia (7–14 dni), czego potrzebujemy, bezpieczeństwo poczty, porządek przed automatem, cena (dwa modele bez kwot), po uruchomieniu.
   - `o-nas.html`: Adrian, dwie firmy, cztery zasady.
-  - `kontakt.html`: telefon 508 821 284 (link `tel:`), e-mail, adres Śledziejowice 271, 32-020 Wieliczka (link do Map Google, bez wbudowanej mapy, żeby nie zmieniać polityki prywatności), godziny otwarcia pn–pt 10:00–16:00. Telefon, adres i godziny są wpisane dwa razy: w treści strony i w danych dla Google (`application/ld+json`, schema.org `LocalBusiness`) na górze pliku. Zmieniasz jedno, zmieniasz oba.
+  - `kontakt.html`: telefon 508 821 284 (link `tel:`), e-mail, godziny pracy pn–pt 10:00–16:00, pod spodem dane firmy z adresem siedziby Śledziejowice 271, 32-020 Wieliczka. Adrian pracuje zdalnie i nie przyjmuje wizyt: na stronie nie ma „przyjedź”, mapy ani linku do Map Google, a adres występuje tylko jako siedziba firmy (dane firmy, polityka prywatności). Telefon, adres i godziny są wpisane dwa razy: w treści strony i w danych dla Google (`application/ld+json`, schema.org `Organization` z `legalAddress` i `contactPoint`) na górze pliku. Zmieniasz jedno, zmieniasz oba.
   - `polityka-prywatnosci.html`: RODO dla formularza.
 - Wszystkie pliki, także `strona.html`, mają wspólny blok CSS oznaczony `WSPÓLNE` i wspólny kawałek skryptu (`WSPÓLNE: marka, e-mail, rok, menu na telefonie…`). Zmiana w nim to zmiana we wszystkich plikach. Menu i stopka też są takie same wszędzie; na telefonie menu otwiera się na pełny ekran. Każda podstrona kończy się przyciskiem do `strona.html#kontakt`.
 - Ustawienia: obiekt `CONFIG` na końcu `strona.html` (`BRAND`, `EMAIL`, `PHONE`, `FORM_ENDPOINT`) oraz krótszy `CONFIG` (`BRAND`, `EMAIL`) na końcu każdej podstrony. Zmieniasz nazwę marki, zmieniasz ją we wszystkich plikach. `EMAIL` to `kontakt@pro-out.pl`, `PHONE` to `+48 508 821 284`.
@@ -29,7 +29,7 @@ Polecenie „sprawdź stronę” uruchamia skill `sprawdz-strone` (18 pytań TAK
 - Gdzie: pliki `.html` w tym folderze, otwierane z dysku. Adresu w internecie jeszcze nie ma.
 - Podstrony: `strona.html`, `jak-to-dziala.html`, `wdrozenie.html`, `o-nas.html`, `kontakt.html`, `polityka-prywatnosci.html`.
 - Główny cel: formularz `strona.html#kontakt`.
-- Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`).
+- Dane kontaktowe (wzorzec): telefon 508 821 284 (`+48 508 821 284`, w linku `tel:+48508821284`), e-mail kontakt@pro-out.pl, adres Śledziejowice 271, 32-020 Wieliczka, NIP 683 21 55 012, godziny pn–pt 10:00–16:00 (tylko `kontakt.html`). Adres tylko jako siedziba, bez zaproszenia do przyjazdu i bez mapy.
 - Marka: Frachtomat (sprzedawca PRO-OUT sp. z o.o.).
 - Ceny: na stronie bez kwot naszej ceny. Kwoty w kalkulatorze oszczędności klienta (`strona.html`) są dozwolone.
 - Zakazane: wykrzykniki, słowo „innowacyjny”, wymyślone opinie, rzeczy z listy „Nie publikujemy”.
