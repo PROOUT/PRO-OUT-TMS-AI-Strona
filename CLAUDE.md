@@ -28,12 +28,14 @@ Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `
 - Domena frachtomat.pl: jeszcze niekupiona. Po zakupie: rekordy DNS `A frachtomat.pl` i `A www.frachtomat.pl` na 75.119.150.209, potem blok domeny w `Caddyfile` w VPS-Infra (opis w komentarzu w tym pliku); certyfikat SSL wystawi się sam.
 
 ## Publikowanie
-Słowo „opublikuj” oznacza całą procedurę poniżej i jest zgodą Adriana na commit, wysyłkę na GitHuba i wgranie na serwer. Nie pytaj drugi raz i nie pokazuj planu. Zatrzymaj się tylko wtedy, gdy któryś krok się nie uda.
+Słowo „opublikuj” oznacza całą procedurę poniżej i jest zgodą Adriana na commit, znacznik, wysyłkę na GitHuba i wgranie na serwer. Nie pytaj drugi raz i nie pokazuj planu. Zatrzymaj się tylko wtedy, gdy któryś krok się nie uda.
 1. Szybka kontrola zaślepek „NazwaTMS” i „do uzupełnienia” w plikach `.html`. Dwie znane zaślepki (zdjęcie Adriana w `o-nas.html`, zrzuty ekranu w `jak-to-dziala.html`) nie blokują publikacji; wymień je tylko w raporcie, dopóki są. Każda inna zaślepka: nie publikuj, tylko powiedz, gdzie jest.
-2. Commit: jeśli w repo są niezapisane zmiany, zrób commit z opisem po ludzku (co się zmieniło na stronie) i wyślij go: `git push origin main`. Na serwer idzie to, co jest w commicie, żeby serwer i GitHub były zgodne.
-3. Wgranie: `.\wgraj-na-serwer.ps1` (alias SSH `tms`). Skrypt wysyła tylko 7 plików `.html` z listy w skrypcie. Pliki `.md` są wewnętrzne i nigdy nie trafiają na serwer. Poprzednia wersja zostaje na serwerze w `~/www/frachtomat.old`. Nowa podstrona = dopisz ją do listy w skrypcie i do listy „Podstrony” w sekcji „Sprawdzanie strony”.
-4. Sprawdzenie: każda z 7 podstron pod `http://75.119.150.209/<plik>` i strona główna `/` odpowiadają 200, a `/CLAUDE.md` daje 404.
-5. Raport w dwóch zdaniach: co poszło na stronę (opis commita, nie hash) i pod jakim adresem.
+2. Zapis stanu w git: jeśli w repo są niezapisane zmiany, zrób commit z opisem po ludzku (co się zmieniło na stronie). Potem znacznik `publikacja-RRRR-MM-DD` (data publikacji) na tym commicie; druga publikacja tego samego dnia dostaje `-2`, trzecia `-3`. Wyślij oba: `git push origin main` i `git push origin <znacznik>`. Na serwer idzie to, co jest w commicie, żeby serwer i GitHub były zgodne.
+3. Wgranie: `.\wgraj-na-serwer.ps1` (alias SSH `tms`). Na serwer idzie tylko strona, czyli 7 plików `.html` z listy w skrypcie. Pliki robocze, notatki `.md` i `.git` nie trafiają tam nigdy. Kroje pisma ładują się z Google Fonts, więc nie ma ich czego wgrywać. Skrypt wgrywa do pustego folderu i podmienia cały folder, poprzednia wersja zostaje w `~/www/frachtomat.old`.
+4. Sprawdzenie z zewnątrz: strona główna `/` i każda z 7 podstron pod `http://75.119.150.209/<plik>` odpowiadają 200, a `/.git/`, `/.git/config` i `/CLAUDE.md` dają 404.
+5. Raport po ludzku: nazwa zapisu (znacznik), co poszło na serwer (opis commita, nie hash), pod jakim adresem i czy coś nie działa. Do tego znane zaślepki z punktu 1, dopóki są.
+- Nowa podstrona: dopisz ją do listy w `wgraj-na-serwer.ps1` i do listy „Podstrony” w sekcji „Sprawdzanie strony”.
+- Usunięta podstrona: usuń ją z listy w skrypcie (inaczej skrypt zatrzyma się z błędem „Brak pliku”) i z listy „Podstrony”. Z serwera zniknie sama przy wgraniu, bo skrypt podmienia cały folder.
 - Cofnięcie („cofnij publikację”): `.\wgraj-na-serwer.ps1 -Cofnij` przywraca poprzednią wersję na serwerze, repo zostaje bez zmian.
 - Pełne sprawdzenie (skill `sprawdz-strone`) nie jest częścią „opublikuj”. Uruchamiaj je tylko na polecenie, np. „sprawdź i opublikuj”.
 - Po zakupie domeny frachtomat.pl zmień adres w punktach 3–5 i w skrypcie.
