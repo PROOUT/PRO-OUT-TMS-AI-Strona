@@ -195,6 +195,9 @@
   .consent a{color:var(--ink)}
   .form-card .btn{width:100%}
   .form-note{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
+  .form-err{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--err-bg);color:var(--err);font-size:15px;line-height:1.5;text-align:center}
+  .form-err[hidden]{display:none}
+  .form-err a{color:var(--err);font-weight:600;white-space:nowrap;display:inline-block;padding:10px 4px;margin:-10px 0}
   .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
   .thanks{display:none;text-align:center;padding:24px 4px}
   .thanks .ico{width:64px;height:64px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;margin:0 auto 16px}
@@ -404,6 +407,7 @@
         </label>
 
         <button class="btn btn-arrow" type="submit" id="submitBtn">Proszę o telefon</button>
+        <p class="form-err" id="formErr" role="alert" hidden>Nie udało się wysłać zgłoszenia. Zadzwoń do biura: <a id="formErrPhone" href="tel:+48508821284">+48 508 821 284</a></p>
         <p class="form-note">Nie wysyłamy spamu. Zadzwonimy raz, w dogodnej porze.</p>
       </form>
 
@@ -721,7 +725,9 @@
    BRAND        nazwa Twojej usługi (pojawi się w logo i w tytule karty)
    EMAIL        adres, na który mają trafiać zgłoszenia
    PHONE        Twój numer (pusty = przycisk "Zadzwoń" się nie pokaże)
-   FORM_ENDPOINT  adres formularza z Formspree / Make / Zapier / n8n.
+   FORM_ENDPOINT  adres, pod który formularz wysyła zgłoszenie (nasz CRM).
+                „Wysłane” pokazuje się dopiero, gdy CRM potwierdzi zapis;
+                inaczej formularz pokazuje telefon biura (PHONE).
                 Jeśli pusty, po kliknięciu otworzy się program pocztowy
                 z gotową wiadomością do EMAIL (działa bez serwera).
    ===================================================================== */
@@ -729,7 +735,7 @@ const CONFIG = {
   BRAND: "Frachtomat",
   EMAIL: "kontakt@pro-out.pl",
   PHONE: "+48 508 821 284", // pusty = brak przycisku "Zadzwoń"
-  FORM_ENDPOINT: ""       // np. "https://formspree.io/f/xxxxxxx"
+  FORM_ENDPOINT: "https://crm.pro-out.pl/api/zgloszenie" // CRM PRO-OUT (repo D:\Claude\CRM)
 };
 document.title = CONFIG.BRAND + ": automat dokumentów dla przewoźnika";
 
@@ -815,6 +821,7 @@ function payload() {
     pora: $("f-when").value,
     email: $("f-email").value.trim(),
     zrodlo: "Strona Frachtomat",
+    podstrona: location.pathname,
     data: new Date().toLocaleString("pl-PL")
   };
 }
@@ -831,17 +838,27 @@ form.addEventListener("submit", async e => {
 
   if (CONFIG.FORM_ENDPOINT) {
     btn.disabled = true; btn.textContent = "Wysyłam…";
+    $("formErr").hidden = true;
+    const stop = new AbortController();
+    const czas = setTimeout(() => stop.abort(), 15000);
     try {
       const r = await fetch(CONFIG.FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify(d)
+        body: JSON.stringify(d),
+        signal: stop.signal
       });
-      if (!r.ok) throw new Error(r.status);
+      const odp = await r.json().catch(() => ({}));
+      if (!r.ok || odp.ok !== true) throw new Error(r.status);  // „Wysłane” tylko po potwierdzeniu zapisu w CRM
       card.classList.add("sent");
     } catch (err) {
       btn.disabled = false; btn.textContent = "Proszę o telefon";
-      alert("Nie udało się wysłać formularza. Spróbuj ponownie albo napisz na " + CONFIG.EMAIL);
+      const tel = $("formErrPhone");
+      if (CONFIG.PHONE) { tel.href = "tel:" + CONFIG.PHONE.replace(/\s/g, ""); tel.textContent = CONFIG.PHONE; }
+      $("formErr").hidden = false;
+      $("formErr").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } finally {
+      clearTimeout(czas);
     }
     return;
   }
