@@ -5,7 +5,8 @@ Strona sprzedażowa produktu **Frachtomat**: SaaS, czyli automat dokumentów dla
 Źródło faktów o produkcie: brief `D:\Claude\Transport-TMS\docs\saas-brief-strona-www.md` oraz decyzje Adriana niżej. Czego tam nie ma, nie piszemy.
 Wyróżnik: sami prowadzimy firmę transportową na trasach w całej UE, więc znamy branżę od podszewki.
 Usługę sprzedaje i wdraża **PRO-OUT sp. z o.o.** (NIP 683 21 55 012, KRS 0001237775, REGON 544591876, kapitał zakładowy 5 000 zł, Sąd Rejonowy dla Krakowa-Śródmieścia w Krakowie, XII Wydział Gospodarczy KRS, kontakt@pro-out.pl, Śledziejowice 271, 32-020 Wieliczka). Dane rejestrowe (art. 206 KSH) są w bloku `#dane-firmy` na `kontakt.html`, a w stopce każdej strony KRS, NIP i link „Dane firmy”. **PRO-OUT Transport sp. z o.o. sp.k.** to firma przewozowa Adriana, w której narzędzia powstały i działają. Na stronie występuje jako dowód, nie jako sprzedawca.
-Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `CONFIG.BRAND`, pisana zawsze „Frachtomat”, odmiana: Frachtomatu, Frachtomatem). PRO-OUT sp. z o.o. występuje jako sprzedawca: stopka, O nas, polityka, kontakt. Domena docelowa frachtomat.pl.
+Marka na stronie: Frachtomat (logo z czterema kwadratami i strzałką, nazwa z `CONFIG.BRAND`, pisana zawsze „Frachtomat”, odmiana: Frachtomatu, Frachtomatem). PRO-OUT sp. z o.o. występuje jako sprzedawca: stopka, O nas, polityka, kontakt.
+Adres strony: **https://frachtomat.pro-out.pl** (subdomena firmy, działa od 30.11.2026). Domena docelowa frachtomat.pl (jeszcze niekupiona); po zakupie subdomena przekieruje na nią. Szczegóły serwera w „Z czego się składa” (Hosting) i w „Publikowanie”.
 
 ## Z czego się składa / co gdzie leży
 - Każdy plik `.html` jest samodzielny: HTML, CSS w `<style>`, JS w `<script>`. Otwiera się dwuklikiem, bez serwera i bez instalacji. Tak ma zostać.
