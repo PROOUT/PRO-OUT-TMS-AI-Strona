@@ -51,4 +51,4 @@ if ($LASTEXITCODE -ne 0) { throw 'Wysyłka plików nie powiodła się. Na serwer
 # Podmiana w ulamku sekundy; poprzednia wersja zostaje jako frachtomat.old.
 Invoke-Zdalnie 'cd ~/www && chmod 755 frachtomat.new && chmod 644 frachtomat.new/*.html && rm -rf frachtomat.old && { [ ! -d frachtomat ] || mv frachtomat frachtomat.old; } && mv frachtomat.new frachtomat && ls frachtomat'
 
-Write-Host "Wgrano $($Pliki.Count) plików. Strona: http://75.119.150.209/"
+Write-Host "Wgrano $($Pliki.Count) plików. Strona: https://frachtomat.pro-out.pl/"
